@@ -1183,43 +1183,6 @@
         <strong>★ Cap du 8 août : Esprit ancienne abbaye, forts &amp; vieilles pierres</strong> —
         Pistes phares : <strong>Fort de Mons</strong> (47 €/pers. tout compris), <strong>Fort de Seclin</strong> (voûtes briques, traiteur libre), <strong>La Ferme de l'Abbaye</strong> (XVIIe ISMH), <strong>Ferme de Bouchegnies</strong> (abbaye XVIIe, 1 350 € WE) — avec toujours la <strong>Péniche Kok Piraat</strong> en option insolite.
       </div>
-      <button class="btn" id="btnFilterPierre">Filtrer Forts, Abbayes &amp; Pierres</button>
-    </div>
-
-    <div class="controls">
-      <div class="chips" id="filterChips" role="group" aria-label="Filtres salles">
-        <button class="chip" data-filter="all" aria-pressed="true">Tous (28)</button>
-        <button class="chip" data-filter="fav" aria-pressed="false">★ Mes favoris</button>
-        <button class="chip" data-filter="pierre" aria-pressed="false">Forts, Abbayes &amp; Pierres</button>
-        <button class="chip" data-filter="eau" aria-pressed="false">Péniches &amp; Eau</button>
-        <button class="chip" data-filter="ferme" aria-pressed="false">Fermes &amp; Granges</button>
-        <button class="chip" data-filter="insolite" aria-pressed="false">Insolite</button>
-        <button class="chip" data-filter="budget" aria-pressed="false">Budget ≤ 1 500 €</button>
-        <button class="chip" data-filter="nuit" aria-pressed="false">5h/6h ou illimité</button>
-        <button class="chip" data-filter="traiteur" aria-pressed="false">Traiteur libre</button>
-        <button class="chip" data-filter="couchages" aria-pressed="false">Avec couchages</button>
-      </div>
-
-      <div class="search-sort">
-        <input class="input" id="searchInput" type="search" placeholder="Rechercher un lieu, une ville…" />
-        <select class="select" id="priceFilter" aria-label="Filtrer par prix">
-          <option value="all">Prix : Tous les tarifs</option>
-          <option value="1000">Prix : ≤ 1 000 €</option>
-          <option value="1500">Prix : ≤ 1 500 €</option>
-          <option value="2000">Prix : ≤ 2 000 €</option>
-          <option value="3000">Prix : ≤ 3 000 €</option>
-          <option value="known">Prix : Tarifs affichés uniquement</option>
-          <option value="quote">Prix : Sur devis uniquement</option>
-        </select>
-        <label class="small" style="display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;white-space:nowrap;">
-          <input type="checkbox" id="includeQuote" checked /> Inclure « Sur devis »
-        </label>
-        <select class="select" id="sortSelect" aria-label="Trier par">
-          <option value="default">Tri : Référence &amp; Pertinence</option>
-          <option value="price">Tri : Tarif croissant</option>
-          <option value="distance">Tri : Distance de Lille</option>
-        </select>
-      </div>
     </div>
 
     <div class="count-bar" id="countBar">Affichage de 16 lieux sur 16</div>
@@ -1271,16 +1234,6 @@
       </div>
     </section>
 
-    <div class="controls">
-      <div class="chips" id="civilChips" role="group" aria-label="Filtres 24 avril">
-        <button class="chip" data-civil="all" aria-pressed="true">Tous (14)</button>
-        <button class="chip" data-civil="salle" aria-pressed="false">Location sèche (traiteur libre)</button>
-        <button class="chip" data-civil="resto" aria-pressed="false">Salon privatif / Resto</button>
-        <button class="chip" data-civil="lille" aria-pressed="false">Lille centre / Vieux-Lille</button>
-        <button class="chip" data-civil="budget" aria-pressed="false">Budget doux</button>
-      </div>
-    </div>
-
     <div class="table-wrap">
       <table>
         <thead>
@@ -1325,16 +1278,6 @@
         <div class="stat-sub">Zéro gaspillage dans les salles libres de traiteur</div>
       </div>
     </section>
-
-    <div class="controls">
-      <div class="chips" id="foodChips" role="group" aria-label="Filtres nourriture">
-        <button class="chip" data-food="all" aria-pressed="true">Tous (7)</button>
-        <button class="chip" data-food="aout" aria-pressed="false">8 août (40 pers.)</button>
-        <button class="chip" data-food="avril" aria-pressed="false">24 avril (15 pers.)</button>
-        <button class="chip" data-food="convivial" aria-pressed="false">BBQ / Food truck / Poêlon</button>
-        <button class="chip" data-food="traiteur" aria-pressed="false">Buffet / Traiteur</button>
-      </div>
-    </div>
 
     <div class="table-wrap">
       <table>
@@ -1396,15 +1339,6 @@
         <span class="swatch"><span class="swatch-dot" style="background:#6d5139"></span>Bois patiné</span>
         <span class="swatch"><span class="swatch-dot" style="background:#2b2825"></span>Fer forgé</span>
         <span class="swatch"><span class="swatch-dot" style="background:#a88240"></span>Laiton vieilli</span>
-      </div>
-    </div>
-
-    <div class="controls">
-      <div class="chips" id="decoChips" role="group" aria-label="Filtres déco">
-        <button class="chip" data-deco="all" aria-pressed="true">Tous (9)</button>
-        <button class="chip" data-deco="deux" aria-pressed="false">Réutilisable 24 avril + 8 août</button>
-        <button class="chip" data-deco="location" aria-pressed="false">Location Lille</button>
-        <button class="chip" data-deco="occasion" aria-pressed="false">Occasion / DIY</button>
       </div>
     </div>
 
@@ -1500,17 +1434,6 @@
       <input class="input full-span" id="newTaskComment" type="text" placeholder="Commentaire / note (optionnel)…" />
       <button class="btn btn-brass" type="submit">+ Ajouter</button>
     </form>
-
-    <div class="controls">
-      <div class="chips" id="checkChips" role="group" aria-label="Filtres checklist">
-        <button class="chip" data-check="all" aria-pressed="true">Toutes</button>
-        <button class="chip" data-check="24 avril" aria-pressed="false">24 avril (Civil)</button>
-        <button class="chip" data-check="8 août" aria-pressed="false">8 août (Fête)</button>
-        <button class="chip" data-check="Commun" aria-pressed="false">Commun</button>
-        <button class="chip" data-check="todo" aria-pressed="false">À faire</button>
-        <button class="chip" data-check="done" aria-pressed="false">Terminées</button>
-      </div>
-    </div>
 
     <div class="checklist-list" id="checklistBody"></div>
 
@@ -3048,34 +2971,6 @@ function renderDeco() {
   tbody.querySelectorAll("[data-del-custom]").forEach(b => b.addEventListener("click", () => deleteCustomEntry(b.dataset.delCustom)));
 }
 
-document.querySelectorAll("#filterChips .chip").forEach(chip => chip.addEventListener("click", () => {
-  document.querySelectorAll("#filterChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
-  currentFilter = chip.dataset.filter; renderVenues();
-}));
-document.getElementById("btnFilterPierre").addEventListener("click", () => {
-  const target = document.querySelector('#filterChips .chip[data-filter="pierre"]');
-  if (target) target.click();
-});
-document.getElementById("searchInput").addEventListener("input", e => { currentQuery = e.target.value; renderVenues(); });
-document.getElementById("priceFilter").addEventListener("change", e => { currentPrice = e.target.value; renderVenues(); });
-document.getElementById("includeQuote").addEventListener("change", e => { includeQuote = e.target.checked; renderVenues(); });
-document.getElementById("sortSelect").addEventListener("change", e => { currentSort = e.target.value; renderVenues(); });
-
-document.querySelectorAll("#civilChips .chip").forEach(chip => chip.addEventListener("click", () => {
-  document.querySelectorAll("#civilChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
-  civilFilter = chip.dataset.civil; renderCivil();
-}));
-
-document.querySelectorAll("#foodChips .chip").forEach(chip => chip.addEventListener("click", () => {
-  document.querySelectorAll("#foodChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
-  foodFilter = chip.dataset.food; renderFood();
-}));
-
-document.querySelectorAll("#decoChips .chip").forEach(chip => chip.addEventListener("click", () => {
-  document.querySelectorAll("#decoChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
-  decoFilter = chip.dataset.deco; renderDeco();
-}));
-
 // ==================== CHECKLIST ====================
 const CHECK_KEY = "mariage-gab-tom-checklist-v1";
 const DEFAULT_CHECKLIST = [
@@ -3745,12 +3640,6 @@ async function loadFromSupabase() {
     setUnlockedUi(false);
   }
 }
-
-document.querySelectorAll("#checkChips .chip").forEach(chip => chip.addEventListener("click", () => {
-  document.querySelectorAll("#checkChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
-  checkFilter = chip.dataset.check;
-  renderChecklist();
-}));
 
 renderVenues();
 renderCivil();
