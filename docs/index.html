@@ -562,7 +562,7 @@
 
 <nav class="nav-bar" role="tablist" aria-label="Sections du mariage">
   <div class="nav-inner">
-    <button class="tab-btn" role="tab" data-tab="salles" aria-selected="true">Salles &amp; Lieux <span class="tab-count">16</span></button>
+    <button class="tab-btn" role="tab" data-tab="salles" aria-selected="true">Salles &amp; Lieux <span class="tab-count">21</span></button>
     <button class="tab-btn" role="tab" data-tab="nourriture" aria-selected="false">Nourriture &amp; Bons plans <span class="tab-count">7</span></button>
     <button class="tab-btn" role="tab" data-tab="deco" aria-selected="false">Décoration &amp; Achats <span class="tab-count">9</span></button>
   </div>
@@ -580,7 +580,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Lieux repérés</div>
-        <div class="stat-value">16 lieux</div>
+        <div class="stat-value">21 lieux</div>
         <div class="stat-sub">Tous ≤ 1h30 de Lille (cliquez sur une photo pour agrandir)</div>
       </div>
       <div class="stat-card">
@@ -606,8 +606,9 @@
 
     <div class="controls">
       <div class="chips" id="filterChips" role="group" aria-label="Filtres salles">
-        <button class="chip" data-filter="all" aria-pressed="true">Tous (16)</button>
+        <button class="chip" data-filter="all" aria-pressed="true">Tous (21)</button>
         <button class="chip" data-filter="fav" aria-pressed="false">★ Mes favoris</button>
+        <button class="chip" data-filter="pierre" aria-pressed="false">Forts, Abbayes &amp; Pierres</button>
         <button class="chip" data-filter="eau" aria-pressed="false">Péniches &amp; Eau</button>
         <button class="chip" data-filter="ferme" aria-pressed="false">Fermes &amp; Granges</button>
         <button class="chip" data-filter="insolite" aria-pressed="false">Insolite</button>
@@ -823,6 +824,127 @@ const VENUES = [
     tags: ["eau", "insolite", "budget"]
   },
   {
+    id: "fort-de-mons",
+    name: "Fort de Mons",
+    style: "Fort historique · Voûtes en briques",
+    img: "https://www.1001salles.com/images/provider/661/1722590307_66aca463b317d.jpg",
+    city: "Mons-en-Barœul (59)",
+    minutes: 10,
+    capacity: "50–200 assis (400 m²)",
+    hoursBadge: "À confirmer (nuit)",
+    hoursTone: "amber",
+    hoursDetail: "Ouvert toute l'année · Privatisation exclusive · Confirmer fin de soirée 5h",
+    priceLabel: "47 € / pers. TTC",
+    priceSub: "Formule Mariage (repas + vin + sono) · Réception dès 37 €/pers.",
+    priceSort: 1880,
+    caterer: "Sur place (tout compris)",
+    catererTone: "amber",
+    beds: "Hôtels à 1 km",
+    pros: "Voûtes d'un ancien fort militaire à 10 min de Lille (métro + parking gratuit) ; note 5/5 (19 avis) ; ~1 880 € tout compris pour 40 pers.",
+    cons: "Capacité annoncée dès 50 pers. (vérifier OK pour ~40 pers.) ; non accessible PMR",
+    url: "https://www.1001salles.com/mariage/fort-de-mons.aspx",
+    status: "À contacter",
+    statusTone: "brass",
+    tags: ["pierre", "insolite"]
+  },
+  {
+    id: "fort-de-seclin",
+    name: "Fort de Seclin",
+    style: "Fort militaire 1870 · Voûtes briques",
+    img: "https://sites.google.com/sitesv-images-rt/APXyLQcZ2Spm95R22Yta43LIxLEYAhdqPunyj_gsq_wVHh2ViYcnLquta07-HYGgca7ZSYVpb6RLKX7meJj0LHV0yUJQKelZjJ0ykfbnzql-7rQq51h3ppwzWwQgGAogtbHVdsCrOmuKOrrfm9NCZX1khWz-Cee4V17rqZJu8DQzlOCV9h2xOSvG_Tn17K-kaQfD38aKV3nU0BQtcEaTgLc=w1280",
+    city: "Seclin (59)",
+    minutes: 15,
+    capacity: "Jusqu'à 80 assis",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Confirmer créneau journée + nuit (tél. 03 20 97 14 18)",
+    priceLabel: "Sur devis",
+    priceSub: "Salle meublée, libre de traiteur",
+    priceSort: 1600,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "Hôtels proches",
+    pros: "Seul fort de la ceinture resté intact : salle voûtée briques rouges + cour extérieure + prairie + parking 150 places ; liberté totale déco/traiteur",
+    cons: "Demander le tarif exact et l'heure limite sonore de nuit",
+    url: "https://sites.google.com/view/fortseclin/salon-de-r%C3%A9ceptions",
+    status: "À contacter",
+    statusTone: "brass",
+    tags: ["pierre", "insolite", "traiteur"]
+  },
+  {
+    id: "ferme-abbaye-clairmarais",
+    name: "La Ferme de l'Abbaye",
+    style: "Abbaye / Grange XVIIe (classée ISMH)",
+    img: "https://www.1001salles.com/images/provider/2571/1545926409_8508_706619158.jpg",
+    city: "Clairmarais (62)",
+    minutes: 50,
+    capacity: "Le Salon 50 assis · Germoir 110",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Ouvert toute l'année · Privatisation exclusive · Confirmer fin nuit",
+    priceLabel: "Sur devis",
+    priceSub: "Mobilier, vaisselle & cuisine pro inclus",
+    priceSort: 1900,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "Hôtels à 4 km",
+    pros: "Briques & pierres XVIIe classées Monument Historique au cœur du Marais Audomarois ; salle Le Salon pile pour 40–50 pers. ; traiteur libre",
+    cons: "Pas de couchages sur place ; vérifier tarif journée et limite horaire",
+    url: "https://www.1001salles.com/mariage/la-ferme-de-l-abbaye.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["pierre", "ferme", "traiteur"]
+  },
+  {
+    id: "ferme-templiers",
+    name: "Ferme des Templiers de Fléchinelle",
+    style: "Ferme fortifiée médiévale (XIIIe)",
+    img: "",
+    city: "Enquin-lez-Guinegatte (62)",
+    minutes: 60,
+    capacity: "Grange + Chartil (jusqu'à 150)",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Forfait nuit du mariage avec 26 couchages inclus · Confirmer horaires",
+    priceLabel: "Sur devis",
+    priceSub: "2 salles + 26 couchages + sono inclus",
+    priceSort: 2600,
+    caterer: "À confirmer",
+    catererTone: "neutral",
+    beds: "26 lits inclus",
+    pros: "Commanderie / ferme fortifiée médiévale en pierre pleine de caractère ; 26 couchages linge fourni + sono dans la salle",
+    cons: "Souvent tarifé en formule week-end : vérifier l'intérêt pour 40 personnes",
+    url: "https://mariages.net/domaine-mariage/ferme-des-templiers-de-flechinelle--e173583",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["pierre", "ferme", "insolite", "couchages"]
+  },
+  {
+    id: "abbaye-saint-benoit",
+    name: "Abbaye Saint-Benoît",
+    style: "Abbaye du XIe siècle · Pierre & Briques",
+    img: "https://www.1001salles.com/images/provider/1220/1460120724_7533_376335441.jpg",
+    city: "Ham-en-Artois (62)",
+    minutes: 50,
+    capacity: "40–180 assis (divisible)",
+    hoursBadge: "Fermé début août !",
+    hoursTone: "red",
+    hoursDetail: "Fermé les 3 premières semaines d'août (donc indispo le 8 août — OK le 24 avril !)",
+    priceLabel: "dès 70 € / pers.",
+    priceSub: "Tout compris (menu + boissons, traiteur imposé)",
+    priceSort: 2800,
+    caterer: "Imposé (Duhamel-Jovenin)",
+    catererTone: "amber",
+    beds: "Ch. d'hôtes à 2 km",
+    pros: "Authentique abbaye du XIe siècle avec parc verdoyant, note 5/5, salle divisible dès 40 pers.",
+    cons: "Fermeture annuelle les 3 premières semaines d'août (incompatible avec le 8 août)",
+    url: "https://www.1001salles.com/mariage/abbaye-saint-benoit.aspx",
+    status: "Écarté (8 août)",
+    statusTone: "red",
+    excluded: true,
+    tags: ["pierre"]
+  },
+  {
     id: "ferme-ecavee",
     name: "Ferme d'Écavée (Romantikhütte / Carina)",
     style: "Ferme belge & chalet bois",
@@ -916,7 +1038,7 @@ const VENUES = [
     url: "https://www.1001salles.be/mariage/la-ferme-de-bouchegnies.aspx",
     status: "À contacter",
     statusTone: "sea",
-    tags: ["ferme", "budget", "traiteur", "couchages"]
+    tags: ["pierre", "ferme", "budget", "traiteur", "couchages"]
   },
   {
     id: "ferme-rosembois",
@@ -988,7 +1110,7 @@ const VENUES = [
     url: "https://www.1001salles.com/mariage/43416-feel-good.aspx",
     status: "À contacter",
     statusTone: "sea",
-    tags: ["insolite", "budget"]
+    tags: ["pierre", "insolite", "budget"]
   },
   {
     id: "peniche-eldorado",
@@ -1500,10 +1622,11 @@ function renderVenues() {
       <tr class="${rowCls}">
         <td class="fav-col"><button class="fav-btn ${isFav ? "active" : ""}" data-fav="${v.id}" title="Favori">${isFav ? "★" : "☆"}</button></td>
         <td>
-          <div class="thumb-wrap" data-img="${v.img}" data-title="${safeName}" title="Cliquer pour agrandir">
-            <img src="${v.img}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
+          <div class="thumb-wrap" data-img="${v.img}" data-title="${safeName}" title="${v.img ? "Cliquer pour agrandir" : safeName}">
+            ${v.img ? `<img src="${v.img}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
                  onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-            <span class="thumb-fallback" style="display:none;">${v.style.split("·")[0]}</span>
+            <span class="thumb-fallback" style="display:none;">${v.style.split("·")[0]}</span>`
+            : `<span class="thumb-fallback">${v.style.split("·")[0]}</span>`}
           </div>
         </td>
         <td>
