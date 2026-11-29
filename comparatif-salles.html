@@ -752,6 +752,51 @@
     min-height: 1.1em;
   }
 
+  /* Assistant IA */
+  .ai-box {
+    background: linear-gradient(135deg, #fffdf8 0%, var(--brass-soft) 100%);
+    border: 1px solid #dcc495;
+    border-left: 4px solid var(--brass);
+    border-radius: var(--radius);
+    padding: 15px 17px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .ai-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ai-box-title {
+    font-family: Georgia, "Palatino Linotype", serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--navy);
+  }
+  .ai-form {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .ai-form { grid-template-columns: 1fr; }
+  }
+  .ai-feedback {
+    margin-top: 8px;
+    font-size: 0.83rem;
+    color: var(--sea);
+    min-height: 1.1em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .ai-feedback.err { color: var(--red); }
+
   /* Lightbox */
   .lightbox {
     position: fixed;
@@ -1143,6 +1188,25 @@
     </div>
 
     <div id="checklistApp" style="display:none;">
+    <div class="ai-box">
+      <div class="ai-box-head">
+        <span class="ai-box-title">✨ Assistant IA — Enrichir vos listes (Gab &amp; Tom)</span>
+        <span class="badge b-brass">Recherche web Gemini</span>
+      </div>
+      <form class="ai-form" id="aiForm">
+        <select class="select" id="aiSection" aria-label="Liste à enrichir">
+          <option value="salles">Salles 8 août (40 pers.)</option>
+          <option value="civil">Civil 24 avril (15 pers.)</option>
+          <option value="nourriture">Nourriture &amp; Bons plans</option>
+          <option value="deco">Décoration &amp; Achats</option>
+          <option value="checklist">Checklist</option>
+        </select>
+        <input class="input" id="aiPrompt" type="text" placeholder="Ex : Trouve 3 food trucks végé près de Lille ou 2 abbayes à moins de 1 500 €…" required />
+        <button class="btn btn-brass" type="submit" id="aiSubmit">✨ Enrichir</button>
+      </form>
+      <div class="ai-feedback" id="aiFeedback"></div>
+    </div>
+
     <div class="progress-wrap">
       <div class="progress-head">
         <span>
@@ -2469,6 +2533,48 @@ function setSyncStatus(label, tone = "sea") {
 
 const STORAGE_KEY = "mariage-gab-tom-favs-v1";
 let favs = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '["kok-piraat","blanc-maisnil-voute"]'));
+let customEntries = { salles: [], civil: [], nourriture: [], deco: [] };
+
+function allVenues() { return [...customEntries.salles, ...VENUES]; }
+function allCivil() { return [...customEntries.civil, ...CIVIL_VENUES]; }
+function allFood() { return [...customEntries.nourriture, ...FOOD]; }
+function allDeco() { return [...customEntries.deco, ...DECO]; }
+
+function updateTabCounts() {
+  const sBtn = document.querySelector('[data-tab="salles"] .tab-count');
+  const cBtn = document.querySelector('[data-tab="civil"] .tab-count');
+  const fBtn = document.querySelector('[data-tab="nourriture"] .tab-count');
+  const dBtn = document.querySelector('[data-tab="deco"] .tab-count');
+  if (sBtn) sBtn.textContent = allVenues().length;
+  if (cBtn) cBtn.textContent = allCivil().length;
+  if (fBtn) fBtn.textContent = allFood().length;
+  if (dBtn) dBtn.textContent = allDeco().length;
+}
+
+async function deleteCustomEntry(id) {
+  if (!sb || !isUnlocked) return;
+  if (!confirm("Supprimer cette entrée ajoutée par l'IA ?")) return;
+  const { error } = await sb.from("custom_entries").delete().eq("id", id);
+  if (!error) await loadCustomEntries();
+}
+
+async function loadCustomEntries() {
+  if (!sb) return;
+  const { data, error } = await sb.from("custom_entries").select("*").order("created_at", { ascending: false });
+  if (error || !Array.isArray(data)) return;
+  const grouped = { salles: [], civil: [], nourriture: [], deco: [] };
+  for (const row of data) {
+    if (grouped[row.section] && row.data) {
+      grouped[row.section].push({ ...row.data, id: row.id, isAi: true });
+    }
+  }
+  customEntries = grouped;
+  updateTabCounts();
+  renderVenues();
+  renderCivil();
+  renderFood();
+  renderDeco();
+}
 let activeTab = "salles";
 let currentFilter = "all";
 let currentQuery = "";
@@ -2514,7 +2620,8 @@ function isQuotePrice(v) {
 
 function getFilteredVenues() {
   const q = currentQuery.trim().toLowerCase();
-  let list = VENUES.filter(v => {
+  const base = allVenues();
+  let list = base.filter(v => {
     if (currentFilter === "fav" && !favs.has(v.id)) return false;
     if (currentFilter !== "all" && currentFilter !== "fav" && !v.tags.includes(currentFilter)) return false;
 
@@ -2552,7 +2659,7 @@ function getFilteredVenues() {
 function renderVenues() {
   const list = getFilteredVenues();
   const tbody = document.getElementById("tableBody");
-  document.getElementById("countBar").textContent = `Affichage de ${list.length} lieu${list.length > 1 ? "x" : ""} sur ${VENUES.length}`;
+  document.getElementById("countBar").textContent = `Affichage de ${list.length} lieu${list.length > 1 ? "x" : ""} sur ${allVenues().length}`;
   if (!list.length) {
     tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:28px;color:var(--muted);">Aucun lieu ne correspond à ce filtre.</td></tr>`;
     return;
@@ -2583,9 +2690,11 @@ function renderVenues() {
         <td><span class="badge b-${v.catererTone}">${v.caterer}</span></td>
         <td>${v.beds}</td>
         <td class="pros-cons"><div class="pro"><strong>+</strong> ${v.pros}</div><div class="con"><strong>!</strong> ${v.cons}</div></td>
-        <td><span class="badge b-${v.statusTone}">${v.status}</span></td>
+        <td><span class="badge b-${v.statusTone || "brass"}">${v.status || "Suggestion IA"}</span>${v.isAi && isUnlocked ? ` <button class="del-btn" data-del-custom="${v.id}" title="Supprimer">✕</button>` : ""}</td>
       </tr>`;
   }).join("");
+
+  tbody.querySelectorAll("[data-del-custom]").forEach(b => b.addEventListener("click", () => deleteCustomEntry(b.dataset.delCustom)));
 
   tbody.querySelectorAll("[data-fav]").forEach(btn => btn.addEventListener("click", async () => {
     const id = btn.dataset.fav;
@@ -2605,34 +2714,35 @@ function renderVenues() {
 
 // Civil 24 avril
 function renderCivil() {
-  const list = CIVIL_VENUES.filter(v => civilFilter === "all" || v.tags.includes(civilFilter));
+  const list = allCivil().filter(v => civilFilter === "all" || (v.tags || []).includes(civilFilter));
   const tbody = document.getElementById("civilBody");
   tbody.innerHTML = list.map(v => {
     const safeName = v.name.replace(/"/g, "&quot;");
     return `
       <tr>
         <td>
-          <div class="thumb-wrap" data-img="${v.img}" data-title="${safeName}" title="${v.img ? "Cliquer pour agrandir" : safeName}">
+          <div class="thumb-wrap" data-img="${v.img || ""}" data-title="${safeName}" title="${v.img ? "Cliquer pour agrandir" : safeName}">
             ${v.img ? `<img src="${v.img}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
                  onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-            <span class="thumb-fallback" style="display:none;">${v.style.split("·")[0]}</span>`
-            : `<span class="thumb-fallback">${v.style.split("·")[0]}</span>`}
+            <span class="thumb-fallback" style="display:none;">${(v.style || "Lieu").split("·")[0]}</span>`
+            : `<span class="thumb-fallback">${(v.style || "Lieu").split("·")[0]}</span>`}
           </div>
         </td>
         <td>
-          <span class="venue-title"><a href="${v.url}" target="_blank" rel="noopener">${v.name} ↗</a></span>
-          <span class="venue-meta">${v.style}</span>
+          <span class="venue-title"><a href="${v.url || "#"}" target="_blank" rel="noopener">${v.name} ↗</a></span>
+          <span class="venue-meta">${v.style || ""}</span>
         </td>
-        <td>${v.city}</td>
-        <td>${v.capacity}</td>
-        <td class="hours-cell"><span class="badge b-${v.hoursTone}">${v.hoursBadge}</span><div class="hours-detail">${v.hoursDetail}</div></td>
-        <td><div class="price">${v.priceLabel}</div><div class="small">${v.priceSub}</div></td>
-        <td><span class="badge b-${v.formulaTone}">${v.formula}</span></td>
-        <td class="pros-cons"><div class="pro"><strong>+</strong> ${v.pros}</div><div class="con"><strong>!</strong> ${v.cons}</div></td>
-        <td><span class="badge b-sea">${v.status}</span></td>
+        <td>${v.city || ""}</td>
+        <td>${v.capacity || ""}</td>
+        <td class="hours-cell"><span class="badge b-${v.hoursTone || "neutral"}">${v.hoursBadge || "À confirmer"}</span><div class="hours-detail">${v.hoursDetail || ""}</div></td>
+        <td><div class="price">${v.priceLabel || "Sur devis"}</div><div class="small">${v.priceSub || ""}</div></td>
+        <td><span class="badge b-${v.formulaTone || "sea"}">${v.formula || ""}</span></td>
+        <td class="pros-cons"><div class="pro"><strong>+</strong> ${v.pros || ""}</div><div class="con"><strong>!</strong> ${v.cons || ""}</div></td>
+        <td><span class="badge b-${v.isAi ? "brass" : "sea"}">${v.status || "À contacter"}</span>${v.isAi && isUnlocked ? ` <button class="del-btn" data-del-custom="${v.id}" title="Supprimer">✕</button>` : ""}</td>
       </tr>`;
   }).join("");
 
+  tbody.querySelectorAll("[data-del-custom]").forEach(b => b.addEventListener("click", () => deleteCustomEntry(b.dataset.delCustom)));
   tbody.querySelectorAll(".thumb-wrap").forEach(box => box.addEventListener("click", () => {
     const imgEl = box.querySelector("img");
     if (imgEl && imgEl.style.display !== "none") openLightbox(box.dataset.img, box.dataset.title);
@@ -2641,36 +2751,40 @@ function renderCivil() {
 
 // Nourriture
 function renderFood() {
-  const list = FOOD.filter(f => foodFilter === "all" || f.tags.includes(foodFilter));
-  document.getElementById("foodBody").innerHTML = list.map(f => `
+  const list = allFood().filter(f => foodFilter === "all" || (f.tags || []).includes(foodFilter));
+  const tbody = document.getElementById("foodBody");
+  tbody.innerHTML = list.map(f => `
     <tr>
-      <td><span class="badge b-${f.eventTone}">${f.event}</span></td>
-      <td><span class="venue-title"><a href="${f.url}" target="_blank" rel="noopener">${f.name} ↗</a></span></td>
-      <td>${f.type}</td>
-      <td>${f.zone}</td>
-      <td><div class="price">${f.price}</div><div class="small">${f.priceSub}</div></td>
-      <td class="price">${f.total}</td>
-      <td class="small" style="color:var(--ink);">${f.included}</td>
-      <td class="pros-cons"><div class="pro"><strong>+</strong> ${f.pros}</div><div class="con"><strong>!</strong> ${f.cons}</div></td>
-      <td><span class="badge b-sea">${f.status}</span></td>
+      <td><span class="badge b-${f.eventTone || "brass"}">${f.event || "8 août"}</span></td>
+      <td><span class="venue-title">${f.url ? `<a href="${f.url}" target="_blank" rel="noopener">${f.name} ↗</a>` : f.name}</span></td>
+      <td>${f.type || ""}</td>
+      <td>${f.zone || ""}</td>
+      <td><div class="price">${f.price || ""}</div><div class="small">${f.priceSub || ""}</div></td>
+      <td class="price">${f.total || ""}</td>
+      <td class="small" style="color:var(--ink);">${f.included || ""}</td>
+      <td class="pros-cons"><div class="pro"><strong>+</strong> ${f.pros || ""}</div><div class="con"><strong>!</strong> ${f.cons || ""}</div></td>
+      <td><span class="badge b-${f.isAi ? "brass" : "sea"}">${f.status || "À explorer"}</span>${f.isAi && isUnlocked ? ` <button class="del-btn" data-del-custom="${f.id}" title="Supprimer">✕</button>` : ""}</td>
     </tr>`).join("");
+  tbody.querySelectorAll("[data-del-custom]").forEach(b => b.addEventListener("click", () => deleteCustomEntry(b.dataset.delCustom)));
 }
 
 // Décoration
 function renderDeco() {
-  const list = DECO.filter(d => decoFilter === "all" || d.tags.includes(decoFilter));
-  document.getElementById("decoBody").innerHTML = list.map(d => `
+  const list = allDeco().filter(d => decoFilter === "all" || (d.tags || []).includes(decoFilter));
+  const tbody = document.getElementById("decoBody");
+  tbody.innerHTML = list.map(d => `
     <tr>
-      <td><span class="badge b-${d.eventTone}">${d.event}</span></td>
+      <td><span class="badge b-${d.eventTone || "brass"}">${d.event || "8 août"}</span></td>
       <td><span class="venue-title">${d.url ? `<a href="${d.url}" target="_blank" rel="noopener">${d.item} ↗</a>` : d.item}</span></td>
-      <td>${d.zone}</td>
-      <td>${d.qty}</td>
-      <td>${d.shop}</td>
-      <td><span class="badge b-neutral">${d.kind}</span></td>
-      <td class="small" style="color:var(--ink);">${d.unit}</td>
-      <td class="price">${d.total}</td>
-      <td><span class="badge b-brass">${d.status}</span></td>
+      <td>${d.zone || ""}</td>
+      <td>${d.qty || ""}</td>
+      <td>${d.shop || ""}</td>
+      <td><span class="badge b-neutral">${d.kind || ""}</span></td>
+      <td class="small" style="color:var(--ink);">${d.unit || ""}</td>
+      <td class="price">${d.total || ""}</td>
+      <td><span class="badge b-brass">${d.status || "Idée"}</span>${d.isAi && isUnlocked ? ` <button class="del-btn" data-del-custom="${d.id}" title="Supprimer">✕</button>` : ""}</td>
     </tr>`).join("");
+  tbody.querySelectorAll("[data-del-custom]").forEach(b => b.addEventListener("click", () => deleteCustomEntry(b.dataset.delCustom)));
 }
 
 document.querySelectorAll("#filterChips .chip").forEach(chip => chip.addEventListener("click", () => {
@@ -3136,14 +3250,74 @@ document.getElementById("btnLogout").addEventListener("click", async () => {
   setUnlockedUi(false);
 });
 
+document.getElementById("aiForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const section = document.getElementById("aiSection").value;
+  const promptEl = document.getElementById("aiPrompt");
+  const btn = document.getElementById("aiSubmit");
+  const fb = document.getElementById("aiFeedback");
+  const prompt = promptEl.value.trim();
+  if (!prompt || !sb) return;
+
+  fb.className = "ai-feedback";
+  fb.textContent = "Recherche en cours avec Gemini… (quelques secondes)";
+  btn.disabled = true;
+  btn.textContent = "Recherche…";
+
+  try {
+    const { data: sess } = await sb.auth.getSession();
+    const token = sess?.session?.access_token;
+    if (!token) {
+      throw new Error("Session expirée : reconnectez-vous.");
+    }
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/wedding-ai`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({ section, prompt })
+    });
+    const json = await res.json();
+    if (!res.ok || !json.ok) {
+      throw new Error(json.error || "Erreur lors de l'enrichissement IA.");
+    }
+
+    promptEl.value = "";
+    if (section === "checklist") {
+      await loadPrivateData();
+      fb.innerHTML = `<span>✓ ${json.count} tâche${json.count > 1 ? "s" : ""} ajoutée${json.count > 1 ? "s" : ""} à la checklist !</span>`;
+    } else {
+      await loadCustomEntries();
+      const labels = { salles: "Salles 8 août", civil: "Civil 24 avril", nourriture: "Nourriture", deco: "Décoration" };
+      fb.innerHTML = `<span>✓ ${json.count} entrée${json.count > 1 ? "s" : ""} ajoutée${json.count > 1 ? "s" : ""} dans <strong>${labels[section]}</strong> !</span>
+        <button type="button" class="btn" style="padding:3px 10px;font-size:0.78rem;" id="btnGoSection">Voir l'onglet →</button>`;
+      document.getElementById("btnGoSection").addEventListener("click", () => {
+        const tabBtn = document.querySelector(`.tab-btn[data-tab="${section}"]`);
+        if (tabBtn) tabBtn.click();
+      });
+    }
+  } catch (err) {
+    fb.className = "ai-feedback err";
+    fb.textContent = err.message || "Erreur inattendue.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "✨ Enrichir";
+  }
+});
+
 async function loadFromSupabase() {
   if (!sb) {
     setSyncStatus("Mode local (hors ligne)", "amber");
     return;
   }
   try {
-    // Favoris publics sur les salles
-    const favsRes = await sb.from("venue_favorites").select("venue_id");
+    // Favoris publics + entrées IA sur les tableaux
+    const [favsRes] = await Promise.all([
+      sb.from("venue_favorites").select("venue_id"),
+      loadCustomEntries()
+    ]);
     if (!favsRes.error && Array.isArray(favsRes.data)) {
       favs = new Set(favsRes.data.map(r => r.venue_id));
       saveFavs();
@@ -3158,6 +3332,9 @@ async function loadFromSupabase() {
           renderVenues();
         });
       })
+      .on("postgres_changes", { event: "*", schema: "public", table: "custom_entries" }, () => {
+        loadCustomEntries();
+      })
       .subscribe();
 
     // Vérifier si une session est déjà active pour la checklist
@@ -3165,6 +3342,7 @@ async function loadFromSupabase() {
     if (sessionData && sessionData.session) {
       setUnlockedUi(true);
       await loadPrivateData();
+      renderVenues(); renderCivil(); renderFood(); renderDeco();
     } else {
       setUnlockedUi(false);
     }
