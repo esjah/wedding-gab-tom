@@ -618,6 +618,18 @@
 
       <div class="search-sort">
         <input class="input" id="searchInput" type="search" placeholder="Rechercher un lieu, une ville…" />
+        <select class="select" id="priceFilter" aria-label="Filtrer par prix">
+          <option value="all">Prix : Tous les tarifs</option>
+          <option value="1000">Prix : ≤ 1 000 €</option>
+          <option value="1500">Prix : ≤ 1 500 €</option>
+          <option value="2000">Prix : ≤ 2 000 €</option>
+          <option value="3000">Prix : ≤ 3 000 €</option>
+          <option value="known">Prix : Tarifs affichés uniquement</option>
+          <option value="quote">Prix : Sur devis uniquement</option>
+        </select>
+        <label class="small" style="display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;white-space:nowrap;">
+          <input type="checkbox" id="includeQuote" checked /> Inclure « Sur devis »
+        </label>
         <select class="select" id="sortSelect" aria-label="Trier par">
           <option value="default">Tri : Référence &amp; Pertinence</option>
           <option value="price">Tri : Tarif croissant</option>
@@ -1765,6 +1777,8 @@ let favs = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '["kok-piraat
 let activeTab = "salles";
 let currentFilter = "all";
 let currentQuery = "";
+let currentPrice = "all";
+let includeQuote = true;
 let currentSort = "default";
 let civilFilter = "all";
 let foodFilter = "all";
@@ -1799,19 +1813,44 @@ document.getElementById("lightbox").addEventListener("click", e => { if (e.targe
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
 
 // Salles
+function isQuotePrice(v) {
+  return /^sur devis/i.test(v.priceLabel.trim());
+}
+
 function getFilteredVenues() {
   const q = currentQuery.trim().toLowerCase();
   let list = VENUES.filter(v => {
     if (currentFilter === "fav" && !favs.has(v.id)) return false;
     if (currentFilter !== "all" && currentFilter !== "fav" && !v.tags.includes(currentFilter)) return false;
+
+    const quote = isQuotePrice(v);
+    if (currentPrice === "known" && quote) return false;
+    if (currentPrice === "quote" && !quote) return false;
+    if (["1000", "1500", "2000", "3000"].includes(currentPrice)) {
+      const max = Number(currentPrice);
+      if (quote) {
+        if (!includeQuote) return false;
+      } else if (v.priceSort > max) {
+        return false;
+      }
+    }
+
     if (q) {
       const hay = `${v.name} ${v.style} ${v.city} ${v.pros} ${v.cons} ${v.priceLabel} ${v.hoursDetail}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
-  if (currentSort === "price") list = [...list].sort((a, b) => a.priceSort - b.priceSort);
-  else if (currentSort === "distance") list = [...list].sort((a, b) => a.minutes - b.minutes);
+  if (currentSort === "price") {
+    list = [...list].sort((a, b) => {
+      const qa = isQuotePrice(a) ? 1 : 0;
+      const qb = isQuotePrice(b) ? 1 : 0;
+      if (qa !== qb) return qa - qb;
+      return a.priceSort - b.priceSort;
+    });
+  } else if (currentSort === "distance") {
+    list = [...list].sort((a, b) => a.minutes - b.minutes);
+  }
   return list;
 }
 
@@ -1943,6 +1982,8 @@ document.getElementById("btnFilterPierre").addEventListener("click", () => {
   if (target) target.click();
 });
 document.getElementById("searchInput").addEventListener("input", e => { currentQuery = e.target.value; renderVenues(); });
+document.getElementById("priceFilter").addEventListener("change", e => { currentPrice = e.target.value; renderVenues(); });
+document.getElementById("includeQuote").addEventListener("change", e => { includeQuote = e.target.checked; renderVenues(); });
 document.getElementById("sortSelect").addEventListener("change", e => { currentSort = e.target.value; renderVenues(); });
 
 document.querySelectorAll("#civilChips .chip").forEach(chip => chip.addEventListener("click", () => {
