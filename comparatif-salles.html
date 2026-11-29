@@ -796,13 +796,34 @@
     min-height: 1.1em;
   }
 
-  /* Assistant IA */
+  /* Assistant IA sticky sous le menu */
+  .ai-sticky-wrap {
+    position: sticky;
+    top: 66px;
+    z-index: 30;
+    background: rgba(246, 242, 235, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(43, 58, 63, 0.08);
+    display: none;
+  }
+  html[data-theme="editorial-3124"] .ai-sticky-wrap {
+    background: rgba(250, 249, 246, 0.96);
+  }
+  .ai-sticky-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 12px 28px;
+  }
+  @media (max-width: 720px) {
+    .ai-sticky-inner { padding: 10px 14px; }
+  }
   .ai-box {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
+    background: linear-gradient(135deg, #ffffff 0%, var(--brass-soft) 100%);
+    border: 1.5px solid var(--brass);
     border-radius: var(--radius);
-    padding: 18px 20px;
-    margin-bottom: 20px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 16px rgba(196, 109, 85, 0.14);
   }
   .ai-box-head {
     display: flex;
@@ -810,17 +831,20 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
   .ai-box-title {
     font-family: var(--serif);
-    font-weight: 500;
-    font-size: 1.3rem;
-    color: var(--ink);
+    font-weight: 600;
+    font-size: 1.18rem;
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .ai-form {
     display: grid;
-    grid-template-columns: 195px 1fr auto;
+    grid-template-columns: 185px 1fr auto;
     gap: 8px;
     align-items: center;
   }
@@ -828,20 +852,22 @@
     .ai-form { grid-template-columns: 1fr; }
   }
   .ai-feedback {
-    margin-top: 10px;
-    font-size: 0.82rem;
+    margin-top: 6px;
+    font-size: 0.81rem;
     color: var(--sea);
-    min-height: 1.1em;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
   }
+  .ai-feedback:empty { display: none; }
   .ai-feedback.err { color: var(--red); }
   .ai-proposals {
-    margin-top: 14px;
-    padding-top: 14px;
+    margin-top: 10px;
+    padding-top: 10px;
     border-top: 1px solid var(--border);
+    max-height: 52vh;
+    overflow-y: auto;
   }
   .ai-proposals-head {
     display: flex;
@@ -1151,6 +1177,30 @@
   </div>
 </header>
 
+<div class="ai-sticky-wrap" id="aiStickyBar">
+  <div class="ai-sticky-inner">
+    <div class="ai-box">
+      <div class="ai-box-head">
+        <span class="ai-box-title">✨ Assistant IA — Enrichir vos listes</span>
+        <span class="badge b-brass">Recherche web Gemini · Validation manuelle</span>
+      </div>
+      <form class="ai-form" id="aiForm">
+        <select class="select" id="aiSection" aria-label="Liste à enrichir">
+          <option value="salles">Salles 8 août (40 pers.)</option>
+          <option value="civil">Civil 24 avril (15 pers.)</option>
+          <option value="nourriture">Nourriture &amp; Bons plans</option>
+          <option value="deco">Décoration &amp; Achats</option>
+          <option value="checklist">Checklist</option>
+        </select>
+        <input class="input" id="aiPrompt" type="text" placeholder="Ex : Trouve 3 food trucks végé près de Lille ou 2 abbayes à moins de 1 500 €…" required />
+        <button class="btn btn-brass" type="submit" id="aiSubmit">✨ Proposer</button>
+      </form>
+      <div class="ai-feedback" id="aiFeedback"></div>
+      <div class="ai-proposals" id="aiProposals" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
 <div class="container">
 
   <!-- ==================== ONGLET 1 : SALLES ==================== -->
@@ -1382,26 +1432,6 @@
     </div>
 
     <div id="checklistApp" style="display:none;">
-    <div class="ai-box">
-      <div class="ai-box-head">
-        <span class="ai-box-title">✨ Assistant IA — Enrichir vos listes (Gab &amp; Tom)</span>
-        <span class="badge b-brass">Recherche web Gemini</span>
-      </div>
-      <form class="ai-form" id="aiForm">
-        <select class="select" id="aiSection" aria-label="Liste à enrichir">
-          <option value="salles">Salles 8 août (40 pers.)</option>
-          <option value="civil">Civil 24 avril (15 pers.)</option>
-          <option value="nourriture">Nourriture &amp; Bons plans</option>
-          <option value="deco">Décoration &amp; Achats</option>
-          <option value="checklist">Checklist</option>
-        </select>
-        <input class="input" id="aiPrompt" type="text" placeholder="Ex : Trouve 3 food trucks végé près de Lille ou 2 abbayes à moins de 1 500 €…" required />
-        <button class="btn btn-brass" type="submit" id="aiSubmit">✨ Enrichir</button>
-      </form>
-      <div class="ai-feedback" id="aiFeedback"></div>
-      <div class="ai-proposals" id="aiProposals" style="display:none;"></div>
-    </div>
-
     <div class="progress-wrap">
       <div class="progress-head">
         <span>
@@ -2782,6 +2812,8 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     activeTab = btn.dataset.tab;
     document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${activeTab}`));
+    const aiSec = document.getElementById("aiSection");
+    if (aiSec && SECTION_LABELS[activeTab]) aiSec.value = activeTab;
   });
 });
 
@@ -3292,8 +3324,10 @@ function setUnlockedUi(unlocked) {
   isUnlocked = unlocked;
   const gate = document.getElementById("checklistGate");
   const app = document.getElementById("checklistApp");
+  const aiBar = document.getElementById("aiStickyBar");
   if (gate) gate.style.display = unlocked ? "none" : "block";
   if (app) app.style.display = unlocked ? "block" : "none";
+  if (aiBar) aiBar.style.display = unlocked ? "block" : "none";
   if (!unlocked) {
     document.getElementById("tabCheckCount").textContent = "🔒";
   }
@@ -3593,7 +3627,7 @@ document.getElementById("aiForm").addEventListener("submit", async e => {
     fb.textContent = err.message || "Erreur inattendue.";
   } finally {
     btn.disabled = false;
-    btn.textContent = "✨ Enrichir";
+    btn.textContent = "✨ Proposer";
   }
 });
 
