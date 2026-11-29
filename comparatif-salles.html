@@ -560,8 +560,8 @@
 
 <nav class="nav-bar" role="tablist" aria-label="Sections du mariage">
   <div class="nav-inner">
-    <button class="tab-btn" role="tab" data-tab="salles" aria-selected="true">Salles 8 août (40 pers.) <span class="tab-count">21</span></button>
-    <button class="tab-btn" role="tab" data-tab="civil" aria-selected="false">Civil 24 avril (15 pers.) <span class="tab-count">8</span></button>
+    <button class="tab-btn" role="tab" data-tab="salles" aria-selected="true">Salles 8 août (40 pers.) <span class="tab-count">28</span></button>
+    <button class="tab-btn" role="tab" data-tab="civil" aria-selected="false">Civil 24 avril (15 pers.) <span class="tab-count">14</span></button>
     <button class="tab-btn" role="tab" data-tab="nourriture" aria-selected="false">Nourriture &amp; Bons plans <span class="tab-count">7</span></button>
     <button class="tab-btn" role="tab" data-tab="deco" aria-selected="false">Décoration &amp; Achats <span class="tab-count">9</span></button>
   </div>
@@ -579,13 +579,13 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Lieux repérés</div>
-        <div class="stat-value">21 lieux</div>
+        <div class="stat-value">28 lieux</div>
         <div class="stat-sub">Tous ≤ 1h30 de Lille (cliquez sur une photo pour agrandir)</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Meilleur tarif 5h vérifié</div>
-        <div class="stat-value">730 € – 750 €</div>
-        <div class="stat-sub">Team Square (Dionysos) · Ferme d'Écavée</div>
+        <div class="stat-label">Meilleur tarif 5h / illimité</div>
+        <div class="stat-value">dès 500 € – 750 €</div>
+        <div class="stat-sub">Ferme de l'Épinette · Team Square · Blanc Maisnil</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Esprit recherché (8 août)</div>
@@ -604,7 +604,7 @@
 
     <div class="controls">
       <div class="chips" id="filterChips" role="group" aria-label="Filtres salles">
-        <button class="chip" data-filter="all" aria-pressed="true">Tous (21)</button>
+        <button class="chip" data-filter="all" aria-pressed="true">Tous (28)</button>
         <button class="chip" data-filter="fav" aria-pressed="false">★ Mes favoris</button>
         <button class="chip" data-filter="pierre" aria-pressed="false">Forts, Abbayes &amp; Pierres</button>
         <button class="chip" data-filter="eau" aria-pressed="false">Péniches &amp; Eau</button>
@@ -672,7 +672,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Pistes repérées</div>
-        <div class="stat-value">8 lieux adaptés</div>
+        <div class="stat-value">14 lieux adaptés</div>
         <div class="stat-sub">Petites salles libres + salons privatifs à Lille</div>
       </div>
       <div class="stat-card">
@@ -689,7 +689,7 @@
 
     <div class="controls">
       <div class="chips" id="civilChips" role="group" aria-label="Filtres 24 avril">
-        <button class="chip" data-civil="all" aria-pressed="true">Tous (8)</button>
+        <button class="chip" data-civil="all" aria-pressed="true">Tous (14)</button>
         <button class="chip" data-civil="salle" aria-pressed="false">Location sèche (traiteur libre)</button>
         <button class="chip" data-civil="resto" aria-pressed="false">Salon privatif / Resto</button>
         <button class="chip" data-civil="lille" aria-pressed="false">Lille centre / Vieux-Lille</button>
@@ -887,6 +887,174 @@ const VENUES = [
     status: "Référence",
     statusTone: "brass",
     tags: ["eau", "insolite", "budget"]
+  },
+  {
+    id: "blanc-maisnil-voute",
+    name: "Domaine du Blanc Maisnil — Salle de la Voûte",
+    style: "Voûtes en briques · Ancien corps de ferme",
+    img: "https://www.1001salles.be/images/provider-capacity/1795643658_6b07590ad95f2-m.jpg",
+    city: "Templeuve / Tournai (BE)",
+    minutes: 20,
+    capacity: "20–80 assis (110 m²)",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Privatisation exclusive · Confirmer fin de soirée 5h (WhatsApp +33 6 10 84 02 45)",
+    priceLabel: "750 € TTC",
+    priceSub: "Location sèche vérifiée (tables & chaises incluses)",
+    priceSort: 750,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "47 lits à 900 m",
+    pros: "Voûtes en briques + cour carrée + 2 jardins à 20 min de Lille pour 750 € TTC ! Note 4,9/5 (13 avis), traiteur libre",
+    cons: "Salle de la Voûte non PMR ; confirmer l'heure limite musicale",
+    url: "https://www.1001salles.be/mariage/domaine-du-blanc-maisnil.aspx",
+    status: "Coup de cœur",
+    statusTone: "brass",
+    tags: ["pierre", "ferme", "budget", "traiteur", "couchages"]
+  },
+  {
+    id: "ferme-epinette",
+    name: "Ferme de l'Épinette",
+    style: "Ancienne ferme rénovée · Cour 600 m²",
+    img: "https://www.1001salles.com/images/provider/4572/1545995596_9172_372106239.jpg",
+    city: "Nieppe (59)",
+    minutes: 20,
+    capacity: "1–150 assis (120 m²)",
+    hoursBadge: "Sans limite d'heure !",
+    hoursTone: "sea",
+    hoursDetail: "Vérifié : aucune limite d'heure pour la musique (site isolé, zéro voisinage)",
+    priceLabel: "dès 500 € TTC",
+    priceSub: "Privatisation dès 500 € (selon jour/nb pers.)",
+    priceSort: 500,
+    caterer: "Oui (BBQ/méchoui OK)",
+    catererTone: "sea",
+    beds: "Hôtel à 4 km",
+    pros: "Sans limite horaire, dès 500 €, traiteur libre, cour de 600 m² (BBQ/méchoui autorisés), grande cuisine + chambre froide, 5/5 (7 avis)",
+    cons: "Style authentique « dans son jus » : vérifier l'état des sanitaires et de la cuisine lors de la visite",
+    url: "https://www.1001salles.com/mariage/ferme-de-l-epinette.aspx",
+    status: "À contacter",
+    statusTone: "brass",
+    tags: ["ferme", "budget", "nuit", "traiteur"]
+  },
+  {
+    id: "ferme-hercule",
+    name: "Ferme d'Hercule",
+    style: "Ferme flamande briques & bois · Cour pavée",
+    img: "https://www.1001salles.com/images/provider/31208/1662377174_6315dcd65c3e1.jpg",
+    city: "Haverskerque (62)",
+    minutes: 45,
+    capacity: "Grange 150 · Étable+Abreuvoir 30–40",
+    hoursBadge: "19h → 5h ou 8h30 → 18h30",
+    hoursTone: "sea",
+    hoursDetail: "Soirée 19h–5h : 1 500 € (Grange) ou 750 € (Étable+Abreuvoir) · Journée 8h30–18h30 : 1 200 € / 750 €",
+    priceLabel: "750 € – 1 500 €",
+    priceSub: "Formule soirée jusqu'à 5h vérifiée (WE mariage 6 500 €)",
+    priceSort: 1500,
+    caterer: "Oui (cuisine pro)",
+    catererTone: "sea",
+    beds: "Option 15–26 lits + spa",
+    pros: "Superbe ferme flamande au carré briques & poutres, pompe à bière, bar, flippers/babyfoot, note 5/5 (10 avis)",
+    cons: "Vérifier qu'ils acceptent la formule journée/soirée (et non le forfait mariage 6 500 €) pour 40 pers. en août",
+    url: "https://www.1001salles.com/mariage/31208-ferme-d-hercule.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["pierre", "ferme", "budget", "nuit", "traiteur", "couchages"]
+  },
+  {
+    id: "saint-andre-arts",
+    name: "Saint André des Arts",
+    style: "Ancien manège à chevaux XIXe · Parc boisé",
+    img: "https://www.1001salles.com/images/provider/7917/1769164383_69734e5f4b206.jpg",
+    city: "Gouy-Saint-André (62)",
+    minutes: 85,
+    capacity: "10–100 assis (250 m²)",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Ouvert toute l'année · Privatisation exclusive · Confirmer fin de soirée",
+    priceLabel: "dès 1 000 € TTC",
+    priceSub: "Tarif vérifié (1001 Salles)",
+    priceSort: 1000,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "32 lits (gîte)",
+    pros: "Hautes colonnes, parquet, plafond bois, parc d'arbres centenaires, traiteur libre, 32 couchages possibles, 5/5",
+    cons: "À ~1h25 de Lille (proche Hesdin / Montreuil-sur-Mer)",
+    url: "https://www.1001salles.com/mariage/saint-andre-des-arts.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["pierre", "insolite", "budget", "traiteur", "couchages"]
+  },
+  {
+    id: "brasserie-moulins-ascq",
+    name: "Brasserie Moulins d'Ascq",
+    style: "Insolite · Brasserie artisanale",
+    img: "https://www.1001salles.com/images/provider/60737/1708944873_65dc6de9c2eca-m.jpg",
+    city: "Villeneuve-d'Ascq (59)",
+    minutes: 15,
+    capacity: "Réception privative",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Demander créneau dimanche journée + nuit",
+    priceLabel: "dès 900 €",
+    priceSub: "Tarif vérifié (1001 Salles)",
+    priceSort: 900,
+    caterer: "À confirmer",
+    catererTone: "neutral",
+    beds: "Hôtels proches",
+    pros: "Lieu atypique et convivial dans une vraie brasserie artisanale à 15 min de Lille, tarif doux, note 5/5",
+    cons: "Vérifier la capacité exacte assise et l'heure limite de fin de soirée",
+    url: "https://www.1001salles.com/mariage/60737-brasserie-moulins-d-ascq.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["insolite", "budget"]
+  },
+  {
+    id: "la-howarderie",
+    name: "La Howarderie",
+    style: "Domaine de caractère · Campagne",
+    img: "https://www.1001salles.com/images/provider/14613/1740576841_67bf1849a0911-m.jpg",
+    city: "Comines (59 / frontière BE)",
+    minutes: 20,
+    capacity: "Petit à grand comité",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Demander créneau journée + nuit",
+    priceLabel: "dès 200 €",
+    priceSub: "Selon espace et formule (5/5 · 9 avis)",
+    priceSort: 800,
+    caterer: "À confirmer",
+    catererTone: "neutral",
+    beds: "Non",
+    pros: "À 20 min de Lille, cadre verdoyant très bien noté (5/5 sur 9 avis), prix d'appel très accessible",
+    cons: "Vérifier le tarif exact pour un mariage de 40 pers. en août",
+    url: "https://www.1001salles.com/mariage/la-howarderie.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["ferme", "budget"]
+  },
+  {
+    id: "lescarpolette",
+    name: "L'Escarpolette",
+    style: "Restaurant & réception au vert",
+    img: "https://www.1001salles.com/images/provider/5875/1446222923_7477_636384032-m.jpg",
+    city: "Mortagne-du-Nord (59)",
+    minutes: 40,
+    capacity: "Réception privative",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Demander privatisation dimanche + nuit",
+    priceLabel: "dès 40,50 € / pers.",
+    priceSub: "Tout compris (~1 620 € pour 40 pers.)",
+    priceSort: 1620,
+    caterer: "Sur place (tout compris)",
+    catererTone: "amber",
+    beds: "Proches",
+    pros: "Excellent tarif tout compris (repas + lieu), noté 4,9/5 sur 8 avis",
+    cons: "Vérifier la liberté de décoration et l'heure de fin",
+    url: "https://www.1001salles.com/mariage/l-escarpolette-59.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["ferme"]
   },
   {
     id: "fort-de-mons",
@@ -1506,6 +1674,120 @@ const CIVIL_VENUES = [
     url: "https://lebusmagiquelille.fr/location/",
     status: "À contacter",
     tags: ["resto", "lille", "budget"]
+  },
+  {
+    name: "Domaine du Blanc Maisnil — Salle de la Voûte",
+    style: "Voûtes en briques · Corps de ferme",
+    img: "https://www.1001salles.be/images/provider-capacity/1795643658_6b07590ad95f2-m.jpg",
+    city: "Templeuve / Tournai (20 min)",
+    capacity: "20–80 assis (110 m²)",
+    hoursBadge: "Privatisation exclusive",
+    hoursTone: "sea",
+    hoursDetail: "Confirmer créneau samedi 24 avril (WhatsApp +33 6 10 84 02 45)",
+    priceLabel: "750 € TTC",
+    priceSub: "Location sèche vérifiée (tables & chaises incluses)",
+    formula: "Traiteur libre",
+    formulaTone: "sea",
+    pros: "Superbes voûtes en briques + jardin privatif à 20 min de Lille, 4,9/5 (13 avis)",
+    cons: "Un peu plus grand que 15 pers. mais reste très chaleureux ; non PMR",
+    url: "https://www.1001salles.be/mariage/domaine-du-blanc-maisnil.aspx",
+    status: "À contacter",
+    tags: ["salle"]
+  },
+  {
+    name: "Ferme d'Hercule — L'Étable & L'Abreuvoir",
+    style: "Ferme flamande · Bar, poêle & jeux",
+    img: "https://www.1001salles.com/images/provider/31208/1662377174_6315dcd65c3e1.jpg",
+    city: "Haverskerque (45 min)",
+    capacity: "30–40 pers. (45 + 55 m²)",
+    hoursBadge: "Sam 8h30–18h30 ou 19h–5h",
+    hoursTone: "sea",
+    hoursDetail: "750 € en journée OU 750 € en soirée jusqu'à 5h (1 250 € avec gîtes 15 pers.)",
+    priceLabel: "750 € TTC",
+    priceSub: "Tarif vérifié (bar, pompe à bière, flippers, babyfoot)",
+    formula: "Traiteur libre",
+    formulaTone: "sea",
+    pros: "Ambiance taverne/salon ultra conviviale pour 15 pers., poêle à bois, possibilité de dormir tous sur place (15 couchages + spa)",
+    cons: "À 45 min de Lille",
+    url: "https://www.1001salles.com/mariage/31208-ferme-d-hercule.aspx",
+    status: "À contacter",
+    tags: ["salle"]
+  },
+  {
+    name: "La Petite Caille",
+    style: "Salle privatisable · Lille Fives",
+    img: "",
+    city: "Lille (Fives)",
+    capacity: "Petit comité / groupe",
+    hoursBadge: "Midi ou Soir",
+    hoursTone: "neutral",
+    hoursDetail: "En ville à Lille · Confirmer créneau samedi 24 avril",
+    priceLabel: "400 € la salle",
+    priceSub: "Tarif repéré (guide Lille Restaurant)",
+    formula: "Salle / Resto",
+    formulaTone: "brass",
+    pros: "Tarif très doux dans Lille intra-muros pour réunir 15 personnes en privé",
+    cons: "Vérifier les conditions repas/boissons",
+    url: "https://lille.restaurant/guides/restaurant-groupe-lille/",
+    status: "À contacter",
+    tags: ["salle", "lille", "budget"]
+  },
+  {
+    name: "L'Estaminet de la Ferme aux Oies",
+    style: "Estaminet de charme · Ferme",
+    img: "",
+    city: "Marcq-en-Barœul (15 min)",
+    capacity: "Privatisation ou grande tablée",
+    hoursBadge: "Samedi midi & soir",
+    hoursTone: "amber",
+    hoursDetail: "Privatisation possible pour mariages & fêtes familiales",
+    priceLabel: "Sur devis",
+    priceSub: "Cuisine d'estaminet généreuse",
+    formula: "Estaminet privatif",
+    formulaTone: "brass",
+    pros: "Cadre de ferme verdoyant tout près de Lille, très chaleureux pour un civil intimiste",
+    cons: "Vérifier le minimum de convives pour privatisation complète",
+    url: "http://lestaminetdelafermeauxoies.fr/nos-privatisations",
+    status: "À contacter",
+    tags: ["resto"]
+  },
+  {
+    name: "Le Porthos",
+    style: "Estaminet flamand · Briques apparentes",
+    img: "",
+    city: "Vieux-Lille (Rue de la Monnaie)",
+    capacity: "Tablée / Espace privatif",
+    hoursBadge: "Samedi midi & soir",
+    hoursTone: "amber",
+    hoursDetail: "Au cœur du Vieux-Lille, accessible à pied depuis le centre",
+    priceLabel: "Budget doux",
+    priceSub: "Carte estaminet flamand",
+    formula: "Estaminet / Resto",
+    formulaTone: "brass",
+    pros: "Murs en briques apparentes, ambiance conviviale typique du Nord en plein Vieux-Lille",
+    cons: "Demander si un espace dédié peut être réservé pour 15 pers.",
+    url: "https://privateaser.com/lieu/48477-le-porthos",
+    status: "À contacter",
+    tags: ["resto", "lille", "budget"]
+  },
+  {
+    name: "Bierbuik",
+    style: "Estaminet-Brewpub · 2 étages",
+    img: "",
+    city: "Vieux-Lille",
+    capacity: "Espace / Étage privatisable",
+    hoursBadge: "Samedi midi & soir",
+    hoursTone: "amber",
+    hoursDetail: "Deux étages, deux ambiances · Privatisation partielle possible",
+    priceLabel: "Sur devis",
+    priceSub: "Cuisine locale & bières artisanales",
+    formula: "Brewpub / Resto",
+    formulaTone: "brass",
+    pros: "Ultra convivial et moderne, zéro chichi, cuisine locale réputée au cœur du Vieux-Lille",
+    cons: "Ambiance animée le samedi soir (prévoir réservation tôt)",
+    url: "https://privateaser.com/lieu/62234-bierbuik",
+    status: "À contacter",
+    tags: ["resto", "lille"]
   },
   {
     name: "Péniche Kok Piraat — Grande tablée",
