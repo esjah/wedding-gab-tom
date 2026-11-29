@@ -1,4 +1,4 @@
-# Brief du mariage
+# Brief du mariage — Mariage Gab et Tom
 
 > Ce fichier rassemble les critères du mariage. Il est mis à jour au fil des échanges.
 
