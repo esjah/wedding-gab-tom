@@ -712,6 +712,46 @@
     font-family: inherit;
   }
 
+  /* Écran de connexion Checklist */
+  .gate-card {
+    max-width: 420px;
+    margin: 32px auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--brass);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    box-shadow: var(--shadow);
+  }
+  .gate-card h3 {
+    margin: 0 0 6px;
+    font-family: Georgia, "Palatino Linotype", serif;
+    font-size: 1.25rem;
+    color: var(--navy);
+  }
+  .gate-card p {
+    margin: 0 0 18px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .gate-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .gate-field label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .gate-error {
+    color: var(--red);
+    font-size: 0.82rem;
+    margin: 8px 0 0;
+    min-height: 1.1em;
+  }
+
   /* Lightbox */
   .lightbox {
     position: fixed;
@@ -806,7 +846,7 @@
     <button class="tab-btn" role="tab" data-tab="civil" aria-selected="false">Civil 24 avril (15 pers.) <span class="tab-count">14</span></button>
     <button class="tab-btn" role="tab" data-tab="nourriture" aria-selected="false">Nourriture &amp; Bons plans <span class="tab-count">7</span></button>
     <button class="tab-btn" role="tab" data-tab="deco" aria-selected="false">Décoration &amp; Achats <span class="tab-count">9</span></button>
-    <button class="tab-btn" role="tab" data-tab="checklist" aria-selected="false">Checklist <span class="tab-count" id="tabCheckCount">0/15</span></button>
+    <button class="tab-btn" role="tab" data-tab="checklist" aria-selected="false">Checklist <span class="tab-count" id="tabCheckCount">🔒</span></button>
   </div>
 </nav>
 
@@ -1089,10 +1129,34 @@
 
   <!-- ==================== ONGLET 4 : CHECKLIST ==================== -->
   <section class="tab-panel" id="panel-checklist" role="tabpanel">
+    <div id="checklistGate" class="gate-card">
+      <h3>Accès privé — Checklist &amp; Invités</h3>
+      <p>Connectez-vous pour consulter, cocher, commenter la checklist et gérer les listes d'invités.</p>
+      <form id="loginForm">
+        <div class="gate-field">
+          <label for="loginUser">Identifiant</label>
+          <input class="input" id="loginUser" type="text" autocomplete="username" placeholder="Identifiant" required />
+        </div>
+        <div class="gate-field">
+          <label for="loginPass">Mot de passe</label>
+          <input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="Mot de passe" required />
+        </div>
+        <button class="btn btn-brass" type="submit" id="loginSubmit" style="width:100%;justify-content:center;">Déverrouiller</button>
+        <div class="gate-error" id="loginError"></div>
+      </form>
+    </div>
+
+    <div id="checklistApp" style="display:none;">
     <div class="progress-wrap">
       <div class="progress-head">
-        <span>Avancement global de la checklist <span class="badge b-sea" id="syncBadge" style="margin-left:8px;">Connexion Supabase…</span></span>
-        <span id="progressText">0 / 15 tâches terminées (0 %)</span>
+        <span>
+          Avancement global de la checklist
+          <span class="badge b-sea" id="syncBadge" style="margin-left:8px;">Connexion Supabase…</span>
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:10px;">
+          <span id="progressText">0 / 15 tâches terminées (0 %)</span>
+          <button class="btn" type="button" id="btnLogout" style="padding:4px 10px;font-size:0.78rem;">Verrouiller</button>
+        </span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
@@ -1187,6 +1251,7 @@
 
     <div class="tip-box">
       <strong>Synchro temps réel activée (Supabase) :</strong> vos coches, commentaires, tâches ajoutées et favoris ★ sont enregistrés en ligne et synchronisés automatiquement entre tous vos appareils (ordi, téléphone, Gab &amp; Tom).
+    </div>
     </div>
   </section>
 
@@ -2961,58 +3026,58 @@ document.getElementById("addTaskForm").addEventListener("submit", e => {
   syncChecklistItemToDb(newItem);
 });
 
-async function loadFromSupabase() {
+let isUnlocked = false;
+let realtimeChannel = null;
+
+function setUnlockedUi(unlocked) {
+  isUnlocked = unlocked;
+  const gate = document.getElementById("checklistGate");
+  const app = document.getElementById("checklistApp");
+  if (gate) gate.style.display = unlocked ? "none" : "block";
+  if (app) app.style.display = unlocked ? "block" : "none";
+  if (!unlocked) {
+    document.getElementById("tabCheckCount").textContent = "🔒";
+  }
+}
+
+async function loadPrivateData() {
   if (!sb) {
     setSyncStatus("Mode local (hors ligne)", "amber");
     return;
   }
-  try {
-    const [itemsRes, favsRes, guestsRes] = await Promise.all([
-      sb.from("checklist_items").select("*").order("position", { ascending: true }).order("created_at", { ascending: true }),
-      sb.from("venue_favorites").select("venue_id"),
-      sb.from("guests").select("*").order("created_at", { ascending: false })
-    ]);
-    if (itemsRes.error || favsRes.error || guestsRes.error) {
-      setSyncStatus("Mode local (erreur connexion)", "amber");
-      return;
-    }
-    if (Array.isArray(itemsRes.data)) {
-      checklist = itemsRes.data.map(r => ({
-        id: r.id,
-        event: r.event,
-        cat: r.category,
-        title: r.title,
-        done: !!r.done,
-        comment: r.comment || "",
-        position: r.position ?? 0
-      }));
-      saveChecklist();
-      renderChecklist();
-    }
-    if (Array.isArray(favsRes.data)) {
-      favs = new Set(favsRes.data.map(r => r.venue_id));
-      saveFavs();
-      renderVenues();
-    }
-    if (Array.isArray(guestsRes.data)) {
-      guests = guestsRes.data.map(r => ({
-        id: r.id,
-        event: r.event,
-        name: r.name,
-        party_size: Number(r.party_size) || 1,
-        status: r.status || "À inviter",
-        diet: r.diet || ""
-      }));
-      saveGuests();
-      renderGuests();
-    }
-    setSyncStatus("● Synchronisé en temps réel", "sea");
+  const [itemsRes, guestsRes] = await Promise.all([
+    sb.from("checklist_items").select("*").order("position", { ascending: true }).order("created_at", { ascending: true }),
+    sb.from("guests").select("*").order("created_at", { ascending: false })
+  ]);
+  if (itemsRes.error || guestsRes.error) {
+    setSyncStatus("Erreur chargement Supabase", "red");
+    return;
+  }
+  if (Array.isArray(itemsRes.data)) {
+    checklist = itemsRes.data.map(r => ({
+      id: r.id, event: r.event, cat: r.category, title: r.title,
+      done: !!r.done, comment: r.comment || "", position: r.position ?? 0
+    }));
+    saveChecklist();
+    renderChecklist();
+  }
+  if (Array.isArray(guestsRes.data)) {
+    guests = guestsRes.data.map(r => ({
+      id: r.id, event: r.event, name: r.name,
+      party_size: Number(r.party_size) || 1,
+      status: r.status || "À inviter", diet: r.diet || ""
+    }));
+    saveGuests();
+    renderGuests();
+  }
+  setSyncStatus("● Synchronisé en temps réel", "sea");
 
-    sb.channel("wedding-realtime")
+  if (!realtimeChannel) {
+    realtimeChannel = sb.channel("wedding-realtime")
       .on("postgres_changes", { event: "*", schema: "public", table: "checklist_items" }, () => {
+        if (!isUnlocked) return;
         const activeEl = document.activeElement;
-        const isTypingComment = activeEl && activeEl.classList && activeEl.classList.contains("check-comment");
-        if (isTypingComment) return;
+        if (activeEl && activeEl.classList && activeEl.classList.contains("check-comment")) return;
         sb.from("checklist_items").select("*").order("position", { ascending: true }).order("created_at", { ascending: true })
           .then(({ data }) => {
             if (!Array.isArray(data)) return;
@@ -3024,18 +3089,10 @@ async function loadFromSupabase() {
             renderChecklist();
           });
       })
-      .on("postgres_changes", { event: "*", schema: "public", table: "venue_favorites" }, () => {
-        sb.from("venue_favorites").select("venue_id").then(({ data }) => {
-          if (!Array.isArray(data)) return;
-          favs = new Set(data.map(r => r.venue_id));
-          saveFavs();
-          renderVenues();
-        });
-      })
       .on("postgres_changes", { event: "*", schema: "public", table: "guests" }, () => {
+        if (!isUnlocked) return;
         const activeEl = document.activeElement;
-        const isTypingDiet = activeEl && activeEl.classList && activeEl.classList.contains("g-diet");
-        if (isTypingDiet) return;
+        if (activeEl && activeEl.classList && activeEl.classList.contains("g-diet")) return;
         sb.from("guests").select("*").order("created_at", { ascending: false }).then(({ data }) => {
           if (!Array.isArray(data)) return;
           guests = data.map(r => ({
@@ -3048,8 +3105,82 @@ async function loadFromSupabase() {
         });
       })
       .subscribe();
-  } catch {
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const userVal = document.getElementById("loginUser").value.trim().toLowerCase();
+  const passVal = document.getElementById("loginPass").value;
+  const errEl = document.getElementById("loginError");
+  const btn = document.getElementById("loginSubmit");
+  errEl.textContent = "";
+  if (!sb) {
+    errEl.textContent = "Connexion au serveur indisponible.";
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Vérification…";
+  const email = userVal.includes("@") ? userVal : `${userVal}@wedding-gab-tom.local`;
+  const { error } = await sb.auth.signInWithPassword({ email, password: passVal });
+  btn.disabled = false;
+  btn.textContent = "Déverrouiller";
+  if (error) {
+    errEl.textContent = "Identifiant ou mot de passe incorrect.";
+    return;
+  }
+  document.getElementById("loginPass").value = "";
+  setUnlockedUi(true);
+  await loadPrivateData();
+});
+
+document.getElementById("btnLogout").addEventListener("click", async () => {
+  if (sb) await sb.auth.signOut();
+  if (realtimeChannel && sb) {
+    sb.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+  }
+  localStorage.removeItem(CHECK_KEY);
+  localStorage.removeItem(GUEST_KEY);
+  checklist = [];
+  guests = [];
+  setUnlockedUi(false);
+});
+
+async function loadFromSupabase() {
+  if (!sb) {
     setSyncStatus("Mode local (hors ligne)", "amber");
+    return;
+  }
+  try {
+    // Favoris publics sur les salles
+    const favsRes = await sb.from("venue_favorites").select("venue_id");
+    if (!favsRes.error && Array.isArray(favsRes.data)) {
+      favs = new Set(favsRes.data.map(r => r.venue_id));
+      saveFavs();
+      renderVenues();
+    }
+    sb.channel("wedding-favs-realtime")
+      .on("postgres_changes", { event: "*", schema: "public", table: "venue_favorites" }, () => {
+        sb.from("venue_favorites").select("venue_id").then(({ data }) => {
+          if (!Array.isArray(data)) return;
+          favs = new Set(data.map(r => r.venue_id));
+          saveFavs();
+          renderVenues();
+        });
+      })
+      .subscribe();
+
+    // Vérifier si une session est déjà active pour la checklist
+    const { data: sessionData } = await sb.auth.getSession();
+    if (sessionData && sessionData.session) {
+      setUnlockedUi(true);
+      await loadPrivateData();
+    } else {
+      setUnlockedUi(false);
+    }
+  } catch {
+    setUnlockedUi(false);
   }
 }
 
@@ -3110,6 +3241,7 @@ document.getElementById("btnCsv").addEventListener("click", () => {
     headers = ["Événement","Prestataire","Type","Zone","Prix/pers","Total estimé","Inclus","Points forts","Vigilances","Lien","Statut"];
     rows = FOOD.map(f => [f.event,f.name,f.type,f.zone,f.price,f.total,f.included,f.pros,f.cons,f.url,f.status]);
   } else if (activeTab === "checklist") {
+    if (!isUnlocked) { alert("Connectez-vous d'abord pour exporter la checklist."); return; }
     filename = "mariage-gab-et-tom-checklist.csv";
     headers = ["Fait","Événement","Catégorie","Tâche","Commentaire"];
     rows = checklist.map(c => [c.done ? "Oui" : "Non", c.event, c.cat, c.title, c.comment]);
@@ -3130,8 +3262,7 @@ renderVenues();
 renderCivil();
 renderFood();
 renderDeco();
-renderChecklist();
-renderGuests();
+setUnlockedUi(false);
 loadFromSupabase();
 </script>
 </body>
