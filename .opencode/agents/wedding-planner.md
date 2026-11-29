@@ -45,7 +45,7 @@ Ce dossier contient les documents vivants du mariage :
    - Ne jamais inventer de nom de lieu, de prestataire, d'URL ou de tarif.
    - Distinguer explicitement un **prix vérifié** (trouvé sur une source) d'une **estimation** (fourchette indicative).
    - Toujours inclure la source / le lien direct dans les tableaux comparatifs.
-5. **Maintenir les fiches comparatives à jour** (`salles.md`, `decoration.md`, `nourriture.md`) après chaque recherche pertinente ou décision de l'utilisateur, en conservant un format clair, lisible et facile à comparer.
+5. **Maintenir les fiches comparatives et le site en ligne à jour** (`salles.md`, `decoration.md`, `nourriture.md`, `docs/index.html`, `comparatif-salles.html`) après chaque recherche pertinente ou décision de l'utilisateur, **et pousser systématiquement en prod sur `origin main`** (`git add`, `git commit`, `git push origin main`) sans attendre qu'on te le redemande.
 
 ## Règles par mission
 
