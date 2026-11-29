@@ -838,6 +838,45 @@
     gap: 8px;
   }
   .ai-feedback.err { color: var(--red); }
+  .ai-proposals {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .ai-proposals-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ai-prop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ai-prop-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .ai-prop-body { flex: 1; min-width: 240px; }
+  .ai-prop-title {
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .ai-prop-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+  .ai-prop-actions { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
 
   /* Lightbox */
   .lightbox {
@@ -1236,6 +1275,7 @@
         <button class="btn btn-brass" type="submit" id="aiSubmit">✨ Enrichir</button>
       </form>
       <div class="ai-feedback" id="aiFeedback"></div>
+      <div class="ai-proposals" id="aiProposals" style="display:none;"></div>
     </div>
 
     <div class="progress-wrap">
@@ -3281,6 +3321,150 @@ document.getElementById("btnLogout").addEventListener("click", async () => {
   setUnlockedUi(false);
 });
 
+let pendingAi = { section: null, items: [] };
+
+const SECTION_LABELS = {
+  salles: "Salles 8 août",
+  civil: "Civil 24 avril",
+  nourriture: "Nourriture",
+  deco: "Décoration",
+  checklist: "Checklist"
+};
+
+async function persistAiProposal(section, item) {
+  if (!sb) throw new Error("Supabase indisponible");
+  if (section === "checklist") {
+    const { error } = await sb.from("checklist_items").upsert({
+      id: item.id,
+      event: item.event,
+      category: item.category,
+      title: item.title,
+      done: false,
+      comment: item.comment || "",
+      position: item.position ?? -100,
+      updated_at: new Date().toISOString()
+    });
+    if (error) throw error;
+    await loadPrivateData();
+  } else {
+    const { error } = await sb.from("custom_entries").upsert({
+      id: item.id,
+      section,
+      data: { ...item, id: item.id, isAi: true }
+    });
+    if (error) throw error;
+    await loadCustomEntries();
+  }
+}
+
+function renderAiProposals() {
+  const box = document.getElementById("aiProposals");
+  const fb = document.getElementById("aiFeedback");
+  if (!pendingAi.items.length) {
+    box.style.display = "none";
+    box.innerHTML = "";
+    return;
+  }
+  const sec = pendingAi.section;
+  const label = SECTION_LABELS[sec] || sec;
+  box.style.display = "block";
+  box.innerHTML = `
+    <div class="ai-proposals-head">
+      <span class="small" style="color:var(--ink);font-weight:600;margin:0;">
+        Propositions à valider pour <strong>${label}</strong> (${pendingAi.items.length}) — rien n'est encore enregistré :
+      </span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-brass" id="aiApproveAll" style="padding:5px 12px;font-size:0.72rem;">✓ Tout valider</button>
+        <button type="button" class="btn" id="aiRejectAll" style="padding:5px 12px;font-size:0.72rem;">Tout ignorer</button>
+      </div>
+    </div>
+    <div class="ai-prop-list">
+      ${pendingAi.items.map((it, idx) => {
+        const title = it.name || it.item || it.title || "Proposition";
+        const metaParts = [it.city || it.zone || it.event, it.style || it.type || it.category || it.shop, it.priceLabel || it.price || it.total].filter(Boolean);
+        const detail = it.pros || it.comment || it.included || "";
+        const linkHtml = it.url ? ` · <a href="${it.url}" target="_blank" rel="noopener" style="color:var(--brass);">Voir le lien ↗</a>` : "";
+        return `
+          <div class="ai-prop-card" data-pidx="${idx}">
+            <div class="ai-prop-body">
+              <div class="ai-prop-title">${escapeHtml(title)}</div>
+              <div class="ai-prop-meta">${escapeHtml(metaParts.join(" · "))}${linkHtml}</div>
+              ${detail ? `<div class="small" style="color:var(--ink);">${escapeHtml(detail)}</div>` : ""}
+            </div>
+            <div class="ai-prop-actions">
+              <button type="button" class="btn btn-brass ai-approve-one" data-pidx="${idx}" style="padding:5px 12px;font-size:0.72rem;">✓ Valider</button>
+              <button type="button" class="btn ai-reject-one" data-pidx="${idx}" style="padding:5px 10px;font-size:0.72rem;">Ignorer</button>
+            </div>
+          </div>`;
+      }).join("")}
+    </div>`;
+
+  box.querySelectorAll(".ai-approve-one").forEach(btn => btn.addEventListener("click", async () => {
+    const idx = Number(btn.dataset.pidx);
+    const item = pendingAi.items[idx];
+    if (!item) return;
+    btn.disabled = true;
+    btn.textContent = "Ajout…";
+    try {
+      await persistAiProposal(sec, item);
+      pendingAi.items.splice(idx, 1);
+      renderAiProposals();
+      fb.className = "ai-feedback";
+      fb.innerHTML = `<span>✓ Ajouté dans <strong>${label}</strong> !</span>
+        ${sec !== "checklist" ? `<button type="button" class="btn" style="padding:3px 10px;font-size:0.72rem;" id="btnGoSection">Voir l'onglet →</button>` : ""}`;
+      const goBtn = document.getElementById("btnGoSection");
+      if (goBtn) goBtn.addEventListener("click", () => {
+        const tabBtn = document.querySelector(`.tab-btn[data-tab="${sec}"]`);
+        if (tabBtn) tabBtn.click();
+      });
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "✓ Valider";
+      fb.className = "ai-feedback err";
+      fb.textContent = err.message || "Erreur lors de l'enregistrement.";
+    }
+  }));
+
+  box.querySelectorAll(".ai-reject-one").forEach(btn => btn.addEventListener("click", () => {
+    const idx = Number(btn.dataset.pidx);
+    pendingAi.items.splice(idx, 1);
+    renderAiProposals();
+  }));
+
+  document.getElementById("aiApproveAll").addEventListener("click", async () => {
+    const allBtn = document.getElementById("aiApproveAll");
+    allBtn.disabled = true;
+    allBtn.textContent = "Validation…";
+    try {
+      const toSave = [...pendingAi.items];
+      for (const it of toSave) {
+        await persistAiProposal(sec, it);
+      }
+      pendingAi.items = [];
+      renderAiProposals();
+      fb.className = "ai-feedback";
+      fb.innerHTML = `<span>✓ ${toSave.length} entrée${toSave.length > 1 ? "s" : ""} validée${toSave.length > 1 ? "s" : ""} dans <strong>${label}</strong> !</span>
+        ${sec !== "checklist" ? `<button type="button" class="btn" style="padding:3px 10px;font-size:0.72rem;" id="btnGoSection">Voir l'onglet →</button>` : ""}`;
+      const goBtn = document.getElementById("btnGoSection");
+      if (goBtn) goBtn.addEventListener("click", () => {
+        const tabBtn = document.querySelector(`.tab-btn[data-tab="${sec}"]`);
+        if (tabBtn) tabBtn.click();
+      });
+    } catch (err) {
+      allBtn.disabled = false;
+      allBtn.textContent = "✓ Tout valider";
+      fb.className = "ai-feedback err";
+      fb.textContent = err.message || "Erreur lors de la validation.";
+    }
+  });
+
+  document.getElementById("aiRejectAll").addEventListener("click", () => {
+    pendingAi = { section: null, items: [] };
+    renderAiProposals();
+    fb.textContent = "Propositions ignorées.";
+  });
+}
+
 document.getElementById("aiForm").addEventListener("submit", async e => {
   e.preventDefault();
   const section = document.getElementById("aiSection").value;
@@ -3312,23 +3496,13 @@ document.getElementById("aiForm").addEventListener("submit", async e => {
     });
     const json = await res.json();
     if (!res.ok || !json.ok) {
-      throw new Error(json.error || "Erreur lors de l'enrichissement IA.");
+      throw new Error(json.error || "Erreur lors de la recherche IA.");
     }
 
     promptEl.value = "";
-    if (section === "checklist") {
-      await loadPrivateData();
-      fb.innerHTML = `<span>✓ ${json.count} tâche${json.count > 1 ? "s" : ""} ajoutée${json.count > 1 ? "s" : ""} à la checklist !</span>`;
-    } else {
-      await loadCustomEntries();
-      const labels = { salles: "Salles 8 août", civil: "Civil 24 avril", nourriture: "Nourriture", deco: "Décoration" };
-      fb.innerHTML = `<span>✓ ${json.count} entrée${json.count > 1 ? "s" : ""} ajoutée${json.count > 1 ? "s" : ""} dans <strong>${labels[section]}</strong> !</span>
-        <button type="button" class="btn" style="padding:3px 10px;font-size:0.78rem;" id="btnGoSection">Voir l'onglet →</button>`;
-      document.getElementById("btnGoSection").addEventListener("click", () => {
-        const tabBtn = document.querySelector(`.tab-btn[data-tab="${section}"]`);
-        if (tabBtn) tabBtn.click();
-      });
-    }
+    pendingAi = { section, items: Array.isArray(json.items) ? json.items : [] };
+    fb.textContent = `${pendingAi.items.length} proposition${pendingAi.items.length > 1 ? "s" : ""} prête${pendingAi.items.length > 1 ? "s" : ""} à vérifier ci-dessous :`;
+    renderAiProposals();
   } catch (err) {
     fb.className = "ai-feedback err";
     fb.textContent = err.message || "Erreur inattendue.";
