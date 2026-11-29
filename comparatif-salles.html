@@ -625,6 +625,93 @@
     border-color: #f0c9c9;
   }
 
+  /* Section Invités dans Checklist */
+  .guests-section {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 2px solid var(--border);
+  }
+  .guests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 560px) {
+    .guests-grid { grid-template-columns: 1fr; }
+  }
+  .guest-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .guest-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .guest-panel-title {
+    margin: 0;
+    font-family: Georgia, "Palatino Linotype", serif;
+    font-size: 1.08rem;
+    color: var(--navy);
+  }
+  .guest-add-form {
+    display: grid;
+    grid-template-columns: 1fr 72px 115px auto;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .guest-add-form .guest-diet-input {
+    grid-column: 1 / -1;
+  }
+  @media (max-width: 560px) {
+    .guest-add-form { grid-template-columns: 1fr 72px; }
+  }
+  .guest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .guest-row {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    display: grid;
+    grid-template-columns: 1fr 66px 112px auto;
+    gap: 6px;
+    align-items: center;
+  }
+  .guest-row .guest-note-row {
+    grid-column: 1 / -1;
+  }
+  .guest-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--navy);
+  }
+  .guest-row.declined .guest-name {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .mini-input, .mini-select {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 5px 8px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    width: 100%;
+    font-family: inherit;
+  }
+
   /* Lightbox */
   .lightbox {
     position: fixed;
@@ -1048,6 +1135,55 @@
     </div>
 
     <div class="checklist-list" id="checklistBody"></div>
+
+    <!-- Section Invités par événement -->
+    <div class="guests-section">
+      <div class="check-group-header" style="margin-bottom:16px;">
+        <h3 class="check-group-title">Listes d'invités par événement</h3>
+        <span class="check-group-meta" id="guestsGlobalMeta">Synchronisé en temps réel (Supabase)</span>
+      </div>
+      <div class="guests-grid">
+        <div class="guest-panel">
+          <div class="guest-panel-head">
+            <h4 class="guest-panel-title">Invités — Samedi 24 avril (Civil)</h4>
+            <span class="badge b-sea" id="guestCountAvril">0 / 15 max</span>
+          </div>
+          <form class="guest-add-form" data-guest-event="24 avril">
+            <input class="mini-input" name="name" type="text" placeholder="Nom / Famille…" required />
+            <input class="mini-input" name="party_size" type="number" min="1" max="20" value="1" title="Nombre de personnes" />
+            <select class="mini-select" name="status">
+              <option value="À inviter">À inviter</option>
+              <option value="Invité">Invité</option>
+              <option value="Confirmé">Confirmé</option>
+              <option value="Décliné">Décliné</option>
+            </select>
+            <button class="btn btn-brass" type="submit" style="padding:5px 10px;font-size:0.8rem;">+ Ajouter</button>
+            <input class="mini-input guest-diet-input" name="diet" type="text" placeholder="Régime / allergies / note (optionnel)…" />
+          </form>
+          <div class="guest-list" id="guestsAvrilBody"></div>
+        </div>
+
+        <div class="guest-panel">
+          <div class="guest-panel-head">
+            <h4 class="guest-panel-title">Invités — Dimanche 8 août (Fête)</h4>
+            <span class="badge b-brass" id="guestCountAout">0 / ~40</span>
+          </div>
+          <form class="guest-add-form" data-guest-event="8 août">
+            <input class="mini-input" name="name" type="text" placeholder="Nom / Famille…" required />
+            <input class="mini-input" name="party_size" type="number" min="1" max="20" value="1" title="Nombre de personnes" />
+            <select class="mini-select" name="status">
+              <option value="À inviter">À inviter</option>
+              <option value="Invité">Invité</option>
+              <option value="Confirmé">Confirmé</option>
+              <option value="Décliné">Décliné</option>
+            </select>
+            <button class="btn btn-brass" type="submit" style="padding:5px 10px;font-size:0.8rem;">+ Ajouter</button>
+            <input class="mini-input guest-diet-input" name="diet" type="text" placeholder="Régime / allergies / note (optionnel)…" />
+          </form>
+          <div class="guest-list" id="guestsAoutBody"></div>
+        </div>
+      </div>
+    </div>
 
     <div class="tip-box">
       <strong>Synchro temps réel activée (Supabase) :</strong> vos coches, commentaires, tâches ajoutées et favoris ★ sont enregistrés en ligne et synchronisés automatiquement entre tous vos appareils (ordi, téléphone, Gab &amp; Tom).
@@ -2561,6 +2697,135 @@ function eventTone(ev) {
 }
 
 const commentTimers = new Map();
+const GUEST_KEY = "mariage-gab-tom-guests-v1";
+const guestTimers = new Map();
+let guests = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(GUEST_KEY));
+    if (Array.isArray(saved)) return saved;
+  } catch {}
+  return [];
+})();
+
+function saveGuests() {
+  localStorage.setItem(GUEST_KEY, JSON.stringify(guests));
+}
+
+function syncGuestToDb(g) {
+  if (!sb) return;
+  setSyncStatus("Enregistrement…", "amber");
+  sb.from("guests").upsert({
+    id: g.id,
+    event: g.event,
+    name: g.name,
+    party_size: Math.max(1, Number(g.party_size) || 1),
+    status: g.status,
+    diet: g.diet || "",
+    updated_at: new Date().toISOString()
+  }).then(({ error }) => {
+    if (error) setSyncStatus("Erreur synchro (sauvé en local)", "red");
+    else setSyncStatus("● Synchronisé en temps réel", "sea");
+  });
+}
+
+function renderGuestBlock(eventKey, bodyId, badgeId, targetMax) {
+  const list = guests.filter(g => g.event === eventKey);
+  const activeTotal = list.filter(g => g.status !== "Décliné").reduce((s, g) => s + (Number(g.party_size) || 1), 0);
+  const confirmedTotal = list.filter(g => g.status === "Confirmé").reduce((s, g) => s + (Number(g.party_size) || 1), 0);
+
+  const badge = document.getElementById(badgeId);
+  if (badge) {
+    const isOver = eventKey === "24 avril" && activeTotal > targetMax;
+    badge.textContent = `${activeTotal} pers. (${confirmedTotal} conf.) / ${eventKey === "24 avril" ? "15 max" : "~40"}`;
+    badge.className = `badge b-${isOver ? "red" : (eventKey === "24 avril" ? "sea" : "brass")}`;
+  }
+
+  const container = document.getElementById(bodyId);
+  if (!container) return;
+  if (!list.length) {
+    container.innerHTML = `<div class="small" style="text-align:center;padding:14px 6px;">Aucun invité ajouté pour le moment.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(g => `
+    <div class="guest-row ${g.status === "Décliné" ? "declined" : ""}" data-gid="${g.id}">
+      <span class="guest-name">${escapeHtml(g.name)}</span>
+      <input class="mini-input g-size" type="number" min="1" max="20" value="${Number(g.party_size) || 1}" title="Nb personnes" />
+      <select class="mini-select g-status">
+        ${["À inviter", "Invité", "Confirmé", "Décliné"].map(st => `<option value="${st}" ${g.status === st ? "selected" : ""}>${st}</option>`).join("")}
+      </select>
+      <button class="del-btn g-del" type="button" title="Retirer">✕</button>
+      <div class="guest-note-row">
+        <input class="mini-input g-diet" type="text" value="${escapeHtml(g.diet)}" placeholder="Régime alimentaire, allergies, remarque…" />
+      </div>
+    </div>
+  `).join("");
+
+  container.querySelectorAll(".guest-row").forEach(row => {
+    const id = row.dataset.gid;
+    const g = guests.find(x => x.id === id);
+    if (!g) return;
+
+    row.querySelector(".g-size").addEventListener("change", e => {
+      g.party_size = Math.max(1, Number(e.target.value) || 1);
+      saveGuests(); renderGuests(); syncGuestToDb(g);
+    });
+    row.querySelector(".g-status").addEventListener("change", e => {
+      g.status = e.target.value;
+      saveGuests(); renderGuests(); syncGuestToDb(g);
+    });
+    row.querySelector(".g-diet").addEventListener("input", e => {
+      g.diet = e.target.value;
+      saveGuests();
+      clearTimeout(guestTimers.get(id));
+      guestTimers.set(id, setTimeout(() => syncGuestToDb(g), 450));
+    });
+    row.querySelector(".g-del").addEventListener("click", async () => {
+      if (confirm(`Retirer « ${g.name} » de la liste ?`)) {
+        guests = guests.filter(x => x.id !== id);
+        saveGuests(); renderGuests();
+        if (sb) {
+          setSyncStatus("Suppression…", "amber");
+          const { error } = await sb.from("guests").delete().eq("id", id);
+          setSyncStatus(error ? "Erreur synchro" : "● Synchronisé en temps réel", error ? "red" : "sea");
+        }
+      }
+    });
+  });
+}
+
+function renderGuests() {
+  renderGuestBlock("24 avril", "guestsAvrilBody", "guestCountAvril", 15);
+  renderGuestBlock("8 août", "guestsAoutBody", "guestCountAout", 40);
+}
+
+document.querySelectorAll(".guest-add-form").forEach(form => {
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const ev = form.dataset.guestEvent;
+    const nameEl = form.querySelector('[name="name"]');
+    const sizeEl = form.querySelector('[name="party_size"]');
+    const statusEl = form.querySelector('[name="status"]');
+    const dietEl = form.querySelector('[name="diet"]');
+    const name = nameEl.value.trim();
+    if (!name) return;
+    const newGuest = {
+      id: "g-" + Date.now(),
+      event: ev,
+      name,
+      party_size: Math.max(1, Number(sizeEl.value) || 1),
+      status: statusEl.value,
+      diet: dietEl.value.trim()
+    };
+    guests.unshift(newGuest);
+    saveGuests();
+    nameEl.value = "";
+    sizeEl.value = "1";
+    dietEl.value = "";
+    renderGuests();
+    syncGuestToDb(newGuest);
+  });
+});
 
 function syncChecklistItemToDb(item) {
   if (!sb) return;
@@ -2702,11 +2967,12 @@ async function loadFromSupabase() {
     return;
   }
   try {
-    const [itemsRes, favsRes] = await Promise.all([
+    const [itemsRes, favsRes, guestsRes] = await Promise.all([
       sb.from("checklist_items").select("*").order("position", { ascending: true }).order("created_at", { ascending: true }),
-      sb.from("venue_favorites").select("venue_id")
+      sb.from("venue_favorites").select("venue_id"),
+      sb.from("guests").select("*").order("created_at", { ascending: false })
     ]);
-    if (itemsRes.error || favsRes.error) {
+    if (itemsRes.error || favsRes.error || guestsRes.error) {
       setSyncStatus("Mode local (erreur connexion)", "amber");
       return;
     }
@@ -2727,6 +2993,18 @@ async function loadFromSupabase() {
       favs = new Set(favsRes.data.map(r => r.venue_id));
       saveFavs();
       renderVenues();
+    }
+    if (Array.isArray(guestsRes.data)) {
+      guests = guestsRes.data.map(r => ({
+        id: r.id,
+        event: r.event,
+        name: r.name,
+        party_size: Number(r.party_size) || 1,
+        status: r.status || "À inviter",
+        diet: r.diet || ""
+      }));
+      saveGuests();
+      renderGuests();
     }
     setSyncStatus("● Synchronisé en temps réel", "sea");
 
@@ -2754,6 +3032,21 @@ async function loadFromSupabase() {
           renderVenues();
         });
       })
+      .on("postgres_changes", { event: "*", schema: "public", table: "guests" }, () => {
+        const activeEl = document.activeElement;
+        const isTypingDiet = activeEl && activeEl.classList && activeEl.classList.contains("g-diet");
+        if (isTypingDiet) return;
+        sb.from("guests").select("*").order("created_at", { ascending: false }).then(({ data }) => {
+          if (!Array.isArray(data)) return;
+          guests = data.map(r => ({
+            id: r.id, event: r.event, name: r.name,
+            party_size: Number(r.party_size) || 1,
+            status: r.status || "À inviter", diet: r.diet || ""
+          }));
+          saveGuests();
+          renderGuests();
+        });
+      })
       .subscribe();
   } catch {
     setSyncStatus("Mode local (hors ligne)", "amber");
@@ -2767,7 +3060,7 @@ document.querySelectorAll("#checkChips .chip").forEach(chip => chip.addEventList
 }));
 
 document.getElementById("btnExportJson").addEventListener("click", () => {
-  const payload = { exportedAt: new Date().toISOString(), favs: [...favs], checklist };
+  const payload = { exportedAt: new Date().toISOString(), favs: [...favs], checklist, guests };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -2838,6 +3131,7 @@ renderCivil();
 renderFood();
 renderDeco();
 renderChecklist();
+renderGuests();
 loadFromSupabase();
 </script>
 </body>
