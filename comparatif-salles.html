@@ -6,24 +6,24 @@
 <title>Mariage Gab et Tom — Carnet de bord (Salles, Nourriture, Déco)</title>
 <style>
   :root {
-    --bg: #f4efe4;
-    --surface: #fffdf8;
-    --surface-soft: #ece4d4;
-    --navy: #142738;
-    --navy-mid: #1f3c54;
-    --ink: #1a242c;
-    --muted: #58646e;
-    --border: #ddd3c0;
-    --brass: #b58435;
-    --brass-soft: #f7edd9;
-    --sea: #1e645b;
-    --sea-soft: #e3f2ef;
+    --bg: #f4f1ea;
+    --surface: #fffdf9;
+    --surface-soft: #eae4d8;
+    --navy: #26231f;
+    --navy-mid: #3a342c;
+    --ink: #22201d;
+    --muted: #645e55;
+    --border: #ddd5c7;
+    --brass: #a88240;
+    --brass-soft: #f5ecdc;
+    --sea: #355446;
+    --sea-soft: #e6efe9;
     --amber: #9b5c14;
     --amber-soft: #fdf1dc;
     --red: #9b2f2f;
     --red-soft: #fbe8e8;
     --radius: 12px;
-    --shadow: 0 4px 18px rgba(20, 39, 56, 0.07);
+    --shadow: 0 4px 18px rgba(38, 35, 31, 0.07);
   }
 
   * { box-sizing: border-box; }
@@ -106,7 +106,7 @@
 
   /* Navigation onglets */
   .nav-bar {
-    background: #10202e;
+    background: #1d1a17;
     border-bottom: 1px solid rgba(255,255,255,0.1);
   }
 
@@ -540,17 +540,15 @@
   <div class="hero-inner">
     <div class="brand">
       <svg class="compass" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2" opacity="0.85"/>
-        <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
-        <polygon points="32,8 37,29 32,26 27,29" fill="currentColor"/>
-        <polygon points="32,56 27,35 32,38 37,35" fill="#fffaf0" opacity="0.65"/>
-        <polygon points="56,32 35,37 38,32 35,27" fill="currentColor" opacity="0.7"/>
-        <polygon points="8,32 29,27 26,32 29,37" fill="currentColor" opacity="0.7"/>
-        <circle cx="32" cy="32" r="3.2" fill="#fffaf0"/>
+        <path d="M12 56V30C12 17 32 8 32 8C32 8 52 17 52 30V56" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18 56V32C18 22 32 15 32 15C32 15 46 22 46 32V56" stroke="currentColor" stroke-width="1.3" opacity="0.65"/>
+        <line x1="8" y1="56" x2="56" y2="56" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="32" cy="27" r="4" stroke="#fffaf0" stroke-width="1.4" opacity="0.85"/>
+        <line x1="32" y1="35" x2="32" y2="56" stroke="currentColor" stroke-width="1.3" opacity="0.55"/>
       </svg>
       <div>
         <h1>Mariage Gab et Tom</h1>
-        <p>Carnet de bord · 24 avril (15 pers.) &amp; 8 août (~40 pers.) · ≤ 1h30 de Lille</p>
+        <p>Esprit ancienne abbaye &amp; vieilles pierres · 24 avril (15 pers.) &amp; 8 août (~40 pers.) · ≤ 1h30 de Lille</p>
       </div>
     </div>
     <div class="hero-actions">
@@ -590,19 +588,18 @@
         <div class="stat-sub">Team Square (Dionysos) · Ferme d'Écavée</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Ambiance envisagée</div>
-        <div class="stat-value">Esprit aventurier / mer</div>
-        <div class="stat-sub">Piste pirates en option — bois, pierre, eau</div>
+        <div class="stat-label">Esprit recherché (8 août)</div>
+        <div class="stat-value">Ancienne abbaye &amp; pierres</div>
+        <div class="stat-sub">Voûtes, pierre, bois patiné &amp; bougies — rien de girly</div>
       </div>
     </section>
 
     <div class="ref-banner">
       <div>
-        <strong>★ Référence de bord : Péniche Kok Piraat (Lille)</strong> —
-        Péniche 1949 bois &amp; hublots + pont supérieur à toit télescopique (60 + 60 places), dès 1 500 € tout inclus ou 150 €/h.
-        Tél. <strong>07 61 76 67 29</strong> · À vérifier : heure max de soirée en cale.
+        <strong>★ Cap du 8 août : Esprit ancienne abbaye, forts &amp; vieilles pierres</strong> —
+        Pistes phares : <strong>Fort de Mons</strong> (47 €/pers. tout compris), <strong>Fort de Seclin</strong> (voûtes briques, traiteur libre), <strong>La Ferme de l'Abbaye</strong> (XVIIe ISMH), <strong>Ferme de Bouchegnies</strong> (abbaye XVIIe, 1 350 € WE) — avec toujours la <strong>Péniche Kok Piraat</strong> en option insolite.
       </div>
-      <a class="btn" href="https://www.kokpiraat.fr/privatiser-la-peniche" target="_blank" rel="noopener">Voir Kok Piraat ↗</a>
+      <button class="btn" id="btnFilterPierre">Filtrer Forts, Abbayes &amp; Pierres</button>
     </div>
 
     <div class="controls">
@@ -774,9 +771,9 @@
   <section class="tab-panel" id="panel-deco" role="tabpanel">
     <section class="summary-grid">
       <div class="stat-card">
-        <div class="stat-label">Direction artistique</div>
-        <div class="stat-value">Carnet de bord chic</div>
-        <div class="stat-sub">Esprit aventure / pirates subtil, zéro kitsch</div>
+        <div class="stat-label">Direction artistique (8 août)</div>
+        <div class="stat-value">Ancienne abbaye &amp; bougies</div>
+        <div class="stat-sub">Vieilles pierres, feuillage, laiton — sobre &amp; intemporel</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Postes initialisés</div>
@@ -785,7 +782,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Budget déco estimé</div>
-        <div class="stat-value">~425 € – 690 €</div>
+        <div class="stat-value">~455 € – 725 €</div>
         <div class="stat-sub">Mix malin location Lille + occasion + DIY</div>
       </div>
       <div class="stat-card">
@@ -796,13 +793,13 @@
     </section>
 
     <div class="ref-banner">
-      <div><strong>Palette suggérée :</strong></div>
+      <div><strong>Palette « Ancienne Abbaye » :</strong></div>
       <div class="palette-bar">
-        <span class="swatch"><span class="swatch-dot" style="background:#142738"></span>Bleu marine</span>
-        <span class="swatch"><span class="swatch-dot" style="background:#e8dec8"></span>Lin &amp; Sable</span>
-        <span class="swatch"><span class="swatch-dot" style="background:#7a5436"></span>Bois brut</span>
-        <span class="swatch"><span class="swatch-dot" style="background:#b58435"></span>Laiton vieilli</span>
-        <span class="swatch"><span class="swatch-dot" style="background:#3e6b5c"></span>Eucalyptus</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#e8e1d3"></span>Pierre calcaire</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#355446"></span>Vert mousse / Cloître</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#6d5139"></span>Bois patiné</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#2b2825"></span>Fer forgé</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#a88240"></span>Laiton vieilli</span>
       </div>
     </div>
 
@@ -1638,7 +1635,7 @@ const DECO = [
   {
     event: "24 avril + 8 août",
     eventTone: "sea",
-    item: "Chemins de table gaze de coton (sable / écru / bleu nuit)",
+    item: "Chemins de table gaze de coton / lin (écru, pierre ou sauge)",
     zone: "Tables invités & honneur",
     qty: "5–6 pièces",
     shop: "Mariage.fr / Save the Deco / Etsy",
@@ -1652,8 +1649,22 @@ const DECO = [
   {
     event: "24 avril + 8 août",
     eventTone: "sea",
-    item: "Lanternes métal/bois + bougies LED piliers",
-    zone: "Tables, allée, entrée",
+    item: "Chandeliers & bougeoirs laiton / fer forgé + longs cierges ivoire",
+    zone: "Centres de table",
+    qty: "20–25 bougeoirs + 30 cierges",
+    shop: "Vinted / Leboncoin / Emmaüs + IKEA / Sostrene Grene",
+    url: "https://locadeco.fr/",
+    kind: "Occasion + Neuf",
+    unit: "~2–4 € / bougeoir (est.)",
+    total: "~60 – 95 €",
+    status: "Idée",
+    tags: ["deux", "occasion", "location"]
+  },
+  {
+    event: "24 avril + 8 août",
+    eventTone: "sea",
+    item: "Lanternes métal noir / laiton + bougies LED piliers",
+    zone: "Entrée, cloître, allée, escaliers",
     qty: "10–12 lanternes + 25 bougies",
     shop: "Locadeco (Lille) ou IKEA / Action",
     url: "https://locadeco.fr/produit/bougie-led-h18cm-d7cm",
@@ -1664,23 +1675,9 @@ const DECO = [
     tags: ["deux", "location"]
   },
   {
-    event: "24 avril + 8 août",
-    eventTone: "sea",
-    item: "Bougeoirs & chandeliers laiton / doré vieilli",
-    zone: "Centres de table",
-    qty: "15–20 pièces",
-    shop: "Vinted / Leboncoin / Emmaüs / Locadeco",
-    url: "https://locadeco.fr/",
-    kind: "Occasion / Loc.",
-    unit: "~2–4 € (est.)",
-    total: "~45 – 70 €",
-    status: "Idée",
-    tags: ["deux", "occasion", "location"]
-  },
-  {
     event: "8 août",
     eventTone: "brass",
-    item: "Grand chevalet bois + panneau « Bienvenue à bord »",
+    item: "Grand chevalet bois + panneau de bienvenue (papier coton / bois)",
     zone: "Entrée / Accueil",
     qty: "1 chevalet + 1 panneau",
     shop: "Locadeco (Lille) + panneau DIY",
@@ -1694,8 +1691,8 @@ const DECO = [
   {
     event: "8 août",
     eventTone: "brass",
-    item: "Arche bois (cérémonie ou fond photobooth)",
-    zone: "Cérémonie / Photo",
+    item: "Arche bois (cérémonie ou fond photo dans la cour)",
+    zone: "Cérémonie / Cour / Photo",
     qty: "1 arche",
     shop: "Locadeco (Lille) ou Rêveries & Bois (HdF)",
     url: "https://locadeco.fr/location-arche-mariage-nord",
@@ -1708,8 +1705,8 @@ const DECO = [
   {
     event: "8 août",
     eventTone: "brass",
-    item: "Guirlandes lumineuses guinguette / LED blanc chaud",
-    zone: "Plafond, terrasse, extérieur",
+    item: "Guirlandes lumineuses blanc chaud (effet voûtes / cour d'abbaye)",
+    zone: "Voûtes, plafond, cour",
     qty: "3–4 guirlandes",
     shop: "Locadeco (Lille) ou Action / Leroy Merlin",
     url: "https://locadeco.fr/produit/guirlande-led-440m",
@@ -1722,42 +1719,42 @@ const DECO = [
   {
     event: "24 avril + 8 août",
     eventTone: "sea",
-    item: "Bouteilles verre ambré/bleu + eucalyptus & fleurs séchées",
-    zone: "Centres de table",
-    qty: "15–20 bouteilles + 4–5 bottes",
-    shop: "Récupération / Vinted + fleuriste local",
+    item: "Soliflores / Dame-jeanne verre + feuillage (olivier, eucalyptus, lierre, fleurs blanches)",
+    zone: "Centres de table & cérémonie",
+    qty: "15–20 vases + 5–6 bottes",
+    shop: "Récupération / Vinted / Emmaüs + fleuriste local",
     url: "",
     kind: "Occasion + Neuf",
     unit: "~10–15 € / botte (est.)",
-    total: "~50 – 80 €",
+    total: "~60 – 95 €",
     status: "Idée",
     tags: ["deux", "occasion"]
   },
   {
     event: "8 août",
     eventTone: "brass",
-    item: "Papeterie carnet de bord (plan de table carte ancienne, menus, cire)",
+    item: "Papeterie esprit manuscrit / abbaye (papier vergé, menus, sceaux de cire)",
     zone: "Tables & accueil",
     qty: "Pour 40 pers.",
-    shop: "Cultura / Sostrene Grene / Etsy",
-    url: "https://www.etsy.com/fr/market/nautical_wedding_table_decorations",
+    shop: "Cultura / Sostrene Grene / Cotton Bird / Etsy",
+    url: "https://cottonbird.fr/",
     kind: "DIY / Neuf",
     unit: "—",
-    total: "~35 – 60 €",
+    total: "~40 – 65 €",
     status: "Idée",
     tags: ["occasion"]
   },
   {
     event: "8 août",
     eventTone: "brass",
-    item: "Touches pirates subtiles (malle/coffre urne, corde marine, boussoles, tonneau)",
-    zone: "Coin urne / Photobooth",
-    qty: "3–5 pièces fortes",
-    shop: "Leboncoin / Brocantes Lille / Locadeco",
-    url: "",
-    kind: "Occasion / Loc.",
+    item: "Pièces de caractère (grand miroir ancien plan de table, coffret verre/bois urne)",
+    zone: "Accueil / Coin urne",
+    qty: "2–3 pièces fortes",
+    shop: "Locadeco (Lille) / Leboncoin / Brocantes",
+    url: "https://locadeco.fr/",
+    kind: "Location / Occasion",
     unit: "—",
-    total: "~40 – 90 €",
+    total: "~40 – 80 €",
     status: "Idée",
     tags: ["occasion", "location"]
   }
@@ -1941,6 +1938,10 @@ document.querySelectorAll("#filterChips .chip").forEach(chip => chip.addEventLis
   document.querySelectorAll("#filterChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
   currentFilter = chip.dataset.filter; renderVenues();
 }));
+document.getElementById("btnFilterPierre").addEventListener("click", () => {
+  const target = document.querySelector('#filterChips .chip[data-filter="pierre"]');
+  if (target) target.click();
+});
 document.getElementById("searchInput").addEventListener("input", e => { currentQuery = e.target.value; renderVenues(); });
 document.getElementById("sortSelect").addEventListener("change", e => { currentSort = e.target.value; renderVenues(); });
 

@@ -10,7 +10,7 @@
 - **Budget global indicatif** : _À définir (priorité aux meilleurs tarifs)_
 
 ## Critères Salle
-- **Style recherché** : Cadre sympa, ouvert aux lieux insolites (pour le 8 août, ~40 pers.)
+- **Style recherché** : **Esprit ancienne abbaye, vieilles pierres, voûtes, charme historique** (pour le 8 août, ~40 pers.) — ouvert aussi aux forts/fermes d'abbaye/lieux de caractère
 - **Budget salle** : Le plus intéressant possible (rapport cadre / prix)
 - **Couchages sur place** : _À définir (bonus apprécié)_
 - **Extérieur / Plan B pluie** : _À définir_
@@ -18,8 +18,8 @@
 - **Autres contraintes** : Max 1h30 de Lille · **Format journée + nuit complète (environ 10h → 5h/6h du matin)**, sans couvre-feu à minuit/2h
 
 ## Critères Décoration
-- **Thème / Ambiance** : Piste éventuelle autour des **pirates** (non confirmée, à garder en mémoire sans en faire un critère prioritaire)
-- **Palette de couleurs** : _À définir_
+- **Thème / Ambiance** : **Ancienne abbaye / Vieilles pierres & lueur de bougies** (pour le 8 août — sobre, chaleureux, intemporel, rien de trop girly)
+- **Palette de couleurs** : Pierre calcaire / écru, vert mousse & eucalyptus, bois patiné, fer forgé, laiton vieilli
 - **Budget déco** : _À définir_
 - **Achat / Location / DIY / Seconde main** : _À définir_
 
