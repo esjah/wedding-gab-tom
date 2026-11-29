@@ -1,0 +1,3573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="googlebot" content="noindex, nofollow" />
+<title>Mariage Gab et Tom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #faf9f6;
+    --surface: #ffffff;
+    --surface-soft: #f5f3ee;
+    --navy: #181818;
+    --navy-mid: #2f2f2f;
+    --ink: #1b1b1b;
+    --muted: #6f6c66;
+    --border: #e6e2da;
+    --brass: #8c734b;
+    --brass-soft: #f6f2ea;
+    --sea: #3d5a4c;
+    --sea-soft: #eef3f0;
+    --amber: #8e5f23;
+    --amber-soft: #faf3e8;
+    --red: #993939;
+    --red-soft: #faeded;
+    --radius: 6px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Barre de navigation éditoriale (style Emma & Jules) */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 28px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .monogram {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    appearance: none;
+    background: none;
+    border: none;
+    border-bottom: 1.5px solid transparent;
+    color: var(--muted);
+    padding: 8px 12px;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.18s, border-color 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn[aria-selected="true"] {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .tab-count {
+    font-size: 0.68rem;
+    letter-spacing: 0;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .tab-btn[aria-selected="true"] .tab-count {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* Hero éditorial */
+  .hero {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 46px 28px 42px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      padding: 30px 20px 28px;
+      gap: 22px;
+    }
+  }
+
+  .hero-kicker {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    margin: 0 0 12px;
+    font-weight: 500;
+  }
+
+  .brand h1 {
+    margin: 0 0 18px;
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .hero-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 0.84rem;
+    color: var(--muted);
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .hero-dates strong {
+    color: var(--ink);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+    filter: contrast(0.98) saturate(0.92);
+  }
+  @media (max-width: 860px) {
+    .hero-photo { height: 170px; }
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s;
+  }
+  .btn:hover { background: var(--ink); color: #fff; }
+
+  .btn-brass {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .btn-brass:hover { background: #363636; border-color: #363636; }
+
+  .container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 34px 28px 72px;
+  }
+  @media (max-width: 720px) {
+    .container { padding: 24px 16px 56px; }
+    .nav-inner { padding: 0 16px; }
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+
+  .stat-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+
+  .stat-label {
+    font-size: 0.69rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .stat-value {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  .stat-sub {
+    font-size: 0.79rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .ref-banner {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 0.87rem;
+  }
+
+  .ref-banner strong { color: var(--ink); font-weight: 600; }
+
+  .controls {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover { border-color: var(--ink); color: var(--ink); }
+  .chip[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  .search-sort {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .input, .select {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-family: var(--sans);
+  }
+  .input:focus, .select:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+  .input { min-width: 210px; }
+
+  .count-bar {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 12px 2px;
+  }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 1120px;
+  }
+
+  thead th {
+    background: var(--bg-soft);
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fcfbf9; }
+  tbody tr.is-ref { background: #faf7f0; }
+  tbody tr.is-ref:hover { background: #f6f1e6; }
+  tbody tr.is-excluded { opacity: 0.55; }
+
+  .fav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.15rem;
+    padding: 2px 4px;
+    color: #d0cabf;
+    line-height: 1;
+  }
+  .fav-btn.active { color: var(--brass); }
+
+  /* Thumbnail */
+  .thumb-wrap {
+    width: 92px;
+    height: 62px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .thumb-wrap:hover img { transform: scale(1.06); }
+
+  .thumb-fallback {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-align: center;
+    padding: 4px;
+    line-height: 1.2;
+  }
+
+  .venue-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.2;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .venue-title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .venue-title a:hover {
+    color: var(--brass);
+    text-decoration: underline;
+  }
+  .venue-meta {
+    font-size: 0.77rem;
+    color: var(--muted);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .b-brass { background: var(--brass-soft); color: #755b33; border: 1px solid #e5dac5; }
+  .b-sea { background: var(--sea-soft); color: var(--sea); }
+  .b-amber { background: var(--amber-soft); color: var(--amber); }
+  .b-red { background: var(--red-soft); color: var(--red); }
+  .b-neutral { background: var(--surface-soft); color: var(--muted); }
+
+  .price { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .small { font-size: 0.77rem; color: var(--muted); margin-top: 3px; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .hours-cell { min-width: 145px; }
+  .hours-detail { font-size: 0.77rem; color: var(--muted); margin-top: 4px; }
+
+  .pros-cons { font-size: 0.81rem; min-width: 240px; }
+  .pros-cons .pro { margin-bottom: 4px; }
+  .pros-cons .con { color: var(--muted); }
+
+  /* Palette Déco */
+  .palette-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+  .swatch-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.12);
+  }
+
+  .tip-box {
+    margin-top: 20px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .tip-box strong { color: var(--ink); }
+
+  /* Checklist */
+  .progress-wrap {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .progress-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--ink);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+    width: 0%;
+  }
+
+  .add-task-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: 155px 140px 1fr 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (max-width: 960px) {
+    .add-task-form { grid-template-columns: 1fr 1fr; }
+    .add-task-form .full-span { grid-column: 1 / -1; }
+  }
+
+  .checklist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .check-group { margin-bottom: 28px; }
+  .check-group:last-child { margin-bottom: 0; }
+  .check-group-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .check-group-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .check-group-meta {
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .check-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: start;
+    transition: opacity 0.15s, background 0.15s;
+  }
+  .check-card.done {
+    background: var(--bg-soft);
+    opacity: 0.72;
+  }
+  .check-card.done .check-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .check-box {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+  .check-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+  .check-title {
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+  .check-comment {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 34px;
+  }
+  .check-comment:focus {
+    outline: none;
+    border-color: var(--ink);
+    background: var(--surface);
+  }
+  .del-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.82rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .del-btn:hover {
+    color: var(--red);
+    background: var(--red-soft);
+  }
+
+  /* Section Invités dans Checklist */
+  .guests-section {
+    margin-top: 34px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+  }
+  .guests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 560px) {
+    .guests-grid { grid-template-columns: 1fr; }
+  }
+  .guest-panel {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .guest-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .guest-panel-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .guest-add-form {
+    display: grid;
+    grid-template-columns: 1fr 72px 115px auto;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .guest-add-form .guest-diet-input { grid-column: 1 / -1; }
+  @media (max-width: 560px) {
+    .guest-add-form { grid-template-columns: 1fr 72px; }
+  }
+  .guest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .guest-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1fr 66px 112px auto;
+    gap: 6px;
+    align-items: center;
+  }
+  .guest-row .guest-note-row { grid-column: 1 / -1; }
+  .guest-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .guest-row.declined .guest-name {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .mini-input, .mini-select {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    width: 100%;
+    font-family: inherit;
+  }
+
+  /* Écran de connexion Checklist */
+  .gate-card {
+    max-width: 420px;
+    margin: 40px auto;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    text-align: center;
+  }
+  .gate-card h3 {
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-size: 1.65rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .gate-card p {
+    margin: 0 0 22px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .gate-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+  .gate-field label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .gate-error {
+    color: var(--red);
+    font-size: 0.82rem;
+    margin: 10px 0 0;
+    min-height: 1.1em;
+  }
+
+  /* Assistant IA */
+  .ai-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .ai-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ai-box-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+  .ai-form {
+    display: grid;
+    grid-template-columns: 195px 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .ai-form { grid-template-columns: 1fr; }
+  }
+  .ai-feedback {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: var(--sea);
+    min-height: 1.1em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .ai-feedback.err { color: var(--red); }
+  .ai-proposals {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .ai-proposals-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ai-prop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ai-prop-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .ai-prop-body { flex: 1; min-width: 240px; }
+  .ai-prop-title {
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .ai-prop-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+  .ai-prop-actions { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 18, 18, 0.84);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    max-width: 780px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+  }
+  .lightbox-card img {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: cover;
+    display: block;
+    background: var(--ink);
+  }
+  .lightbox-bar {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lightbox-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  footer {
+    margin-top: 38px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" role="tablist" aria-label="Sections du mariage">
+  <div class="nav-inner">
+    <span class="monogram">G&amp;T</span>
+    <div class="nav-links">
+      <button class="tab-btn" role="tab" data-tab="salles" aria-selected="true">Salles 8 août <span class="tab-count">28</span></button>
+      <button class="tab-btn" role="tab" data-tab="civil" aria-selected="false">Civil 24 avril <span class="tab-count">14</span></button>
+      <button class="tab-btn" role="tab" data-tab="nourriture" aria-selected="false">Nourriture <span class="tab-count">7</span></button>
+      <button class="tab-btn" role="tab" data-tab="deco" aria-selected="false">Décoration <span class="tab-count">9</span></button>
+      <button class="tab-btn" role="tab" data-tab="checklist" aria-selected="false">Checklist <span class="tab-count" id="tabCheckCount">🔒</span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <p class="hero-kicker">Carnet d'organisation</p>
+      <h1>Mariage Gab et Tom</h1>
+      <div class="hero-dates">
+        <div><strong>Samedi 24 avril</strong>Mariage civil · 15 personnes max</div>
+        <div><strong>Dimanche 8 août</strong>Réception &amp; fête · ~40 personnes</div>
+      </div>
+    </div>
+    <img class="hero-photo" src="https://www.1001salles.com/images/provider/661/1722590307_66aca463b317d.jpg" alt="Ambiance pierre et voûtes" referrerpolicy="no-referrer" />
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ==================== ONGLET 1 : SALLES ==================== -->
+  <section class="tab-panel active" id="panel-salles" role="tabpanel">
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">Deux escales prévues</div>
+        <div class="stat-value">24 avril &amp; 8 août</div>
+        <div class="stat-sub">Civil : 15 pers. max · Fête d'août : ~40 pers.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lieux repérés</div>
+        <div class="stat-value">28 lieux</div>
+        <div class="stat-sub">Tous ≤ 1h30 de Lille (cliquez sur une photo pour agrandir)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Meilleur tarif 5h / illimité</div>
+        <div class="stat-value">dès 500 € – 750 €</div>
+        <div class="stat-sub">Ferme de l'Épinette · Team Square · Blanc Maisnil</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Esprit recherché (8 août)</div>
+        <div class="stat-value">Ancienne abbaye &amp; pierres</div>
+        <div class="stat-sub">Voûtes, pierre, bois patiné &amp; bougies — rien de girly</div>
+      </div>
+    </section>
+
+    <div class="ref-banner">
+      <div>
+        <strong>★ Cap du 8 août : Esprit ancienne abbaye, forts &amp; vieilles pierres</strong> —
+        Pistes phares : <strong>Fort de Mons</strong> (47 €/pers. tout compris), <strong>Fort de Seclin</strong> (voûtes briques, traiteur libre), <strong>La Ferme de l'Abbaye</strong> (XVIIe ISMH), <strong>Ferme de Bouchegnies</strong> (abbaye XVIIe, 1 350 € WE) — avec toujours la <strong>Péniche Kok Piraat</strong> en option insolite.
+      </div>
+      <button class="btn" id="btnFilterPierre">Filtrer Forts, Abbayes &amp; Pierres</button>
+    </div>
+
+    <div class="controls">
+      <div class="chips" id="filterChips" role="group" aria-label="Filtres salles">
+        <button class="chip" data-filter="all" aria-pressed="true">Tous (28)</button>
+        <button class="chip" data-filter="fav" aria-pressed="false">★ Mes favoris</button>
+        <button class="chip" data-filter="pierre" aria-pressed="false">Forts, Abbayes &amp; Pierres</button>
+        <button class="chip" data-filter="eau" aria-pressed="false">Péniches &amp; Eau</button>
+        <button class="chip" data-filter="ferme" aria-pressed="false">Fermes &amp; Granges</button>
+        <button class="chip" data-filter="insolite" aria-pressed="false">Insolite</button>
+        <button class="chip" data-filter="budget" aria-pressed="false">Budget ≤ 1 500 €</button>
+        <button class="chip" data-filter="nuit" aria-pressed="false">5h/6h ou illimité</button>
+        <button class="chip" data-filter="traiteur" aria-pressed="false">Traiteur libre</button>
+        <button class="chip" data-filter="couchages" aria-pressed="false">Avec couchages</button>
+      </div>
+
+      <div class="search-sort">
+        <input class="input" id="searchInput" type="search" placeholder="Rechercher un lieu, une ville…" />
+        <select class="select" id="priceFilter" aria-label="Filtrer par prix">
+          <option value="all">Prix : Tous les tarifs</option>
+          <option value="1000">Prix : ≤ 1 000 €</option>
+          <option value="1500">Prix : ≤ 1 500 €</option>
+          <option value="2000">Prix : ≤ 2 000 €</option>
+          <option value="3000">Prix : ≤ 3 000 €</option>
+          <option value="known">Prix : Tarifs affichés uniquement</option>
+          <option value="quote">Prix : Sur devis uniquement</option>
+        </select>
+        <label class="small" style="display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;white-space:nowrap;">
+          <input type="checkbox" id="includeQuote" checked /> Inclure « Sur devis »
+        </label>
+        <select class="select" id="sortSelect" aria-label="Trier par">
+          <option value="default">Tri : Référence &amp; Pertinence</option>
+          <option value="price">Tri : Tarif croissant</option>
+          <option value="distance">Tri : Distance de Lille</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="count-bar" id="countBar">Affichage de 16 lieux sur 16</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="fav-col" title="Favori">★</th>
+            <th>Aperçu</th>
+            <th>Lieu &amp; Style</th>
+            <th>Zone &amp; Distance</th>
+            <th>Capacité</th>
+            <th>Horaires sur place</th>
+            <th>Tarif (vérifié / estimé)</th>
+            <th>Traiteur libre</th>
+            <th>Couchages</th>
+            <th>Points forts &amp; Vigilances</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== ONGLET 1B : CIVIL 24 AVRIL ==================== -->
+  <section class="tab-panel" id="panel-civil" role="tabpanel">
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">Date &amp; Format</div>
+        <div class="stat-value">Samedi 24 avril</div>
+        <div class="stat-sub">Mariage civil en petit comité · 15 personnes max</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pistes repérées</div>
+        <div class="stat-value">14 lieux adaptés</div>
+        <div class="stat-sub">Petites salles libres + salons privatifs à Lille</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Option salle sèche</div>
+        <div class="stat-value">450 € – 530 €</div>
+        <div class="stat-sub">Salle Cosy (Hem) · Athéna 1 (jusqu'à 5h)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Option salon resto</div>
+        <div class="stat-value">~25 € – 45 € / pers.</div>
+        <div class="stat-sub">Soit ~400 € – 675 € tout compris, zéro vaisselle</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="chips" id="civilChips" role="group" aria-label="Filtres 24 avril">
+        <button class="chip" data-civil="all" aria-pressed="true">Tous (14)</button>
+        <button class="chip" data-civil="salle" aria-pressed="false">Location sèche (traiteur libre)</button>
+        <button class="chip" data-civil="resto" aria-pressed="false">Salon privatif / Resto</button>
+        <button class="chip" data-civil="lille" aria-pressed="false">Lille centre / Vieux-Lille</button>
+        <button class="chip" data-civil="budget" aria-pressed="false">Budget doux</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Aperçu</th>
+            <th>Lieu &amp; Style</th>
+            <th>Zone</th>
+            <th>Capacité</th>
+            <th>Horaires sur place</th>
+            <th>Tarif (vérifié / estimé)</th>
+            <th>Formule</th>
+            <th>Points forts &amp; Vigilances</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="civilBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== ONGLET 2 : NOURRITURE ==================== -->
+  <section class="tab-panel" id="panel-nourriture" role="tabpanel">
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">Pistes initialisées</div>
+        <div class="stat-value">7 bons plans</div>
+        <div class="stat-sub">Buffet, BBQ/brasero, méchoui, food truck &amp; civil</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Fourchette 8 août (40 pers.)</div>
+        <div class="stat-value">20 € – 35 € / pers.</div>
+        <div class="stat-sub">Soit ~800 € à 1 400 € pour le repas principal</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Option 24 avril (15 pers.)</div>
+        <div class="stat-value">~220 € – 450 €</div>
+        <div class="stat-sub">Buffet livré ou grande tablée au restaurant</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Astuce boissons</div>
+        <div class="stat-value">Caviste avec reprise</div>
+        <div class="stat-sub">Zéro gaspillage dans les salles libres de traiteur</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="chips" id="foodChips" role="group" aria-label="Filtres nourriture">
+        <button class="chip" data-food="all" aria-pressed="true">Tous (7)</button>
+        <button class="chip" data-food="aout" aria-pressed="false">8 août (40 pers.)</button>
+        <button class="chip" data-food="avril" aria-pressed="false">24 avril (15 pers.)</button>
+        <button class="chip" data-food="convivial" aria-pressed="false">BBQ / Food truck / Poêlon</button>
+        <button class="chip" data-food="traiteur" aria-pressed="false">Buffet / Traiteur</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Événement</th>
+            <th>Prestataire / Plan</th>
+            <th>Type</th>
+            <th>Zone</th>
+            <th>Prix / pers.</th>
+            <th>Total estimé</th>
+            <th>Inclus &amp; Régimes</th>
+            <th>Points forts &amp; Vigilances</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="foodBody"></tbody>
+      </table>
+    </div>
+
+    <div class="tip-box">
+      <strong>Combinaison rapport qualité/prix recommandée (40 pers.) :</strong>
+      Vin d'honneur préparé ou acheté chez un artisan (planches charcuterie/fromages + boissons caviste avec reprise) +
+      <strong>BBQ / Brasero / Poêlon géant / Food truck</strong> pour le plat chaud (~22–26 €/pers.) +
+      dessert chez un pâtissier local (~5–7 €/pers.) = un festin complet autour de <strong>35–45 €/pers. tout compris</strong>.
+    </div>
+  </section>
+
+  <!-- ==================== ONGLET 3 : DÉCORATION ==================== -->
+  <section class="tab-panel" id="panel-deco" role="tabpanel">
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">Direction artistique (8 août)</div>
+        <div class="stat-value">Ancienne abbaye &amp; bougies</div>
+        <div class="stat-sub">Vieilles pierres, feuillage, laiton — sobre &amp; intemporel</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Postes initialisés</div>
+        <div class="stat-value">9 éléments clés</div>
+        <div class="stat-sub">Dimensionnés pour 40 pers. (4–5 tables)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Budget déco estimé</div>
+        <div class="stat-value">~455 € – 725 €</div>
+        <div class="stat-sub">Mix malin location Lille + occasion + DIY</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Réutilisable sur les 2 dates</div>
+        <div class="stat-value">4 postes clés</div>
+        <div class="stat-sub">Sert le 24 avril (15 pers.) puis le 8 août (40 pers.)</div>
+      </div>
+    </section>
+
+    <div class="ref-banner">
+      <div><strong>Palette « Ancienne Abbaye » :</strong></div>
+      <div class="palette-bar">
+        <span class="swatch"><span class="swatch-dot" style="background:#e8e1d3"></span>Pierre calcaire</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#355446"></span>Vert mousse / Cloître</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#6d5139"></span>Bois patiné</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#2b2825"></span>Fer forgé</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#a88240"></span>Laiton vieilli</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="chips" id="decoChips" role="group" aria-label="Filtres déco">
+        <button class="chip" data-deco="all" aria-pressed="true">Tous (9)</button>
+        <button class="chip" data-deco="deux" aria-pressed="false">Réutilisable 24 avril + 8 août</button>
+        <button class="chip" data-deco="location" aria-pressed="false">Location Lille</button>
+        <button class="chip" data-deco="occasion" aria-pressed="false">Occasion / DIY</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Événement</th>
+            <th>Élément déco</th>
+            <th>Zone</th>
+            <th>Quantité (40 pers.)</th>
+            <th>Où acheter / louer</th>
+            <th>Type</th>
+            <th>Prix unitaire</th>
+            <th>Total estimé</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="decoBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== ONGLET 4 : CHECKLIST ==================== -->
+  <section class="tab-panel" id="panel-checklist" role="tabpanel">
+    <div id="checklistGate" class="gate-card">
+      <h3>Accès privé — Checklist &amp; Invités</h3>
+      <p>Connectez-vous pour consulter, cocher, commenter la checklist et gérer les listes d'invités.</p>
+      <form id="loginForm">
+        <div class="gate-field">
+          <label for="loginUser">Identifiant</label>
+          <input class="input" id="loginUser" type="text" autocomplete="username" placeholder="Identifiant" required />
+        </div>
+        <div class="gate-field">
+          <label for="loginPass">Mot de passe</label>
+          <input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="Mot de passe" required />
+        </div>
+        <button class="btn btn-brass" type="submit" id="loginSubmit" style="width:100%;justify-content:center;">Déverrouiller</button>
+        <div class="gate-error" id="loginError"></div>
+      </form>
+    </div>
+
+    <div id="checklistApp" style="display:none;">
+    <div class="ai-box">
+      <div class="ai-box-head">
+        <span class="ai-box-title">✨ Assistant IA — Enrichir vos listes (Gab &amp; Tom)</span>
+        <span class="badge b-brass">Recherche web Gemini</span>
+      </div>
+      <form class="ai-form" id="aiForm">
+        <select class="select" id="aiSection" aria-label="Liste à enrichir">
+          <option value="salles">Salles 8 août (40 pers.)</option>
+          <option value="civil">Civil 24 avril (15 pers.)</option>
+          <option value="nourriture">Nourriture &amp; Bons plans</option>
+          <option value="deco">Décoration &amp; Achats</option>
+          <option value="checklist">Checklist</option>
+        </select>
+        <input class="input" id="aiPrompt" type="text" placeholder="Ex : Trouve 3 food trucks végé près de Lille ou 2 abbayes à moins de 1 500 €…" required />
+        <button class="btn btn-brass" type="submit" id="aiSubmit">✨ Enrichir</button>
+      </form>
+      <div class="ai-feedback" id="aiFeedback"></div>
+      <div class="ai-proposals" id="aiProposals" style="display:none;"></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span>
+          Avancement global de la checklist
+          <span class="badge b-sea" id="syncBadge" style="margin-left:8px;">Connexion Supabase…</span>
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:10px;">
+          <span id="progressText">0 / 15 tâches terminées (0 %)</span>
+          <button class="btn" type="button" id="btnLogout" style="padding:4px 10px;font-size:0.78rem;">Verrouiller</button>
+        </span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <form class="add-task-form" id="addTaskForm">
+      <select class="select" id="newTaskEvent" aria-label="Événement">
+        <option value="8 août">8 août (Fête)</option>
+        <option value="24 avril">24 avril (Civil)</option>
+        <option value="Commun">Commun</option>
+      </select>
+      <select class="select" id="newTaskCat" aria-label="Catégorie">
+        <option value="Salle">Salle</option>
+        <option value="Nourriture">Nourriture</option>
+        <option value="Déco">Déco</option>
+        <option value="Invités">Invités</option>
+        <option value="Admin">Admin</option>
+        <option value="Autre">Autre</option>
+      </select>
+      <input class="input full-span" id="newTaskTitle" type="text" placeholder="Nouvelle tâche à ajouter…" required />
+      <input class="input full-span" id="newTaskComment" type="text" placeholder="Commentaire / note (optionnel)…" />
+      <button class="btn btn-brass" type="submit">+ Ajouter</button>
+    </form>
+
+    <div class="controls">
+      <div class="chips" id="checkChips" role="group" aria-label="Filtres checklist">
+        <button class="chip" data-check="all" aria-pressed="true">Toutes</button>
+        <button class="chip" data-check="24 avril" aria-pressed="false">24 avril (Civil)</button>
+        <button class="chip" data-check="8 août" aria-pressed="false">8 août (Fête)</button>
+        <button class="chip" data-check="Commun" aria-pressed="false">Commun</button>
+        <button class="chip" data-check="todo" aria-pressed="false">À faire</button>
+        <button class="chip" data-check="done" aria-pressed="false">Terminées</button>
+      </div>
+    </div>
+
+    <div class="checklist-list" id="checklistBody"></div>
+
+    <!-- Section Invités par événement -->
+    <div class="guests-section">
+      <div class="check-group-header" style="margin-bottom:16px;">
+        <h3 class="check-group-title">Listes d'invités par événement</h3>
+        <span class="check-group-meta" id="guestsGlobalMeta">Synchronisé en temps réel (Supabase)</span>
+      </div>
+      <div class="guests-grid">
+        <div class="guest-panel">
+          <div class="guest-panel-head">
+            <h4 class="guest-panel-title">Invités — Samedi 24 avril (Civil)</h4>
+            <span class="badge b-sea" id="guestCountAvril">0 / 15 max</span>
+          </div>
+          <form class="guest-add-form" data-guest-event="24 avril">
+            <input class="mini-input" name="name" type="text" placeholder="Nom / Famille…" required />
+            <input class="mini-input" name="party_size" type="number" min="1" max="20" value="1" title="Nombre de personnes" />
+            <select class="mini-select" name="status">
+              <option value="À inviter">À inviter</option>
+              <option value="Invité">Invité</option>
+              <option value="Confirmé">Confirmé</option>
+              <option value="Décliné">Décliné</option>
+            </select>
+            <button class="btn btn-brass" type="submit" style="padding:5px 10px;font-size:0.8rem;">+ Ajouter</button>
+            <input class="mini-input guest-diet-input" name="diet" type="text" placeholder="Régime / allergies / note (optionnel)…" />
+          </form>
+          <div class="guest-list" id="guestsAvrilBody"></div>
+        </div>
+
+        <div class="guest-panel">
+          <div class="guest-panel-head">
+            <h4 class="guest-panel-title">Invités — Dimanche 8 août (Fête)</h4>
+            <span class="badge b-brass" id="guestCountAout">0 / ~40</span>
+          </div>
+          <form class="guest-add-form" data-guest-event="8 août">
+            <input class="mini-input" name="name" type="text" placeholder="Nom / Famille…" required />
+            <input class="mini-input" name="party_size" type="number" min="1" max="20" value="1" title="Nombre de personnes" />
+            <select class="mini-select" name="status">
+              <option value="À inviter">À inviter</option>
+              <option value="Invité">Invité</option>
+              <option value="Confirmé">Confirmé</option>
+              <option value="Décliné">Décliné</option>
+            </select>
+            <button class="btn btn-brass" type="submit" style="padding:5px 10px;font-size:0.8rem;">+ Ajouter</button>
+            <input class="mini-input guest-diet-input" name="diet" type="text" placeholder="Régime / allergies / note (optionnel)…" />
+          </form>
+          <div class="guest-list" id="guestsAoutBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Synchro temps réel activée (Supabase) :</strong> vos coches, commentaires, tâches ajoutées et favoris ★ sont enregistrés en ligne et synchronisés automatiquement entre tous vos appareils (ordi, téléphone, Gab &amp; Tom).
+    </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Mariage Gab et Tom · Synchronisé en temps réel via Supabase · Hébergé sur GitHub Pages.</span>
+    <span>Note calendrier : en 2027, le 24 avril est un samedi et le 8 août un dimanche.</span>
+  </footer>
+</div>
+
+<!-- Lightbox photo -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu du lieu">
+  <div class="lightbox-card">
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-bar">
+      <span class="lightbox-title" id="lbTitle"></span>
+      <button class="btn" id="lbClose">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const VENUES = [
+  {
+    id: "kok-piraat",
+    ref: true,
+    name: "★ Péniche Kok Piraat",
+    style: "Péniche 1949 · Sur la Deûle",
+    img: "https://static.wixstatic.com/media/ac015b_e3654e40b4c948d8b11d0b86b179a0fd~mv2.jpg/v1/crop/x_593,y_0,w_4430,h_3744/fill/w_439,h_371,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/220924-147.jpg",
+    city: "Lille (EuraTechnologies)",
+    minutes: 10,
+    capacity: "60 cale + 60 pont",
+    hoursBadge: "À confirmer (nuit)",
+    hoursTone: "amber",
+    hoursDetail: "Resto ven/sam jusqu'à 00h, dim 11h30–17h · Demander extension nuit en cale",
+    priceLabel: "dès 1 500 €",
+    priceSub: "Tout inclus (bar+resto) ou 150 €/h",
+    priceSort: 1500,
+    caterer: "2 formules (sèche ou Chef)",
+    catererTone: "sea",
+    beds: "Non",
+    pros: "Bois & hublots + pont supérieur toit télescopique (plan B pluie) ; clin d'œil pirates ; 07 61 76 67 29",
+    cons: "Vérifier l'heure limite de nuit en cale (3h–5h ?) et la privatisation dimanche journée",
+    url: "https://www.kokpiraat.fr/privatiser-la-peniche",
+    status: "Référence",
+    statusTone: "brass",
+    tags: ["eau", "insolite", "budget"]
+  },
+  {
+    id: "blanc-maisnil-voute",
+    name: "Domaine du Blanc Maisnil — Salle de la Voûte",
+    style: "Voûtes en briques · Ancien corps de ferme",
+    img: "https://www.1001salles.be/images/provider-capacity/1795643658_6b07590ad95f2-m.jpg",
+    city: "Templeuve / Tournai (BE)",
+    minutes: 20,
+    capacity: "20–80 assis (110 m²)",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Privatisation exclusive · Confirmer fin de soirée 5h (WhatsApp +33 6 10 84 02 45)",
+    priceLabel: "750 € TTC",
+    priceSub: "Location sèche vérifiée (tables & chaises incluses)",
+    priceSort: 750,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "47 lits à 900 m",
+    pros: "Voûtes en briques + cour carrée + 2 jardins à 20 min de Lille pour 750 € TTC ! Note 4,9/5 (13 avis), traiteur libre",
+    cons: "Salle de la Voûte non PMR ; confirmer l'heure limite musicale",
+    url: "https://www.1001salles.be/mariage/domaine-du-blanc-maisnil.aspx",
+    status: "Coup de cœur",
+    statusTone: "brass",
+    tags: ["pierre", "ferme", "budget", "traiteur", "couchages"]
+  },
+  {
+    id: "ferme-epinette",
+    name: "Ferme de l'Épinette",
+    style: "Ancienne ferme rénovée · Cour 600 m²",
+    img: "https://www.1001salles.com/images/provider/4572/1545995596_9172_372106239.jpg",
+    city: "Nieppe (59)",
+    minutes: 20,
+    capacity: "1–150 assis (120 m²)",
+    hoursBadge: "Sans limite d'heure !",
+    hoursTone: "sea",
+    hoursDetail: "Vérifié : aucune limite d'heure pour la musique (site isolé, zéro voisinage)",
+    priceLabel: "dès 500 € TTC",
+    priceSub: "Privatisation dès 500 € (selon jour/nb pers.)",
+    priceSort: 500,
+    caterer: "Oui (BBQ/méchoui OK)",
+    catererTone: "sea",
+    beds: "Hôtel à 4 km",
+    pros: "Sans limite horaire, dès 500 €, traiteur libre, cour de 600 m² (BBQ/méchoui autorisés), grande cuisine + chambre froide, 5/5 (7 avis)",
+    cons: "Style authentique « dans son jus » : vérifier l'état des sanitaires et de la cuisine lors de la visite",
+    url: "https://www.1001salles.com/mariage/ferme-de-l-epinette.aspx",
+    status: "À contacter",
+    statusTone: "brass",
+    tags: ["ferme", "budget", "nuit", "traiteur"]
+  },
+  {
+    id: "ferme-hercule",
+    name: "Ferme d'Hercule",
+    style: "Ferme flamande briques & bois · Cour pavée",
+    img: "https://www.1001salles.com/images/provider/31208/1662377174_6315dcd65c3e1.jpg",
+    city: "Haverskerque (62)",
+    minutes: 45,
+    capacity: "Grange 150 · Étable+Abreuvoir 30–40",
+    hoursBadge: "19h → 5h ou 8h30 → 18h30",
+    hoursTone: "sea",
+    hoursDetail: "Soirée 19h–5h : 1 500 € (Grange) ou 750 € (Étable+Abreuvoir) · Journée 8h30–18h30 : 1 200 € / 750 €",
+    priceLabel: "750 € – 1 500 €",
+    priceSub: "Formule soirée jusqu'à 5h vérifiée (WE mariage 6 500 €)",
+    priceSort: 1500,
+    caterer: "Oui (cuisine pro)",
+    catererTone: "sea",
+    beds: "Option 15–26 lits + spa",
+    pros: "Superbe ferme flamande au carré briques & poutres, pompe à bière, bar, flippers/babyfoot, note 5/5 (10 avis)",
+    cons: "Vérifier qu'ils acceptent la formule journée/soirée (et non le forfait mariage 6 500 €) pour 40 pers. en août",
+    url: "https://www.1001salles.com/mariage/31208-ferme-d-hercule.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["pierre", "ferme", "budget", "nuit", "traiteur", "couchages"]
+  },
+  {
+    id: "saint-andre-arts",
+    name: "Saint André des Arts",
+    style: "Ancien manège à chevaux XIXe · Parc boisé",
+    img: "https://www.1001salles.com/images/provider/7917/1769164383_69734e5f4b206.jpg",
+    city: "Gouy-Saint-André (62)",
+    minutes: 85,
+    capacity: "10–100 assis (250 m²)",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Ouvert toute l'année · Privatisation exclusive · Confirmer fin de soirée",
+    priceLabel: "dès 1 000 € TTC",
+    priceSub: "Tarif vérifié (1001 Salles)",
+    priceSort: 1000,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "32 lits (gîte)",
+    pros: "Hautes colonnes, parquet, plafond bois, parc d'arbres centenaires, traiteur libre, 32 couchages possibles, 5/5",
+    cons: "À ~1h25 de Lille (proche Hesdin / Montreuil-sur-Mer)",
+    url: "https://www.1001salles.com/mariage/saint-andre-des-arts.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["pierre", "insolite", "budget", "traiteur", "couchages"]
+  },
+  {
+    id: "brasserie-moulins-ascq",
+    name: "Brasserie Moulins d'Ascq",
+    style: "Insolite · Brasserie artisanale",
+    img: "https://www.1001salles.com/images/provider/60737/1708944873_65dc6de9c2eca-m.jpg",
+    city: "Villeneuve-d'Ascq (59)",
+    minutes: 15,
+    capacity: "Réception privative",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Demander créneau dimanche journée + nuit",
+    priceLabel: "dès 900 €",
+    priceSub: "Tarif vérifié (1001 Salles)",
+    priceSort: 900,
+    caterer: "À confirmer",
+    catererTone: "neutral",
+    beds: "Hôtels proches",
+    pros: "Lieu atypique et convivial dans une vraie brasserie artisanale à 15 min de Lille, tarif doux, note 5/5",
+    cons: "Vérifier la capacité exacte assise et l'heure limite de fin de soirée",
+    url: "https://www.1001salles.com/mariage/60737-brasserie-moulins-d-ascq.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["insolite", "budget"]
+  },
+  {
+    id: "la-howarderie",
+    name: "La Howarderie",
+    style: "Domaine de caractère · Campagne",
+    img: "https://www.1001salles.com/images/provider/14613/1740576841_67bf1849a0911-m.jpg",
+    city: "Comines (59 / frontière BE)",
+    minutes: 20,
+    capacity: "Petit à grand comité",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Demander créneau journée + nuit",
+    priceLabel: "dès 200 €",
+    priceSub: "Selon espace et formule (5/5 · 9 avis)",
+    priceSort: 800,
+    caterer: "À confirmer",
+    catererTone: "neutral",
+    beds: "Non",
+    pros: "À 20 min de Lille, cadre verdoyant très bien noté (5/5 sur 9 avis), prix d'appel très accessible",
+    cons: "Vérifier le tarif exact pour un mariage de 40 pers. en août",
+    url: "https://www.1001salles.com/mariage/la-howarderie.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["ferme", "budget"]
+  },
+  {
+    id: "lescarpolette",
+    name: "L'Escarpolette",
+    style: "Restaurant & réception au vert",
+    img: "https://www.1001salles.com/images/provider/5875/1446222923_7477_636384032-m.jpg",
+    city: "Mortagne-du-Nord (59)",
+    minutes: 40,
+    capacity: "Réception privative",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Demander privatisation dimanche + nuit",
+    priceLabel: "dès 40,50 € / pers.",
+    priceSub: "Tout compris (~1 620 € pour 40 pers.)",
+    priceSort: 1620,
+    caterer: "Sur place (tout compris)",
+    catererTone: "amber",
+    beds: "Proches",
+    pros: "Excellent tarif tout compris (repas + lieu), noté 4,9/5 sur 8 avis",
+    cons: "Vérifier la liberté de décoration et l'heure de fin",
+    url: "https://www.1001salles.com/mariage/l-escarpolette-59.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["ferme"]
+  },
+  {
+    id: "fort-de-mons",
+    name: "Fort de Mons",
+    style: "Fort historique · Voûtes en briques",
+    img: "https://www.1001salles.com/images/provider/661/1722590307_66aca463b317d.jpg",
+    city: "Mons-en-Barœul (59)",
+    minutes: 10,
+    capacity: "50–200 assis (400 m²)",
+    hoursBadge: "À confirmer (nuit)",
+    hoursTone: "amber",
+    hoursDetail: "Ouvert toute l'année · Privatisation exclusive · Confirmer fin de soirée 5h",
+    priceLabel: "47 € / pers. TTC",
+    priceSub: "Formule Mariage (repas + vin + sono) · Réception dès 37 €/pers.",
+    priceSort: 1880,
+    caterer: "Sur place (tout compris)",
+    catererTone: "amber",
+    beds: "Hôtels à 1 km",
+    pros: "Voûtes d'un ancien fort militaire à 10 min de Lille (métro + parking gratuit) ; note 5/5 (19 avis) ; ~1 880 € tout compris pour 40 pers.",
+    cons: "Capacité annoncée dès 50 pers. (vérifier OK pour ~40 pers.) ; non accessible PMR",
+    url: "https://www.1001salles.com/mariage/fort-de-mons.aspx",
+    status: "À contacter",
+    statusTone: "brass",
+    tags: ["pierre", "insolite"]
+  },
+  {
+    id: "fort-de-seclin",
+    name: "Fort de Seclin",
+    style: "Fort militaire 1870 · Voûtes briques",
+    img: "https://sites.google.com/sitesv-images-rt/APXyLQcZ2Spm95R22Yta43LIxLEYAhdqPunyj_gsq_wVHh2ViYcnLquta07-HYGgca7ZSYVpb6RLKX7meJj0LHV0yUJQKelZjJ0ykfbnzql-7rQq51h3ppwzWwQgGAogtbHVdsCrOmuKOrrfm9NCZX1khWz-Cee4V17rqZJu8DQzlOCV9h2xOSvG_Tn17K-kaQfD38aKV3nU0BQtcEaTgLc=w1280",
+    city: "Seclin (59)",
+    minutes: 15,
+    capacity: "Jusqu'à 80 assis",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Confirmer créneau journée + nuit (tél. 03 20 97 14 18)",
+    priceLabel: "Sur devis",
+    priceSub: "Salle meublée, libre de traiteur",
+    priceSort: 1600,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "Hôtels proches",
+    pros: "Seul fort de la ceinture resté intact : salle voûtée briques rouges + cour extérieure + prairie + parking 150 places ; liberté totale déco/traiteur",
+    cons: "Demander le tarif exact et l'heure limite sonore de nuit",
+    url: "https://sites.google.com/view/fortseclin/salon-de-r%C3%A9ceptions",
+    status: "À contacter",
+    statusTone: "brass",
+    tags: ["pierre", "insolite", "traiteur"]
+  },
+  {
+    id: "ferme-abbaye-clairmarais",
+    name: "La Ferme de l'Abbaye",
+    style: "Abbaye / Grange XVIIe (classée ISMH)",
+    img: "https://www.1001salles.com/images/provider/2571/1545926409_8508_706619158.jpg",
+    city: "Clairmarais (62)",
+    minutes: 50,
+    capacity: "Le Salon 50 assis · Germoir 110",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Ouvert toute l'année · Privatisation exclusive · Confirmer fin nuit",
+    priceLabel: "Sur devis",
+    priceSub: "Mobilier, vaisselle & cuisine pro inclus",
+    priceSort: 1900,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "Hôtels à 4 km",
+    pros: "Briques & pierres XVIIe classées Monument Historique au cœur du Marais Audomarois ; salle Le Salon pile pour 40–50 pers. ; traiteur libre",
+    cons: "Pas de couchages sur place ; vérifier tarif journée et limite horaire",
+    url: "https://www.1001salles.com/mariage/la-ferme-de-l-abbaye.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["pierre", "ferme", "traiteur"]
+  },
+  {
+    id: "ferme-templiers",
+    name: "Ferme des Templiers de Fléchinelle",
+    style: "Ferme fortifiée médiévale (XIIIe)",
+    img: "",
+    city: "Enquin-lez-Guinegatte (62)",
+    minutes: 60,
+    capacity: "Grange + Chartil (jusqu'à 150)",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Forfait nuit du mariage avec 26 couchages inclus · Confirmer horaires",
+    priceLabel: "Sur devis",
+    priceSub: "2 salles + 26 couchages + sono inclus",
+    priceSort: 2600,
+    caterer: "À confirmer",
+    catererTone: "neutral",
+    beds: "26 lits inclus",
+    pros: "Commanderie / ferme fortifiée médiévale en pierre pleine de caractère ; 26 couchages linge fourni + sono dans la salle",
+    cons: "Souvent tarifé en formule week-end : vérifier l'intérêt pour 40 personnes",
+    url: "https://mariages.net/domaine-mariage/ferme-des-templiers-de-flechinelle--e173583",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["pierre", "ferme", "insolite", "couchages"]
+  },
+  {
+    id: "abbaye-saint-benoit",
+    name: "Abbaye Saint-Benoît",
+    style: "Abbaye du XIe siècle · Pierre & Briques",
+    img: "https://www.1001salles.com/images/provider/1220/1460120724_7533_376335441.jpg",
+    city: "Ham-en-Artois (62)",
+    minutes: 50,
+    capacity: "40–180 assis (divisible)",
+    hoursBadge: "Fermé début août !",
+    hoursTone: "red",
+    hoursDetail: "Fermé les 3 premières semaines d'août (donc indispo le 8 août — OK le 24 avril !)",
+    priceLabel: "dès 70 € / pers.",
+    priceSub: "Tout compris (menu + boissons, traiteur imposé)",
+    priceSort: 2800,
+    caterer: "Imposé (Duhamel-Jovenin)",
+    catererTone: "amber",
+    beds: "Ch. d'hôtes à 2 km",
+    pros: "Authentique abbaye du XIe siècle avec parc verdoyant, note 5/5, salle divisible dès 40 pers.",
+    cons: "Fermeture annuelle les 3 premières semaines d'août (incompatible avec le 8 août)",
+    url: "https://www.1001salles.com/mariage/abbaye-saint-benoit.aspx",
+    status: "Écarté (8 août)",
+    statusTone: "red",
+    excluded: true,
+    tags: ["pierre"]
+  },
+  {
+    id: "ferme-ecavee",
+    name: "Ferme d'Écavée (Romantikhütte / Carina)",
+    style: "Ferme belge & chalet bois",
+    img: "https://images.squarespace-cdn.com/content/v1/5eb126bbf2de600cdc887184/1707467068929-T896JI8CVTNXNHU2TEGF/L1060016-1.jpg",
+    city: "Celles / Molenbaix (BE)",
+    minutes: 30,
+    capacity: "Petite / moy. réception",
+    hoursBadge: "Jusqu'à 5h vérifié",
+    hoursTone: "sea",
+    hoursDetail: "Fin de soirée autorisée à 05h00 · Heure d'arrivée à caler ensemble",
+    priceLabel: "750 € / 1 500 €",
+    priceSub: "Romantikhütte 750 € · Carina 1 500 €",
+    priceSort: 750,
+    caterer: "Boissons sur place",
+    catererTone: "amber",
+    beds: "13 ch. hôtel",
+    pros: "Domaine au vert à 30 min de Lille ; chalet bois Romantikhütte très atypique ; 5h garanti",
+    cons: "Pas d'apport de boissons extérieures ; demander grille boissons/repas",
+    url: "https://www.bavettebistrocabane.be/",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["ferme", "insolite", "budget", "nuit", "couchages"]
+  },
+  {
+    id: "team-square",
+    name: "Team Square — Dionysos / Ouranos",
+    style: "Salle moderne / Loisirs",
+    img: "https://team-square.fr/wp-content/uploads/2024/07/IMG_3514-1536x1152.jpg",
+    city: "Hénin-Beaumont (62)",
+    minutes: 25,
+    capacity: "40 (65 m²) ou 50 (75 m²)",
+    hoursBadge: "9h → 5h vérifié",
+    hoursTone: "sea",
+    hoursDetail: "Dès 9h jusqu'à 5h du matin (7j/7, astreinte incluse) · Déco veille possible",
+    priceLabel: "730 € / 950 €",
+    priceSub: "Loc. seule (−50 % tout inclus)",
+    priceSort: 730,
+    caterer: "Oui (ou maison)",
+    catererTone: "sea",
+    beds: "Non",
+    pros: "Tarif imbattable + 9h→5h garanti ; tables, chaises, vidéoproj, enceinte & jeux enfants inclus",
+    cons: "Cadre complexe de loisirs (moins chaleureux/atypique qu'une péniche ou ferme)",
+    url: "https://team-square.fr/eventsTeamSquare/ouranos/",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["budget", "nuit", "traiteur"]
+  },
+  {
+    id: "centre-le-comte",
+    name: "Centre Le Comte — Espace Champêtre",
+    style: "Champêtre · Véranda & Jardin",
+    img: "https://www.centrelecomte.com/uploads/2026/05/001-1024x683.jpg",
+    city: "Hem (59)",
+    minutes: 15,
+    capacity: "80 assis / 100 cocktail",
+    hoursBadge: "8h → 6h vérifié",
+    hoursTone: "sea",
+    hoursDetail: "Sam 8h → Dim 17h30 (WE) · Ven 8h → Sam 6h · Lun–Jeu 8h → 6h",
+    priceLabel: "1 700 € TTC",
+    priceSub: "Sam 8h→Dim 17h30 (1 050 € ven)",
+    priceSort: 1700,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "Non",
+    pros: "100 m² + véranda 70 m² + jardin jets d'eau, mobilier inclus, liberté totale à 15 min de Lille",
+    cons: "Demander si un tarif spécifique dimanche 10h→5h est proposé",
+    url: "https://www.centrelecomte.com/location-de-salles/",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["nuit", "traiteur"]
+  },
+  {
+    id: "ferme-bouchegnies",
+    name: "La Ferme de Bouchegnies (Les Écuries)",
+    style: "Ferme d'abbaye XVIIe",
+    img: "https://www.1001salles.be/images/provider/19311/1693818077_64f59cddc3c56.jpg",
+    city: "Wasmes-A-B / Péruwelz (BE)",
+    minutes: 40,
+    capacity: "20–80 assis (120 m²)",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Cour carrée privatisée · Visites lun–sam sur RDV · Confirmer fin nuit",
+    priceLabel: "1 350 € / WE",
+    priceSub: "Petite salle dès 750 € sem. / 1 350 € WE (vérifié)",
+    priceSort: 1350,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "Jusqu'à 74 lits",
+    pros: "Ferme d'abbaye XVIIe, tireuses à bière, vaisselle/nappage, cour carrée privatisée, traiteur libre",
+    cons: "Confirmer l'heure limite de fin de soirée pour Les Écuries",
+    url: "https://www.1001salles.be/mariage/la-ferme-de-bouchegnies.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["pierre", "ferme", "budget", "traiteur", "couchages"]
+  },
+  {
+    id: "ferme-rosembois",
+    name: "La Ferme de Rosembois",
+    style: "Grange briques & poutres",
+    img: "https://rosembois.com/wp-content/uploads/2026/11/salle-reception-169.jpeg",
+    city: "Fournes-en-Weppes (59)",
+    minutes: 15,
+    capacity: "50 assis / 60 cocktail",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Location privée sur mesure · Confirmer heure de fin nocturne (03 20 50 25 69)",
+    priceLabel: "Sur devis",
+    priceSub: "Tél. 03 20 50 25 69",
+    priceSort: 1800,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "Gîtes & ch. d'hôtes",
+    pros: "100 m² briques du Nord & poutres, extérieur 60 pers., clim, cuisine équipée, ping-pong/babyfoot",
+    cons: "Tarif et limite horaire nocturne non affichés en ligne",
+    url: "https://rosembois.com/salle-de-reception/",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["ferme", "traiteur", "couchages"]
+  },
+  {
+    id: "le-521",
+    name: "Le 521",
+    style: "Corps de ferme briques rouges",
+    img: "https://le521.fr/uploads/sommaires/phpbpat2q-66a423b16b03a264163939.webp",
+    city: "Bois-Grenier (59)",
+    minutes: 20,
+    capacity: "50 assis / 77 cocktail",
+    hoursBadge: "Journée 7j/7",
+    hoursTone: "neutral",
+    hoursDetail: "Location journée ou WE toute l'année · Confirmer fin à 5h/6h (06 10 33 14 70)",
+    priceLabel: "Sur devis",
+    priceSub: "Journée sans gîte obligatoire",
+    priceSort: 1800,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "Option 12 lits",
+    pros: "Taille idéale pour 40–50 pers. ; mobilier + vaisselle inclus ; climatisé",
+    cons: "Confirmer l'heure de fin (5h/6h) et le tarif journée exact",
+    url: "https://le521.fr",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["ferme", "traiteur", "couchages"]
+  },
+  {
+    id: "cave-arras",
+    name: "Feel Good — Cave voûtée briques rouges",
+    style: "Insolite · Monument classé",
+    img: "https://www.1001salles.com/images/provider/43416/1661509458_63089f52cd4a6-m.jpg",
+    city: "Arras centre (62)",
+    minutes: 45,
+    capacity: "40 pers. (90 m²)",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Centre-ville Arras · Bien vérifier l'heure limite musicale",
+    priceLabel: "dès 280 €",
+    priceSub: "Tarif vérifié (1001 Salles / ABC)",
+    priceSort: 280,
+    caterer: "À confirmer",
+    catererTone: "neutral",
+    beds: "Hôtels à pied",
+    pros: "Budget mini ; cave voûtée briques rouges classée Bâtiments de France — ambiance taverne/pirates !",
+    cons: "Pas d'extérieur et limite sonore possible en hyper-centre",
+    url: "https://www.1001salles.com/mariage/43416-feel-good.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["pierre", "insolite", "budget"]
+  },
+  {
+    id: "peniche-eldorado",
+    name: "Péniche L'Eldorado",
+    style: "Péniche 1929 · Sur la Deûle",
+    img: "https://www.leldorado-peniche.fr/img/galerie/cache/img-2680_w500_h500.jpg",
+    city: "Lambersart (59)",
+    minutes: 10,
+    capacity: "60 assis / 100 cocktail",
+    hoursBadge: "Journée / Soirée",
+    hoursTone: "neutral",
+    hoursDetail: "Location demi-journée, journée ou soirée · Demander heure max à quai",
+    priceLabel: "Sur devis",
+    priceSub: "À quai ou en navigation",
+    priceSort: 2200,
+    caterer: "Partenaires",
+    catererTone: "amber",
+    beds: "Non",
+    pros: "Péniche 1929 sur la Deûle, grande salle vitrée 38 m, son & lumière, option croisière",
+    cons: "Budget souvent plus élevé que Kok Piraat ; vérifier fin de soirée",
+    url: "https://www.leldorado-peniche.fr/",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["eau", "insolite"]
+  },
+  {
+    id: "le-convivium",
+    name: "Le Convivium",
+    style: "Champêtre intime · Jardin",
+    img: "https://www.leconvivium.fr/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-23-at-16.00.22-2.jpeg",
+    city: "La Couture / Lestrem (62)",
+    minutes: 35,
+    capacity: "50 assis",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Location exclusive sur RDV · Confirmer créneau 10h → 5h",
+    priceLabel: "Sur devis",
+    priceSub: "Loc. seule ou traiteur maison",
+    priceSort: 1600,
+    caterer: "Oui (ou maison)",
+    catererTone: "sea",
+    beds: "Non",
+    pros: "Jardin clos, terrasse, espace bar, cuisine pro, parfait pour 40 personnes",
+    cons: "Confirmer limite horaire (5h/6h) et tarif journée",
+    url: "https://leconvivium.fr/salle-de-reception",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["traiteur"]
+  },
+  {
+    id: "bois-etoile",
+    name: "Le Bois sous l'Étoile",
+    style: "Insolite · Tente en forêt",
+    img: "https://www.1001salles.com/images/provider/26783/1623082049_60be4441ece33.jpg",
+    city: "Doudeauville (62)",
+    minutes: 80,
+    capacity: "80–120 pers. (120+150 m²)",
+    hoursBadge: "Journée ou 36h",
+    hoursTone: "sea",
+    hoursDetail: "2 000 € matin → soir · 2 500 € forfait 36h (clés la veille au soir)",
+    priceLabel: "2 000 € / 2 500 €",
+    priceSub: "Journée 2 000 € · 36h 2 500 € (vérifié)",
+    priceSort: 2000,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "72 lits à <6 km",
+    pros: "Au milieu des bois, salle + espace cérémonie 150 m², mobilier 80 pers. inclus, traiteur libre",
+    cons: "À ~1h20 de Lille ; vérifier la gestion sonore de nuit en forêt",
+    url: "https://1001salles.com/mariage/26783-le-bois-sous-l-etoile.aspx",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["insolite", "traiteur"]
+  },
+  {
+    id: "bon-accueil",
+    name: "Au Bon Accueil",
+    style: "Insolite · Marais & Barques",
+    img: "https://bonaccueil-marais.fr/wp-content/uploads/2024/02/salle-de-reception-1.webp",
+    city: "Salperwick (62)",
+    minutes: 55,
+    capacity: "Groupe / réception",
+    hoursBadge: "À confirmer",
+    hoursTone: "neutral",
+    hoursDetail: "Privatisation salle WE sur devis · Confirmer heure de fin",
+    priceLabel: "Sur devis",
+    priceSub: "Privatisation salle WE",
+    priceSort: 1900,
+    caterer: "Estaminet sur place",
+    catererTone: "amber",
+    beds: "Partenaires proches",
+    pros: "Au bord de l'eau dans le Marais Audomarois ; arrivée ou balade en barque électrique possible",
+    cons: "Menus groupe (30–41 €) valables hors WE uniquement : demander devis réception WE",
+    url: "https://bonaccueil-marais.fr/restauration/salle-de-reception/",
+    status: "À contacter",
+    statusTone: "sea",
+    tags: ["eau", "insolite"]
+  },
+  {
+    id: "gite-du-mat",
+    name: "Le Gîte du Mât",
+    style: "Grand gîte · Proche mer",
+    img: "https://www.grandsgites.com/images/photos-gites/entete/gite-du-mat1.jpg",
+    city: "Hermelinghen (62)",
+    minutes: 75,
+    capacity: "40 couverts (60 m² clim.)",
+    hoursBadge: "WE 2 nuits",
+    hoursTone: "sea",
+    hoursDetail: "Gestion libre tout le week-end · Vérifier tolérance musicale nuit",
+    priceLabel: "~2 240 € / WE",
+    priceSub: "28 €/pers./nuit (40 lits inclus)",
+    priceSort: 2240,
+    caterer: "Oui (cuisine pro)",
+    catererTone: "sea",
+    beds: "40 lits (8 ch.)",
+    pros: "40 couchages inclus, terrain 2 500 m², pétanque, double BBQ, à 20 min de la mer",
+    cons: "Format WE 2 nuits (lits simples/superposés) ; moins pertinent si journée seule",
+    url: "https://grandsgites.com/gite-62-du-mat-2321.htm",
+    status: "Option WE",
+    statusTone: "neutral",
+    tags: ["insolite", "traiteur", "couchages"]
+  },
+  {
+    id: "manoir-fleuri",
+    name: "Manoir Fleuri",
+    style: "Manoir · Côte d'Opale",
+    img: "https://manoirfleuri.com/wp-content/uploads/2025/11/DSC00438.jpg",
+    city: "Groffliers (62)",
+    minutes: 90,
+    capacity: "40–50 convives assis",
+    hoursBadge: "Sans heure limite",
+    hoursTone: "sea",
+    hoursDetail: "Soirée sans limite (fenêtres fermées) · 1 nuit ou WE ven 11h → dim 17h",
+    priceLabel: "dès 2 900 €",
+    priceSub: "Privatisation + 27 couchages inclus",
+    priceSort: 2900,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "27 lits inclus",
+    pros: "Spécialisé 40 pers., sans heure limite, traiteur libre, parc 4 500 m² près de la mer",
+    cons: "Limite haute en distance (~1h30–2h) et disponibilités août 2027 serrées",
+    url: "https://manoirfleuri.com/evenements/",
+    status: "Option charme",
+    statusTone: "neutral",
+    tags: ["nuit", "traiteur", "couchages"]
+  },
+  {
+    id: "haute-roome",
+    name: "La Haute Roome",
+    style: "Grange Flandres + Tente",
+    img: "https://lahauteroome.fr/wp-content/uploads/2023/09/IMG_2771.jpg",
+    city: "Steenvoorde (59)",
+    minutes: 35,
+    capacity: "75 assis / 95 cocktail",
+    hoursBadge: "WE oblig. en août",
+    hoursTone: "red",
+    hoursDetail: "Ven 13h → Dim 17h obligatoire entre 15 avril et 15 octobre",
+    priceLabel: "3 500 € / WE",
+    priceSub: "Salle + tente berbère + 26 lits",
+    priceSort: 3500,
+    caterer: "Oui",
+    catererTone: "sea",
+    beds: "26 lits (3 gîtes)",
+    pros: "Superbe grange restaurée + tente berbère incluse, très bons avis",
+    cons: "Pas de location journée en août (rentable seulement si invités partagent les gîtes)",
+    url: "https://lahauteroome.fr/salle-de-reception",
+    status: "Écarté (WE oblig.)",
+    statusTone: "red",
+    excluded: true,
+    tags: ["ferme", "traiteur", "couchages"]
+  },
+  {
+    id: "bus-magique",
+    name: "Péniche Le Bus Magique",
+    style: "Péniche associative · Eau",
+    img: "https://lebusmagiquelille.fr/wp-content/uploads/2024/02/PRIV-Bandeau-Exterieur-e1784211680507.jpg",
+    city: "Lille (Citadelle)",
+    minutes: 5,
+    capacity: "60 assis + terrasse 40",
+    hoursBadge: "2h max (dim 19h)",
+    hoursTone: "red",
+    hoursDetail: "Dimanche privatisable dès 19h seulement · Fin 2h max (+ majoration après 00h)",
+    priceLabel: "Sur devis (asso)",
+    priceSub: "Repas 25–30 € HT/pers.",
+    priceSort: 1400,
+    caterer: "Partenaires",
+    catererTone: "amber",
+    beds: "1 studio (2 pers.)",
+    pros: "Ambiance guinguette sur la Deûle, tarifs associatifs doux, studio mariés à bord",
+    cons: "Couvre-feu 2h et dimanche indisponible en journée",
+    url: "https://lebusmagiquelille.fr/location/",
+    status: "Écarté (horaires)",
+    statusTone: "red",
+    excluded: true,
+    tags: ["eau", "insolite", "budget", "couchages"]
+  }
+];
+
+const CIVIL_VENUES = [
+  {
+    name: "Centre Le Comte — Salle Cosy",
+    style: "Petite salle lumineuse · Vue chevaux",
+    img: "https://www.centrelecomte.com/uploads/2023/04/IMG_3130-1024x768.jpg",
+    city: "Hem (15 min de Lille)",
+    capacity: "90 m² (jusqu'à 80, cosy à 15)",
+    hoursBadge: "Sam 8h → 18h",
+    hoursTone: "sea",
+    hoursDetail: "Location journée samedi 8h00–18h00 (idéal déjeuner + après-midi après la mairie)",
+    priceLabel: "450 € TTC",
+    priceSub: "Tarif vérifié 2026–2027",
+    formula: "Traiteur libre",
+    formulaTone: "sea",
+    pros: "Super tarif pour une vraie salle lumineuse avec mobilier (tables/chaises) et grand parking ; 100 % libre de traiteur et déco",
+    cons: "Uniquement en journée (fin à 18h00)",
+    url: "https://www.centrelecomte.com/location-de-salles/",
+    status: "À contacter",
+    tags: ["salle", "budget"]
+  },
+  {
+    name: "Team Square — Salle Athéna 1",
+    style: "Salle intime · 35 m²",
+    img: "https://team-square.fr/wp-content/uploads/2024/07/2019_Team-Square_petite-salle-1-1536x1024.jpg",
+    city: "Hénin-Beaumont (25 min)",
+    capacity: "20 pers. max (35 m²)",
+    hoursBadge: "Sam 9h → Dim 5h",
+    hoursTone: "sea",
+    hoursDetail: "Du samedi 9h jusqu'au dimanche 5h du matin (astreinte incluse)",
+    priceLabel: "530 € (265 € tout inclus)",
+    priceSub: "Loc. seule 530 € · −50 % tout inclus",
+    formula: "Traiteur libre ou maison",
+    formulaTone: "sea",
+    pros: "Taille pile calibrée pour 15 personnes ; mobilier, vidéoproj & sono inclus ; aucune limite d'heure avant 5h",
+    cons: "À 25 min de Lille ; cadre moderne/loisirs",
+    url: "https://team-square.fr/eventsTeamSquare/athena-1/",
+    status: "À contacter",
+    tags: ["salle", "budget"]
+  },
+  {
+    name: "Le 521 — L'Appartement",
+    style: "Loft ferme · Charpente apparente",
+    img: "https://le521.fr/uploads/sommaires/phpdxmcd2-66a423a78f945434587196.webp",
+    city: "Bois-Grenier (20 min)",
+    capacity: "25 pers. dîner + 12 couchages",
+    hoursBadge: "Journée ou WE",
+    hoursTone: "neutral",
+    hoursDetail: "Location flexible journée/soirée/nuit (06 10 33 14 70)",
+    priceLabel: "Sur devis",
+    priceSub: "Appartement 120 m² seul sans la grande salle",
+    formula: "Traiteur libre (cuisine équipée)",
+    formulaTone: "sea",
+    pros: "Super chaleureux « comme à la maison » pour 15 personnes, cuisine équipée, linge & petit-déj inclus si nuitée",
+    cons: "Demander le tarif pour une simple journée/soirée du samedi",
+    url: "https://le521.fr",
+    status: "À contacter",
+    tags: ["salle"]
+  },
+  {
+    name: "Le Barbue d'Anvers — Salon 20 couverts",
+    style: "Estaminet · Maître Restaurateur",
+    img: "",
+    city: "Vieux-Lille",
+    capacity: "Salle privative 20 couverts",
+    hoursBadge: "Midi 12h–14h / Soir 19h–22h",
+    hoursTone: "amber",
+    hoursDetail: "3 salles privatisables (20 / 50 / 60 couverts) dès 15 personnes",
+    priceLabel: "17 € – 25 € / plat",
+    priceSub: "~35–45 €/pers. tout compris (est.)",
+    formula: "Resto privatif",
+    formulaTone: "brass",
+    pros: "Vrai salon privatif pile pour 15–20 pers. au cœur du Vieux-Lille, cuisine Maître Restaurateur, zéro logistique",
+    cons: "Horaires de service restaurant (pas de soirée dansante tardive)",
+    url: "https://lilletourism.com/sortir/bonnes-adresses/restaurants/le-barbu-danvers-lille-fr-4431765",
+    status: "À contacter",
+    tags: ["resto", "lille", "budget"]
+  },
+  {
+    name: "La Brasserie du Cerisier — Salons privatifs",
+    style: "Bistronomique chic · Vieux-Lille",
+    img: "",
+    city: "Vieux-Lille",
+    capacity: "Salons privatifs petit comité",
+    hoursBadge: "Samedi midi & soir",
+    hoursTone: "amber",
+    hoursDetail: "Ouvert du mardi au samedi, déjeuner et dîner",
+    priceLabel: "Menu dès 31 € / pers.",
+    priceSub: "Tarif vérifié",
+    formula: "Resto privatif",
+    formulaTone: "brass",
+    pros: "Cadre très soigné en plein Vieux-Lille, menu dès 31 €, parfait pour un beau déjeuner après la mairie",
+    cons: "Réserver tôt pour un samedi de printemps",
+    url: "https://www.instagram.com/p/DNyKldw2Piv/",
+    status: "À contacter",
+    tags: ["resto", "lille", "budget"]
+  },
+  {
+    name: "Restaurant Le Beaulieu — Salle privative",
+    style: "Cuisine française · Lille Centre",
+    img: "",
+    city: "Lille Centre",
+    capacity: "10 à 50 personnes",
+    hoursBadge: "Midi ou Soir",
+    hoursTone: "amber",
+    hoursDetail: "Privatisation sur mesure avec service compris",
+    priceLabel: "Sur devis",
+    priceSub: "Menu groupe produits frais",
+    formula: "Resto privatif",
+    formulaTone: "brass",
+    pros: "En plein centre de Lille (très pratique à pied depuis la mairie), dédié aux groupes dès 10 personnes",
+    cons: "Demander le menu et les conditions de privatisation le samedi",
+    url: "https://restaurant-lebeaulieu.com/privatisation",
+    status: "À contacter",
+    tags: ["resto", "lille"]
+  },
+  {
+    name: "Péniche Le Bus Magique — Espace réservé",
+    style: "Péniche guinguette · Sur la Deûle",
+    img: "https://lebusmagiquelille.fr/wp-content/uploads/2024/02/PRIV-Bandeau-Exterieur-e1784211680507.jpg",
+    city: "Lille (Citadelle)",
+    capacity: "Espace réservé jusqu'à 40 pers.",
+    hoursBadge: "Sam 9h–16h (priv.) ou ouvert dès 15h",
+    hoursTone: "sea",
+    hoursDetail: "Privatisation possible le samedi 9h–16h OU simple réservation d'espace dès 15h",
+    priceLabel: "Repas 25–30 € HT/pers.",
+    priceSub: "Pas de privatisation totale obligatoire à 15",
+    formula: "Péniche / Bar-Resto",
+    formulaTone: "brass",
+    pros: "Cadre atypique sur l'eau à Lille à prix très doux, parfait pour un civil détendu le samedi midi/après-midi",
+    cons: "Espace partagé si après 16h sans privatisation complète",
+    url: "https://lebusmagiquelille.fr/location/",
+    status: "À contacter",
+    tags: ["resto", "lille", "budget"]
+  },
+  {
+    name: "Domaine du Blanc Maisnil — Salle de la Voûte",
+    style: "Voûtes en briques · Corps de ferme",
+    img: "https://www.1001salles.be/images/provider-capacity/1795643658_6b07590ad95f2-m.jpg",
+    city: "Templeuve / Tournai (20 min)",
+    capacity: "20–80 assis (110 m²)",
+    hoursBadge: "Privatisation exclusive",
+    hoursTone: "sea",
+    hoursDetail: "Confirmer créneau samedi 24 avril (WhatsApp +33 6 10 84 02 45)",
+    priceLabel: "750 € TTC",
+    priceSub: "Location sèche vérifiée (tables & chaises incluses)",
+    formula: "Traiteur libre",
+    formulaTone: "sea",
+    pros: "Superbes voûtes en briques + jardin privatif à 20 min de Lille, 4,9/5 (13 avis)",
+    cons: "Un peu plus grand que 15 pers. mais reste très chaleureux ; non PMR",
+    url: "https://www.1001salles.be/mariage/domaine-du-blanc-maisnil.aspx",
+    status: "À contacter",
+    tags: ["salle"]
+  },
+  {
+    name: "Ferme d'Hercule — L'Étable & L'Abreuvoir",
+    style: "Ferme flamande · Bar, poêle & jeux",
+    img: "https://www.1001salles.com/images/provider/31208/1662377174_6315dcd65c3e1.jpg",
+    city: "Haverskerque (45 min)",
+    capacity: "30–40 pers. (45 + 55 m²)",
+    hoursBadge: "Sam 8h30–18h30 ou 19h–5h",
+    hoursTone: "sea",
+    hoursDetail: "750 € en journée OU 750 € en soirée jusqu'à 5h (1 250 € avec gîtes 15 pers.)",
+    priceLabel: "750 € TTC",
+    priceSub: "Tarif vérifié (bar, pompe à bière, flippers, babyfoot)",
+    formula: "Traiteur libre",
+    formulaTone: "sea",
+    pros: "Ambiance taverne/salon ultra conviviale pour 15 pers., poêle à bois, possibilité de dormir tous sur place (15 couchages + spa)",
+    cons: "À 45 min de Lille",
+    url: "https://www.1001salles.com/mariage/31208-ferme-d-hercule.aspx",
+    status: "À contacter",
+    tags: ["salle"]
+  },
+  {
+    name: "La Petite Caille",
+    style: "Salle privatisable · Lille Fives",
+    img: "",
+    city: "Lille (Fives)",
+    capacity: "Petit comité / groupe",
+    hoursBadge: "Midi ou Soir",
+    hoursTone: "neutral",
+    hoursDetail: "En ville à Lille · Confirmer créneau samedi 24 avril",
+    priceLabel: "400 € la salle",
+    priceSub: "Tarif repéré (guide Lille Restaurant)",
+    formula: "Salle / Resto",
+    formulaTone: "brass",
+    pros: "Tarif très doux dans Lille intra-muros pour réunir 15 personnes en privé",
+    cons: "Vérifier les conditions repas/boissons",
+    url: "https://lille.restaurant/guides/restaurant-groupe-lille/",
+    status: "À contacter",
+    tags: ["salle", "lille", "budget"]
+  },
+  {
+    name: "L'Estaminet de la Ferme aux Oies",
+    style: "Estaminet de charme · Ferme",
+    img: "",
+    city: "Marcq-en-Barœul (15 min)",
+    capacity: "Privatisation ou grande tablée",
+    hoursBadge: "Samedi midi & soir",
+    hoursTone: "amber",
+    hoursDetail: "Privatisation possible pour mariages & fêtes familiales",
+    priceLabel: "Sur devis",
+    priceSub: "Cuisine d'estaminet généreuse",
+    formula: "Estaminet privatif",
+    formulaTone: "brass",
+    pros: "Cadre de ferme verdoyant tout près de Lille, très chaleureux pour un civil intimiste",
+    cons: "Vérifier le minimum de convives pour privatisation complète",
+    url: "http://lestaminetdelafermeauxoies.fr/nos-privatisations",
+    status: "À contacter",
+    tags: ["resto"]
+  },
+  {
+    name: "Le Porthos",
+    style: "Estaminet flamand · Briques apparentes",
+    img: "",
+    city: "Vieux-Lille (Rue de la Monnaie)",
+    capacity: "Tablée / Espace privatif",
+    hoursBadge: "Samedi midi & soir",
+    hoursTone: "amber",
+    hoursDetail: "Au cœur du Vieux-Lille, accessible à pied depuis le centre",
+    priceLabel: "Budget doux",
+    priceSub: "Carte estaminet flamand",
+    formula: "Estaminet / Resto",
+    formulaTone: "brass",
+    pros: "Murs en briques apparentes, ambiance conviviale typique du Nord en plein Vieux-Lille",
+    cons: "Demander si un espace dédié peut être réservé pour 15 pers.",
+    url: "https://privateaser.com/lieu/48477-le-porthos",
+    status: "À contacter",
+    tags: ["resto", "lille", "budget"]
+  },
+  {
+    name: "Bierbuik",
+    style: "Estaminet-Brewpub · 2 étages",
+    img: "",
+    city: "Vieux-Lille",
+    capacity: "Espace / Étage privatisable",
+    hoursBadge: "Samedi midi & soir",
+    hoursTone: "amber",
+    hoursDetail: "Deux étages, deux ambiances · Privatisation partielle possible",
+    priceLabel: "Sur devis",
+    priceSub: "Cuisine locale & bières artisanales",
+    formula: "Brewpub / Resto",
+    formulaTone: "brass",
+    pros: "Ultra convivial et moderne, zéro chichi, cuisine locale réputée au cœur du Vieux-Lille",
+    cons: "Ambiance animée le samedi soir (prévoir réservation tôt)",
+    url: "https://privateaser.com/lieu/62234-bierbuik",
+    status: "À contacter",
+    tags: ["resto", "lille"]
+  },
+  {
+    name: "Péniche Kok Piraat — Grande tablée",
+    style: "Péniche 1949 · Maître Restaurateur",
+    img: "https://static.wixstatic.com/media/ac015b_e3654e40b4c948d8b11d0b86b179a0fd~mv2.jpg/v1/crop/x_593,y_0,w_4430,h_3744/fill/w_439,h_371,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/220924-147.jpg",
+    city: "Lille (EuraTechnologies)",
+    capacity: "Table 15 pers. en cale ou pont",
+    hoursBadge: "Sam 11h30–16h / 18h30–00h",
+    hoursTone: "sea",
+    hoursDetail: "Horaires habituels du samedi midi et soir · 07 61 76 67 29",
+    priceLabel: "À la carte / Menu groupe",
+    priceSub: "Cuisine maison Maître Restaurateur",
+    formula: "Resto sur l'eau",
+    formulaTone: "brass",
+    pros: "Super occasion de fêter le civil sur l'eau (et/ou de tester la cuisine avant le 8 août !)",
+    cons: "Non privatisé pour 15 personnes (grande tablée dans le restaurant)",
+    url: "https://www.kokpiraat.fr/le-restaurant",
+    status: "À contacter",
+    tags: ["resto", "lille"]
+  }
+];
+
+const FOOD = [
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "La Compagnie de Charlie",
+    type: "Buffet traiteur",
+    zone: "Lille & métropole",
+    price: "dès 21 € HT/pers.",
+    priceSub: "~23,10 € TTC (vérifié)",
+    total: "~925 € (40 pers.)",
+    included: "3 mises en bouche + buffet + assiettes & couverts inclus (min. 30 pers.)",
+    pros: "Excellent rapport qualité/prix, vaisselle incluse, pile adapté à 40 pers.",
+    cons: "Vérifier livraison et options vin d'honneur / dessert",
+    url: "http://www.lacompagniedecharlie.com/buffet/",
+    status: "À explorer",
+    tags: ["aout", "traiteur"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "Top Toques — Grillade mobile / Food Truck",
+    type: "BBQ / Brasero / Méchoui",
+    zone: "Nord-Pas-de-Calais",
+    price: "dès 25,90 €/pers.",
+    priceSub: "Formule BBQ vérifiée",
+    total: "~1 040 € (40 pers.)",
+    included: "3 viandes/poissons, 3 accompagnements, 3 sauces, salade, pains + cuisson sur place",
+    pros: "Animation culinaire spectaculaire en plein air (BBQ, brasero, cochon à la broche)",
+    cons: "Nécessite un espace extérieur accessible au camion/brasero",
+    url: "https://toptoques.fr/food-truck",
+    status: "À explorer",
+    tags: ["aout", "convivial"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "Cook for U — Traiteur Méchoui",
+    type: "Méchoui / Poêlons géants",
+    zone: "Nord-Pas-de-Calais (59/62)",
+    price: "20 – 32 €/pers.",
+    priceSub: "Estimation · 06 18 03 18 94",
+    total: "~800 – 1 280 €",
+    included: "Cuisson sur place (méchoui, paëlla géante, couscous) · Adaptable végé / sans porc",
+    pros: "Format ultra convivial, généreux et très économique pour 40 personnes",
+    cons: "Prévoir vaisselle et boissons à part si non inclus",
+    url: "https://traiteurmechoui.fr/",
+    status: "À explorer",
+    tags: ["aout", "convivial"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "La Poêlée Gourmande",
+    type: "Poêlées géantes / Traiteur",
+    zone: "Lille, Arras, Douai, Lens",
+    price: "18 – 30 €/pers.",
+    priceSub: "Estimation",
+    total: "~720 – 1 200 €",
+    included: "Plats géants conviviaux sur place · Adaptable régimes spéciaux",
+    pros: "Chaleureux et fédérateur pour tous les âges",
+    cons: "Demander minimum de convives et options vaisselle/service",
+    url: "https://www.lapoeleegourmande.com/",
+    status: "À explorer",
+    tags: ["aout", "convivial"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "Food Truck privatisé (La Maison de Mica / 1001 Food Trucks)",
+    type: "Food truck (street-food)",
+    zone: "Lille & rayon 40 km",
+    price: "15 – 35 €/pers.",
+    priceSub: "Moyenne vérifiée Lille",
+    total: "~900 – 1 400 €",
+    included: "Camion privatisé + service comptoir · Options végé faciles",
+    pros: "Zéro vaisselle lourde, ambiance estivale décontractée",
+    cons: "Vérifier le forfait minimum de privatisation (souvent dès 35–40 pers.)",
+    url: "https://lamaisondemica.fr/privatisation",
+    status: "À explorer",
+    tags: ["aout", "convivial"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "Chef Maître Restaurateur — Péniche Kok Piraat",
+    type: "Tout inclus sur place",
+    zone: "Lille (EuraTech)",
+    price: "Sur devis (dès 1 500 €)",
+    priceSub: "Lieu + bar + resto (ABC Salles)",
+    total: "Sur devis (40 pers.)",
+    included: "Cuisine maison produits frais/saison + bar + lieu",
+    pros: "Zéro logistique traiteur si la péniche est retenue",
+    cons: "Comparer le budget total avec une salle libre de traiteur",
+    url: "https://www.kokpiraat.fr/le-restaurant",
+    status: "À explorer",
+    tags: ["aout", "traiteur"]
+  },
+  {
+    event: "24 avril",
+    eventTone: "sea",
+    name: "Le Petit Fermier Traiteur (ou grande tablée resto)",
+    type: "Buffet livré / Planches",
+    zone: "Lille & métropole",
+    price: "dès 11,90 € HT/pers.",
+    priceSub: "Repère buffet chaud vérifié",
+    total: "~220 – 450 € (15 pers.)",
+    included: "Livraison sur mesure pour petit comité (15 pers. max)",
+    pros: "Ultra simple et économique pour le civil du 24 avril",
+    cons: "Pour 15 pers., comparer aussi avec un bon restaurant (zéro rangement)",
+    url: "https://petitfermier-traiteur.fr/traiteur-sur-mesure/",
+    status: "À explorer",
+    tags: ["avril", "traiteur"]
+  }
+];
+
+const DECO = [
+  {
+    event: "24 avril + 8 août",
+    eventTone: "sea",
+    item: "Chemins de table gaze de coton / lin (écru, pierre ou sauge)",
+    zone: "Tables invités & honneur",
+    qty: "5–6 pièces",
+    shop: "Mariage.fr / Save the Deco / Etsy",
+    url: "https://www.mariage.fr/decoration-theme-mer.html",
+    kind: "Neuf",
+    unit: "8,99 € (vérifié)",
+    total: "~45 – 55 €",
+    status: "Idée",
+    tags: ["deux"]
+  },
+  {
+    event: "24 avril + 8 août",
+    eventTone: "sea",
+    item: "Chandeliers & bougeoirs laiton / fer forgé + longs cierges ivoire",
+    zone: "Centres de table",
+    qty: "20–25 bougeoirs + 30 cierges",
+    shop: "Vinted / Leboncoin / Emmaüs + IKEA / Sostrene Grene",
+    url: "https://locadeco.fr/",
+    kind: "Occasion + Neuf",
+    unit: "~2–4 € / bougeoir (est.)",
+    total: "~60 – 95 €",
+    status: "Idée",
+    tags: ["deux", "occasion", "location"]
+  },
+  {
+    event: "24 avril + 8 août",
+    eventTone: "sea",
+    item: "Lanternes métal noir / laiton + bougies LED piliers",
+    zone: "Entrée, cloître, allée, escaliers",
+    qty: "10–12 lanternes + 25 bougies",
+    shop: "Locadeco (Lille) ou IKEA / Action",
+    url: "https://locadeco.fr/produit/bougie-led-h18cm-d7cm",
+    kind: "Location / Neuf",
+    unit: "~5–10 € (est.)",
+    total: "~90 – 150 €",
+    status: "Idée",
+    tags: ["deux", "location"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    item: "Grand chevalet bois + panneau de bienvenue (papier coton / bois)",
+    zone: "Entrée / Accueil",
+    qty: "1 chevalet + 1 panneau",
+    shop: "Locadeco (Lille) + panneau DIY",
+    url: "https://locadeco.fr/chevalet-mariage-nord",
+    kind: "Location + DIY",
+    unit: "12 € TTC chevalet (vérifié)",
+    total: "~30 – 45 €",
+    status: "Idée",
+    tags: ["location", "occasion"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    item: "Arche bois (cérémonie ou fond photo dans la cour)",
+    zone: "Cérémonie / Cour / Photo",
+    qty: "1 arche",
+    shop: "Locadeco (Lille) ou Rêveries & Bois (HdF)",
+    url: "https://locadeco.fr/location-arche-mariage-nord",
+    kind: "Location",
+    unit: "40–60 € (vérifié)",
+    total: "~40 – 60 €",
+    status: "Idée",
+    tags: ["location"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    item: "Guirlandes lumineuses blanc chaud (effet voûtes / cour d'abbaye)",
+    zone: "Voûtes, plafond, cour",
+    qty: "3–4 guirlandes",
+    shop: "Locadeco (Lille) ou Action / Leroy Merlin",
+    url: "https://locadeco.fr/produit/guirlande-led-440m",
+    kind: "Location / Neuf",
+    unit: "~15–25 € (est.)",
+    total: "~50 – 80 €",
+    status: "Idée",
+    tags: ["location"]
+  },
+  {
+    event: "24 avril + 8 août",
+    eventTone: "sea",
+    item: "Soliflores / Dame-jeanne verre + feuillage (olivier, eucalyptus, lierre, fleurs blanches)",
+    zone: "Centres de table & cérémonie",
+    qty: "15–20 vases + 5–6 bottes",
+    shop: "Récupération / Vinted / Emmaüs + fleuriste local",
+    url: "",
+    kind: "Occasion + Neuf",
+    unit: "~10–15 € / botte (est.)",
+    total: "~60 – 95 €",
+    status: "Idée",
+    tags: ["deux", "occasion"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    item: "Papeterie esprit manuscrit / abbaye (papier vergé, menus, sceaux de cire)",
+    zone: "Tables & accueil",
+    qty: "Pour 40 pers.",
+    shop: "Cultura / Sostrene Grene / Cotton Bird / Etsy",
+    url: "https://cottonbird.fr/",
+    kind: "DIY / Neuf",
+    unit: "—",
+    total: "~40 – 65 €",
+    status: "Idée",
+    tags: ["occasion"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    item: "Pièces de caractère (grand miroir ancien plan de table, coffret verre/bois urne)",
+    zone: "Accueil / Coin urne",
+    qty: "2–3 pièces fortes",
+    shop: "Locadeco (Lille) / Leboncoin / Brocantes",
+    url: "https://locadeco.fr/",
+    kind: "Location / Occasion",
+    unit: "—",
+    total: "~40 – 80 €",
+    status: "Idée",
+    tags: ["occasion", "location"]
+  }
+];
+
+const SUPABASE_URL = "https://weaxjpceubmqfrwtrbjf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_6nYv87QQdWryry76-ot19Q_BLthkfWI";
+const sb = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+
+function setSyncStatus(label, tone = "sea") {
+  const el = document.getElementById("syncBadge");
+  if (!el) return;
+  el.textContent = label;
+  el.className = `badge b-${tone}`;
+}
+
+const STORAGE_KEY = "mariage-gab-tom-favs-v1";
+let favs = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '["kok-piraat","blanc-maisnil-voute"]'));
+let customEntries = { salles: [], civil: [], nourriture: [], deco: [] };
+
+function allVenues() { return [...customEntries.salles, ...VENUES]; }
+function allCivil() { return [...customEntries.civil, ...CIVIL_VENUES]; }
+function allFood() { return [...customEntries.nourriture, ...FOOD]; }
+function allDeco() { return [...customEntries.deco, ...DECO]; }
+
+function updateTabCounts() {
+  const sBtn = document.querySelector('[data-tab="salles"] .tab-count');
+  const cBtn = document.querySelector('[data-tab="civil"] .tab-count');
+  const fBtn = document.querySelector('[data-tab="nourriture"] .tab-count');
+  const dBtn = document.querySelector('[data-tab="deco"] .tab-count');
+  if (sBtn) sBtn.textContent = allVenues().length;
+  if (cBtn) cBtn.textContent = allCivil().length;
+  if (fBtn) fBtn.textContent = allFood().length;
+  if (dBtn) dBtn.textContent = allDeco().length;
+}
+
+async function deleteCustomEntry(id) {
+  if (!sb || !isUnlocked) return;
+  if (!confirm("Supprimer cette entrée ajoutée par l'IA ?")) return;
+  const { error } = await sb.from("custom_entries").delete().eq("id", id);
+  if (!error) await loadCustomEntries();
+}
+
+async function loadCustomEntries() {
+  if (!sb) return;
+  const { data, error } = await sb.from("custom_entries").select("*").order("created_at", { ascending: false });
+  if (error || !Array.isArray(data)) return;
+  const grouped = { salles: [], civil: [], nourriture: [], deco: [] };
+  for (const row of data) {
+    if (grouped[row.section] && row.data) {
+      grouped[row.section].push({ ...row.data, id: row.id, isAi: true });
+    }
+  }
+  customEntries = grouped;
+  updateTabCounts();
+  renderVenues();
+  renderCivil();
+  renderFood();
+  renderDeco();
+}
+let activeTab = "salles";
+let currentFilter = "all";
+let currentQuery = "";
+let currentPrice = "all";
+let includeQuote = true;
+let currentSort = "default";
+let civilFilter = "all";
+let foodFilter = "all";
+let decoFilter = "all";
+
+function saveFavs() { localStorage.setItem(STORAGE_KEY, JSON.stringify([...favs])); }
+function formatMin(m) {
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60), rem = m % 60;
+  return rem ? `${h}h${String(rem).padStart(2, "0")}` : `${h}h`;
+}
+
+// Onglets
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${activeTab}`));
+  });
+});
+
+// Lightbox
+function openLightbox(src, title) {
+  document.getElementById("lbImg").src = src;
+  document.getElementById("lbImg").alt = title;
+  document.getElementById("lbTitle").textContent = title;
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") closeLightbox(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+// Salles
+function isQuotePrice(v) {
+  return /^sur devis/i.test(v.priceLabel.trim());
+}
+
+function getFilteredVenues() {
+  const q = currentQuery.trim().toLowerCase();
+  const base = allVenues();
+  let list = base.filter(v => {
+    if (currentFilter === "fav" && !favs.has(v.id)) return false;
+    if (currentFilter !== "all" && currentFilter !== "fav" && !v.tags.includes(currentFilter)) return false;
+
+    const quote = isQuotePrice(v);
+    if (currentPrice === "known" && quote) return false;
+    if (currentPrice === "quote" && !quote) return false;
+    if (["1000", "1500", "2000", "3000"].includes(currentPrice)) {
+      const max = Number(currentPrice);
+      if (quote) {
+        if (!includeQuote) return false;
+      } else if (v.priceSort > max) {
+        return false;
+      }
+    }
+
+    if (q) {
+      const hay = `${v.name} ${v.style} ${v.city} ${v.pros} ${v.cons} ${v.priceLabel} ${v.hoursDetail}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  if (currentSort === "price") {
+    list = [...list].sort((a, b) => {
+      const qa = isQuotePrice(a) ? 1 : 0;
+      const qb = isQuotePrice(b) ? 1 : 0;
+      if (qa !== qb) return qa - qb;
+      return a.priceSort - b.priceSort;
+    });
+  } else if (currentSort === "distance") {
+    list = [...list].sort((a, b) => a.minutes - b.minutes);
+  }
+  return list;
+}
+
+function renderVenues() {
+  const list = getFilteredVenues();
+  const tbody = document.getElementById("tableBody");
+  document.getElementById("countBar").textContent = `Affichage de ${list.length} lieu${list.length > 1 ? "x" : ""} sur ${allVenues().length}`;
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:28px;color:var(--muted);">Aucun lieu ne correspond à ce filtre.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(v => {
+    const isFav = favs.has(v.id);
+    const rowCls = [v.ref ? "is-ref" : "", v.excluded ? "is-excluded" : ""].filter(Boolean).join(" ");
+    const safeName = v.name.replace(/"/g, "&quot;");
+    return `
+      <tr class="${rowCls}">
+        <td class="fav-col"><button class="fav-btn ${isFav ? "active" : ""}" data-fav="${v.id}" title="Favori">${isFav ? "★" : "☆"}</button></td>
+        <td>
+          <div class="thumb-wrap" data-img="${v.img}" data-title="${safeName}" title="${v.img ? "Cliquer pour agrandir" : safeName}">
+            ${v.img ? `<img src="${v.img}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <span class="thumb-fallback" style="display:none;">${v.style.split("·")[0]}</span>`
+            : `<span class="thumb-fallback">${v.style.split("·")[0]}</span>`}
+          </div>
+        </td>
+        <td>
+          <span class="venue-title"><a href="${v.url}" target="_blank" rel="noopener">${v.name} ↗</a></span>
+          <span class="venue-meta">${v.style}</span>
+        </td>
+        <td><div>${v.city}</div><div class="small num">~${formatMin(v.minutes)} de Lille</div></td>
+        <td>${v.capacity}</td>
+        <td class="hours-cell"><span class="badge b-${v.hoursTone}">${v.hoursBadge}</span><div class="hours-detail">${v.hoursDetail}</div></td>
+        <td><div class="price">${v.priceLabel}</div><div class="small">${v.priceSub}</div></td>
+        <td><span class="badge b-${v.catererTone}">${v.caterer}</span></td>
+        <td>${v.beds}</td>
+        <td class="pros-cons"><div class="pro"><strong>+</strong> ${v.pros}</div><div class="con"><strong>!</strong> ${v.cons}</div></td>
+        <td><span class="badge b-${v.statusTone || "brass"}">${v.status || "Suggestion IA"}</span>${v.isAi && isUnlocked ? ` <button class="del-btn" data-del-custom="${v.id}" title="Supprimer">✕</button>` : ""}</td>
+      </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll("[data-del-custom]").forEach(b => b.addEventListener("click", () => deleteCustomEntry(b.dataset.delCustom)));
+
+  tbody.querySelectorAll("[data-fav]").forEach(btn => btn.addEventListener("click", async () => {
+    const id = btn.dataset.fav;
+    const adding = !favs.has(id);
+    if (adding) favs.add(id); else favs.delete(id);
+    saveFavs(); renderVenues();
+    if (sb) {
+      if (adding) await sb.from("venue_favorites").upsert({ venue_id: id });
+      else await sb.from("venue_favorites").delete().eq("venue_id", id);
+    }
+  }));
+  tbody.querySelectorAll(".thumb-wrap").forEach(box => box.addEventListener("click", () => {
+    const imgEl = box.querySelector("img");
+    if (imgEl && imgEl.style.display !== "none") openLightbox(box.dataset.img, box.dataset.title);
+  }));
+}
+
+// Civil 24 avril
+function renderCivil() {
+  const list = allCivil().filter(v => civilFilter === "all" || (v.tags || []).includes(civilFilter));
+  const tbody = document.getElementById("civilBody");
+  tbody.innerHTML = list.map(v => {
+    const safeName = v.name.replace(/"/g, "&quot;");
+    return `
+      <tr>
+        <td>
+          <div class="thumb-wrap" data-img="${v.img || ""}" data-title="${safeName}" title="${v.img ? "Cliquer pour agrandir" : safeName}">
+            ${v.img ? `<img src="${v.img}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <span class="thumb-fallback" style="display:none;">${(v.style || "Lieu").split("·")[0]}</span>`
+            : `<span class="thumb-fallback">${(v.style || "Lieu").split("·")[0]}</span>`}
+          </div>
+        </td>
+        <td>
+          <span class="venue-title"><a href="${v.url || "#"}" target="_blank" rel="noopener">${v.name} ↗</a></span>
+          <span class="venue-meta">${v.style || ""}</span>
+        </td>
+        <td>${v.city || ""}</td>
+        <td>${v.capacity || ""}</td>
+        <td class="hours-cell"><span class="badge b-${v.hoursTone || "neutral"}">${v.hoursBadge || "À confirmer"}</span><div class="hours-detail">${v.hoursDetail || ""}</div></td>
+        <td><div class="price">${v.priceLabel || "Sur devis"}</div><div class="small">${v.priceSub || ""}</div></td>
+        <td><span class="badge b-${v.formulaTone || "sea"}">${v.formula || ""}</span></td>
+        <td class="pros-cons"><div class="pro"><strong>+</strong> ${v.pros || ""}</div><div class="con"><strong>!</strong> ${v.cons || ""}</div></td>
+        <td><span class="badge b-${v.isAi ? "brass" : "sea"}">${v.status || "À contacter"}</span>${v.isAi && isUnlocked ? ` <button class="del-btn" data-del-custom="${v.id}" title="Supprimer">✕</button>` : ""}</td>
+      </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll("[data-del-custom]").forEach(b => b.addEventListener("click", () => deleteCustomEntry(b.dataset.delCustom)));
+  tbody.querySelectorAll(".thumb-wrap").forEach(box => box.addEventListener("click", () => {
+    const imgEl = box.querySelector("img");
+    if (imgEl && imgEl.style.display !== "none") openLightbox(box.dataset.img, box.dataset.title);
+  }));
+}
+
+// Nourriture
+function renderFood() {
+  const list = allFood().filter(f => foodFilter === "all" || (f.tags || []).includes(foodFilter));
+  const tbody = document.getElementById("foodBody");
+  tbody.innerHTML = list.map(f => `
+    <tr>
+      <td><span class="badge b-${f.eventTone || "brass"}">${f.event || "8 août"}</span></td>
+      <td><span class="venue-title">${f.url ? `<a href="${f.url}" target="_blank" rel="noopener">${f.name} ↗</a>` : f.name}</span></td>
+      <td>${f.type || ""}</td>
+      <td>${f.zone || ""}</td>
+      <td><div class="price">${f.price || ""}</div><div class="small">${f.priceSub || ""}</div></td>
+      <td class="price">${f.total || ""}</td>
+      <td class="small" style="color:var(--ink);">${f.included || ""}</td>
+      <td class="pros-cons"><div class="pro"><strong>+</strong> ${f.pros || ""}</div><div class="con"><strong>!</strong> ${f.cons || ""}</div></td>
+      <td><span class="badge b-${f.isAi ? "brass" : "sea"}">${f.status || "À explorer"}</span>${f.isAi && isUnlocked ? ` <button class="del-btn" data-del-custom="${f.id}" title="Supprimer">✕</button>` : ""}</td>
+    </tr>`).join("");
+  tbody.querySelectorAll("[data-del-custom]").forEach(b => b.addEventListener("click", () => deleteCustomEntry(b.dataset.delCustom)));
+}
+
+// Décoration
+function renderDeco() {
+  const list = allDeco().filter(d => decoFilter === "all" || (d.tags || []).includes(decoFilter));
+  const tbody = document.getElementById("decoBody");
+  tbody.innerHTML = list.map(d => `
+    <tr>
+      <td><span class="badge b-${d.eventTone || "brass"}">${d.event || "8 août"}</span></td>
+      <td><span class="venue-title">${d.url ? `<a href="${d.url}" target="_blank" rel="noopener">${d.item} ↗</a>` : d.item}</span></td>
+      <td>${d.zone || ""}</td>
+      <td>${d.qty || ""}</td>
+      <td>${d.shop || ""}</td>
+      <td><span class="badge b-neutral">${d.kind || ""}</span></td>
+      <td class="small" style="color:var(--ink);">${d.unit || ""}</td>
+      <td class="price">${d.total || ""}</td>
+      <td><span class="badge b-brass">${d.status || "Idée"}</span>${d.isAi && isUnlocked ? ` <button class="del-btn" data-del-custom="${d.id}" title="Supprimer">✕</button>` : ""}</td>
+    </tr>`).join("");
+  tbody.querySelectorAll("[data-del-custom]").forEach(b => b.addEventListener("click", () => deleteCustomEntry(b.dataset.delCustom)));
+}
+
+document.querySelectorAll("#filterChips .chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll("#filterChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  currentFilter = chip.dataset.filter; renderVenues();
+}));
+document.getElementById("btnFilterPierre").addEventListener("click", () => {
+  const target = document.querySelector('#filterChips .chip[data-filter="pierre"]');
+  if (target) target.click();
+});
+document.getElementById("searchInput").addEventListener("input", e => { currentQuery = e.target.value; renderVenues(); });
+document.getElementById("priceFilter").addEventListener("change", e => { currentPrice = e.target.value; renderVenues(); });
+document.getElementById("includeQuote").addEventListener("change", e => { includeQuote = e.target.checked; renderVenues(); });
+document.getElementById("sortSelect").addEventListener("change", e => { currentSort = e.target.value; renderVenues(); });
+
+document.querySelectorAll("#civilChips .chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll("#civilChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  civilFilter = chip.dataset.civil; renderCivil();
+}));
+
+document.querySelectorAll("#foodChips .chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll("#foodChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  foodFilter = chip.dataset.food; renderFood();
+}));
+
+document.querySelectorAll("#decoChips .chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll("#decoChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  decoFilter = chip.dataset.deco; renderDeco();
+}));
+
+// ==================== CHECKLIST ====================
+const CHECK_KEY = "mariage-gab-tom-checklist-v1";
+const DEFAULT_CHECKLIST = [
+  { id: "c1", event: "24 avril", cat: "Admin", title: "Constituer le dossier de mariage en mairie & confirmer l'horaire", done: false, comment: "", custom: false },
+  { id: "c2", event: "24 avril", cat: "Salle", title: "Choisir et réserver le lieu / salon privatif (15 pers. max)", done: false, comment: "", custom: false },
+  { id: "c3", event: "24 avril", cat: "Nourriture", title: "Valider le repas du 24 avril (salon resto ou buffet livré)", done: false, comment: "", custom: false },
+  { id: "c4", event: "24 avril", cat: "Déco", title: "Sélectionner les pièces déco réutilisables le 8 août (chemins de table, bougeoirs, lanternes)", done: false, comment: "", custom: false },
+  { id: "c5", event: "24 avril", cat: "Invités", title: "Inviter les 15 proches et noter les régimes alimentaires", done: false, comment: "", custom: false },
+
+  { id: "c6", event: "8 août", cat: "Salle", title: "Contacter le top 3–5 des salles (dispo 8 août + 10h→5h + traiteur libre)", done: false, comment: "", custom: false },
+  { id: "c7", event: "8 août", cat: "Salle", title: "Visiter les 2–3 lieux finalistes et signer la salle retenue", done: false, comment: "", custom: false },
+  { id: "c8", event: "8 août", cat: "Nourriture", title: "Choisir le format repas (buffet, brasero/méchoui, food truck ou tout inclus) & demander 2–3 devis", done: false, comment: "", custom: false },
+  { id: "c9", event: "8 août", cat: "Nourriture", title: "Prévoir les boissons (caviste avec reprise des bouteilles non ouvertes si salle libre)", done: false, comment: "", custom: false },
+  { id: "c10", event: "8 août", cat: "Déco", title: "Valider la liste déco « Ancienne abbaye » (Locadeco Lille + chine bougeoirs/vases + DIY)", done: false, comment: "", custom: false },
+  { id: "c11", event: "8 août", cat: "Invités", title: "Envoyer les invitations aux ~40 invités et recueillir allergies / régimes", done: false, comment: "", custom: false },
+  { id: "c12", event: "8 août", cat: "Autre", title: "Prévoir musique / sono / playlist ou DJ pour tenir jusqu'à 5h du matin", done: false, comment: "", custom: false },
+  { id: "c13", event: "8 août", cat: "Autre", title: "Caler le déroulé du jour J (accès 10h, installation déco, cérémonie, vin d'honneur, repas, soirée)", done: false, comment: "", custom: false },
+
+  { id: "c14", event: "Commun", cat: "Admin", title: "Fixer l'enveloppe budget globale et la répartition 24 avril / 8 août", done: false, comment: "", custom: false },
+  { id: "c15", event: "Commun", cat: "Autre", title: "Prévoir photos / photobooth ou proche référent sur les 2 dates", done: false, comment: "", custom: false }
+];
+
+let checklist = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CHECK_KEY));
+    if (Array.isArray(saved) && saved.length) return saved;
+  } catch {}
+  return DEFAULT_CHECKLIST.map(x => ({ ...x }));
+})();
+let checkFilter = "all";
+
+function saveChecklist() {
+  localStorage.setItem(CHECK_KEY, JSON.stringify(checklist));
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function eventTone(ev) {
+  if (ev === "24 avril") return "sea";
+  if (ev === "8 août") return "brass";
+  return "neutral";
+}
+
+const commentTimers = new Map();
+const GUEST_KEY = "mariage-gab-tom-guests-v1";
+const guestTimers = new Map();
+let guests = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(GUEST_KEY));
+    if (Array.isArray(saved)) return saved;
+  } catch {}
+  return [];
+})();
+
+function saveGuests() {
+  localStorage.setItem(GUEST_KEY, JSON.stringify(guests));
+}
+
+function syncGuestToDb(g) {
+  if (!sb) return;
+  setSyncStatus("Enregistrement…", "amber");
+  sb.from("guests").upsert({
+    id: g.id,
+    event: g.event,
+    name: g.name,
+    party_size: Math.max(1, Number(g.party_size) || 1),
+    status: g.status,
+    diet: g.diet || "",
+    updated_at: new Date().toISOString()
+  }).then(({ error }) => {
+    if (error) setSyncStatus("Erreur synchro (sauvé en local)", "red");
+    else setSyncStatus("● Synchronisé en temps réel", "sea");
+  });
+}
+
+function renderGuestBlock(eventKey, bodyId, badgeId, targetMax) {
+  const list = guests.filter(g => g.event === eventKey);
+  const activeTotal = list.filter(g => g.status !== "Décliné").reduce((s, g) => s + (Number(g.party_size) || 1), 0);
+  const confirmedTotal = list.filter(g => g.status === "Confirmé").reduce((s, g) => s + (Number(g.party_size) || 1), 0);
+
+  const badge = document.getElementById(badgeId);
+  if (badge) {
+    const isOver = eventKey === "24 avril" && activeTotal > targetMax;
+    badge.textContent = `${activeTotal} pers. (${confirmedTotal} conf.) / ${eventKey === "24 avril" ? "15 max" : "~40"}`;
+    badge.className = `badge b-${isOver ? "red" : (eventKey === "24 avril" ? "sea" : "brass")}`;
+  }
+
+  const container = document.getElementById(bodyId);
+  if (!container) return;
+  if (!list.length) {
+    container.innerHTML = `<div class="small" style="text-align:center;padding:14px 6px;">Aucun invité ajouté pour le moment.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(g => `
+    <div class="guest-row ${g.status === "Décliné" ? "declined" : ""}" data-gid="${g.id}">
+      <span class="guest-name">${escapeHtml(g.name)}</span>
+      <input class="mini-input g-size" type="number" min="1" max="20" value="${Number(g.party_size) || 1}" title="Nb personnes" />
+      <select class="mini-select g-status">
+        ${["À inviter", "Invité", "Confirmé", "Décliné"].map(st => `<option value="${st}" ${g.status === st ? "selected" : ""}>${st}</option>`).join("")}
+      </select>
+      <button class="del-btn g-del" type="button" title="Retirer">✕</button>
+      <div class="guest-note-row">
+        <input class="mini-input g-diet" type="text" value="${escapeHtml(g.diet)}" placeholder="Régime alimentaire, allergies, remarque…" />
+      </div>
+    </div>
+  `).join("");
+
+  container.querySelectorAll(".guest-row").forEach(row => {
+    const id = row.dataset.gid;
+    const g = guests.find(x => x.id === id);
+    if (!g) return;
+
+    row.querySelector(".g-size").addEventListener("change", e => {
+      g.party_size = Math.max(1, Number(e.target.value) || 1);
+      saveGuests(); renderGuests(); syncGuestToDb(g);
+    });
+    row.querySelector(".g-status").addEventListener("change", e => {
+      g.status = e.target.value;
+      saveGuests(); renderGuests(); syncGuestToDb(g);
+    });
+    row.querySelector(".g-diet").addEventListener("input", e => {
+      g.diet = e.target.value;
+      saveGuests();
+      clearTimeout(guestTimers.get(id));
+      guestTimers.set(id, setTimeout(() => syncGuestToDb(g), 450));
+    });
+    row.querySelector(".g-del").addEventListener("click", async () => {
+      if (confirm(`Retirer « ${g.name} » de la liste ?`)) {
+        guests = guests.filter(x => x.id !== id);
+        saveGuests(); renderGuests();
+        if (sb) {
+          setSyncStatus("Suppression…", "amber");
+          const { error } = await sb.from("guests").delete().eq("id", id);
+          setSyncStatus(error ? "Erreur synchro" : "● Synchronisé en temps réel", error ? "red" : "sea");
+        }
+      }
+    });
+  });
+}
+
+function renderGuests() {
+  renderGuestBlock("24 avril", "guestsAvrilBody", "guestCountAvril", 15);
+  renderGuestBlock("8 août", "guestsAoutBody", "guestCountAout", 40);
+}
+
+document.querySelectorAll(".guest-add-form").forEach(form => {
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const ev = form.dataset.guestEvent;
+    const nameEl = form.querySelector('[name="name"]');
+    const sizeEl = form.querySelector('[name="party_size"]');
+    const statusEl = form.querySelector('[name="status"]');
+    const dietEl = form.querySelector('[name="diet"]');
+    const name = nameEl.value.trim();
+    if (!name) return;
+    const newGuest = {
+      id: "g-" + Date.now(),
+      event: ev,
+      name,
+      party_size: Math.max(1, Number(sizeEl.value) || 1),
+      status: statusEl.value,
+      diet: dietEl.value.trim()
+    };
+    guests.unshift(newGuest);
+    saveGuests();
+    nameEl.value = "";
+    sizeEl.value = "1";
+    dietEl.value = "";
+    renderGuests();
+    syncGuestToDb(newGuest);
+  });
+});
+
+function syncChecklistItemToDb(item) {
+  if (!sb) return;
+  setSyncStatus("Enregistrement…", "amber");
+  sb.from("checklist_items").upsert({
+    id: item.id,
+    event: item.event,
+    category: item.cat,
+    title: item.title,
+    done: !!item.done,
+    comment: item.comment || "",
+    position: item.position ?? 0,
+    updated_at: new Date().toISOString()
+  }).then(({ error }) => {
+    if (error) setSyncStatus("Erreur synchro (sauvé en local)", "red");
+    else setSyncStatus("● Synchronisé en temps réel", "sea");
+  });
+}
+
+function renderChecklist() {
+  const total = checklist.length;
+  const doneCount = checklist.filter(i => i.done).length;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  document.getElementById("tabCheckCount").textContent = `${doneCount}/${total}`;
+  document.getElementById("progressText").textContent = `${doneCount} / ${total} tâches terminées (${pct} %)`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+
+  const list = checklist.filter(item => {
+    if (checkFilter === "all") return true;
+    if (checkFilter === "todo") return !item.done;
+    if (checkFilter === "done") return item.done;
+    return item.event === checkFilter;
+  });
+
+  const container = document.getElementById("checklistBody");
+  if (!list.length) {
+    container.innerHTML = `<div class="stat-card" style="text-align:center;color:var(--muted);padding:24px;">Aucune tâche dans ce filtre.</div>`;
+    return;
+  }
+
+  const groups = [
+    { key: "24 avril", title: "Mariage civil — Samedi 24 avril", sub: "15 personnes max" },
+    { key: "8 août", title: "Réception & Fête — Dimanche 8 août", sub: "~40 personnes" },
+    { key: "Commun", title: "Commun aux deux dates", sub: "24 avril & 8 août" }
+  ];
+
+  container.innerHTML = groups.map(g => {
+    const items = list.filter(i => i.event === g.key);
+    if (!items.length) return "";
+    const gAll = checklist.filter(i => i.event === g.key);
+    const gDone = gAll.filter(i => i.done).length;
+    return `
+      <div class="check-group">
+        <div class="check-group-header">
+          <h3 class="check-group-title">${g.title} <span class="small" style="font-family:inherit;font-weight:500;">· ${g.sub}</span></h3>
+          <span class="check-group-meta">${gDone} / ${gAll.length} terminée${gDone > 1 ? "s" : ""}</span>
+        </div>
+        <div class="checklist-list">
+          ${items.map(item => `
+            <div class="check-card ${item.done ? "done" : ""}" data-id="${item.id}">
+              <input type="checkbox" class="check-box" ${item.done ? "checked" : ""} aria-label="Cocher la tâche" />
+              <div>
+                <div class="check-top">
+                  <span class="badge b-${eventTone(item.event)}">${escapeHtml(item.event)}</span>
+                  <span class="badge b-neutral">${escapeHtml(item.cat)}</span>
+                  <span class="check-title">${escapeHtml(item.title)}</span>
+                </div>
+                <textarea class="check-comment" rows="1" placeholder="Ajouter un commentaire, une date de rappel, un tarif…">${escapeHtml(item.comment)}</textarea>
+              </div>
+              <button class="del-btn" type="button" title="Supprimer cette tâche">✕</button>
+            </div>
+          `).join("")}
+        </div>
+      </div>`;
+  }).join("");
+
+  container.querySelectorAll(".check-card").forEach(card => {
+    const id = card.dataset.id;
+    const item = checklist.find(x => x.id === id);
+    if (!item) return;
+
+    card.querySelector(".check-box").addEventListener("change", e => {
+      item.done = e.target.checked;
+      saveChecklist();
+      renderChecklist();
+      syncChecklistItemToDb(item);
+    });
+
+    card.querySelector(".check-comment").addEventListener("input", e => {
+      item.comment = e.target.value;
+      saveChecklist();
+      clearTimeout(commentTimers.get(id));
+      commentTimers.set(id, setTimeout(() => syncChecklistItemToDb(item), 450));
+    });
+
+    card.querySelector(".del-btn").addEventListener("click", async () => {
+      if (confirm(`Supprimer la tâche « ${item.title} » ?`)) {
+        checklist = checklist.filter(x => x.id !== id);
+        saveChecklist();
+        renderChecklist();
+        if (sb) {
+          setSyncStatus("Suppression…", "amber");
+          const { error } = await sb.from("checklist_items").delete().eq("id", id);
+          setSyncStatus(error ? "Erreur synchro" : "● Synchronisé en temps réel", error ? "red" : "sea");
+        }
+      }
+    });
+  });
+}
+
+document.getElementById("addTaskForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const titleEl = document.getElementById("newTaskTitle");
+  const commentEl = document.getElementById("newTaskComment");
+  const title = titleEl.value.trim();
+  if (!title) return;
+  const minPos = checklist.reduce((m, x) => Math.min(m, x.position ?? 0), 0);
+  const newItem = {
+    id: "u-" + Date.now(),
+    event: document.getElementById("newTaskEvent").value,
+    cat: document.getElementById("newTaskCat").value,
+    title,
+    done: false,
+    comment: commentEl.value.trim(),
+    position: minPos - 1,
+    custom: true
+  };
+  checklist.unshift(newItem);
+  saveChecklist();
+  titleEl.value = "";
+  commentEl.value = "";
+  renderChecklist();
+  syncChecklistItemToDb(newItem);
+});
+
+let isUnlocked = false;
+let realtimeChannel = null;
+
+function setUnlockedUi(unlocked) {
+  isUnlocked = unlocked;
+  const gate = document.getElementById("checklistGate");
+  const app = document.getElementById("checklistApp");
+  if (gate) gate.style.display = unlocked ? "none" : "block";
+  if (app) app.style.display = unlocked ? "block" : "none";
+  if (!unlocked) {
+    document.getElementById("tabCheckCount").textContent = "🔒";
+  }
+}
+
+async function loadPrivateData() {
+  if (!sb) {
+    setSyncStatus("Mode local (hors ligne)", "amber");
+    return;
+  }
+  const [itemsRes, guestsRes] = await Promise.all([
+    sb.from("checklist_items").select("*").order("position", { ascending: true }).order("created_at", { ascending: true }),
+    sb.from("guests").select("*").order("created_at", { ascending: false })
+  ]);
+  if (itemsRes.error || guestsRes.error) {
+    setSyncStatus("Erreur chargement Supabase", "red");
+    return;
+  }
+  if (Array.isArray(itemsRes.data)) {
+    checklist = itemsRes.data.map(r => ({
+      id: r.id, event: r.event, cat: r.category, title: r.title,
+      done: !!r.done, comment: r.comment || "", position: r.position ?? 0
+    }));
+    saveChecklist();
+    renderChecklist();
+  }
+  if (Array.isArray(guestsRes.data)) {
+    guests = guestsRes.data.map(r => ({
+      id: r.id, event: r.event, name: r.name,
+      party_size: Number(r.party_size) || 1,
+      status: r.status || "À inviter", diet: r.diet || ""
+    }));
+    saveGuests();
+    renderGuests();
+  }
+  setSyncStatus("● Synchronisé en temps réel", "sea");
+
+  if (!realtimeChannel) {
+    realtimeChannel = sb.channel("wedding-realtime")
+      .on("postgres_changes", { event: "*", schema: "public", table: "checklist_items" }, () => {
+        if (!isUnlocked) return;
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.classList && activeEl.classList.contains("check-comment")) return;
+        sb.from("checklist_items").select("*").order("position", { ascending: true }).order("created_at", { ascending: true })
+          .then(({ data }) => {
+            if (!Array.isArray(data)) return;
+            checklist = data.map(r => ({
+              id: r.id, event: r.event, cat: r.category, title: r.title,
+              done: !!r.done, comment: r.comment || "", position: r.position ?? 0
+            }));
+            saveChecklist();
+            renderChecklist();
+          });
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "guests" }, () => {
+        if (!isUnlocked) return;
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.classList && activeEl.classList.contains("g-diet")) return;
+        sb.from("guests").select("*").order("created_at", { ascending: false }).then(({ data }) => {
+          if (!Array.isArray(data)) return;
+          guests = data.map(r => ({
+            id: r.id, event: r.event, name: r.name,
+            party_size: Number(r.party_size) || 1,
+            status: r.status || "À inviter", diet: r.diet || ""
+          }));
+          saveGuests();
+          renderGuests();
+        });
+      })
+      .subscribe();
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const userVal = document.getElementById("loginUser").value.trim().toLowerCase();
+  const passVal = document.getElementById("loginPass").value;
+  const errEl = document.getElementById("loginError");
+  const btn = document.getElementById("loginSubmit");
+  errEl.textContent = "";
+  if (!sb) {
+    errEl.textContent = "Connexion au serveur indisponible.";
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Vérification…";
+  const email = userVal.includes("@") ? userVal : `${userVal}@wedding-gab-tom.local`;
+  const { error } = await sb.auth.signInWithPassword({ email, password: passVal });
+  btn.disabled = false;
+  btn.textContent = "Déverrouiller";
+  if (error) {
+    errEl.textContent = "Identifiant ou mot de passe incorrect.";
+    return;
+  }
+  document.getElementById("loginPass").value = "";
+  setUnlockedUi(true);
+  await loadPrivateData();
+});
+
+document.getElementById("btnLogout").addEventListener("click", async () => {
+  if (sb) await sb.auth.signOut();
+  if (realtimeChannel && sb) {
+    sb.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+  }
+  localStorage.removeItem(CHECK_KEY);
+  localStorage.removeItem(GUEST_KEY);
+  checklist = [];
+  guests = [];
+  setUnlockedUi(false);
+});
+
+let pendingAi = { section: null, items: [] };
+
+const SECTION_LABELS = {
+  salles: "Salles 8 août",
+  civil: "Civil 24 avril",
+  nourriture: "Nourriture",
+  deco: "Décoration",
+  checklist: "Checklist"
+};
+
+async function persistAiProposal(section, item) {
+  if (!sb) throw new Error("Supabase indisponible");
+  if (section === "checklist") {
+    const { error } = await sb.from("checklist_items").upsert({
+      id: item.id,
+      event: item.event,
+      category: item.category,
+      title: item.title,
+      done: false,
+      comment: item.comment || "",
+      position: item.position ?? -100,
+      updated_at: new Date().toISOString()
+    });
+    if (error) throw error;
+    await loadPrivateData();
+  } else {
+    const { error } = await sb.from("custom_entries").upsert({
+      id: item.id,
+      section,
+      data: { ...item, id: item.id, isAi: true }
+    });
+    if (error) throw error;
+    await loadCustomEntries();
+  }
+}
+
+function renderAiProposals() {
+  const box = document.getElementById("aiProposals");
+  const fb = document.getElementById("aiFeedback");
+  if (!pendingAi.items.length) {
+    box.style.display = "none";
+    box.innerHTML = "";
+    return;
+  }
+  const sec = pendingAi.section;
+  const label = SECTION_LABELS[sec] || sec;
+  box.style.display = "block";
+  box.innerHTML = `
+    <div class="ai-proposals-head">
+      <span class="small" style="color:var(--ink);font-weight:600;margin:0;">
+        Propositions à valider pour <strong>${label}</strong> (${pendingAi.items.length}) — rien n'est encore enregistré :
+      </span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-brass" id="aiApproveAll" style="padding:5px 12px;font-size:0.72rem;">✓ Tout valider</button>
+        <button type="button" class="btn" id="aiRejectAll" style="padding:5px 12px;font-size:0.72rem;">Tout ignorer</button>
+      </div>
+    </div>
+    <div class="ai-prop-list">
+      ${pendingAi.items.map((it, idx) => {
+        const title = it.name || it.item || it.title || "Proposition";
+        const metaParts = [it.city || it.zone || it.event, it.style || it.type || it.category || it.shop, it.priceLabel || it.price || it.total].filter(Boolean);
+        const detail = it.pros || it.comment || it.included || "";
+        const linkHtml = it.url ? ` · <a href="${it.url}" target="_blank" rel="noopener" style="color:var(--brass);">Voir le lien ↗</a>` : "";
+        return `
+          <div class="ai-prop-card" data-pidx="${idx}">
+            <div class="ai-prop-body">
+              <div class="ai-prop-title">${escapeHtml(title)}</div>
+              <div class="ai-prop-meta">${escapeHtml(metaParts.join(" · "))}${linkHtml}</div>
+              ${detail ? `<div class="small" style="color:var(--ink);">${escapeHtml(detail)}</div>` : ""}
+            </div>
+            <div class="ai-prop-actions">
+              <button type="button" class="btn btn-brass ai-approve-one" data-pidx="${idx}" style="padding:5px 12px;font-size:0.72rem;">✓ Valider</button>
+              <button type="button" class="btn ai-reject-one" data-pidx="${idx}" style="padding:5px 10px;font-size:0.72rem;">Ignorer</button>
+            </div>
+          </div>`;
+      }).join("")}
+    </div>`;
+
+  box.querySelectorAll(".ai-approve-one").forEach(btn => btn.addEventListener("click", async () => {
+    const idx = Number(btn.dataset.pidx);
+    const item = pendingAi.items[idx];
+    if (!item) return;
+    btn.disabled = true;
+    btn.textContent = "Ajout…";
+    try {
+      await persistAiProposal(sec, item);
+      pendingAi.items.splice(idx, 1);
+      renderAiProposals();
+      fb.className = "ai-feedback";
+      fb.innerHTML = `<span>✓ Ajouté dans <strong>${label}</strong> !</span>
+        ${sec !== "checklist" ? `<button type="button" class="btn" style="padding:3px 10px;font-size:0.72rem;" id="btnGoSection">Voir l'onglet →</button>` : ""}`;
+      const goBtn = document.getElementById("btnGoSection");
+      if (goBtn) goBtn.addEventListener("click", () => {
+        const tabBtn = document.querySelector(`.tab-btn[data-tab="${sec}"]`);
+        if (tabBtn) tabBtn.click();
+      });
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "✓ Valider";
+      fb.className = "ai-feedback err";
+      fb.textContent = err.message || "Erreur lors de l'enregistrement.";
+    }
+  }));
+
+  box.querySelectorAll(".ai-reject-one").forEach(btn => btn.addEventListener("click", () => {
+    const idx = Number(btn.dataset.pidx);
+    pendingAi.items.splice(idx, 1);
+    renderAiProposals();
+  }));
+
+  document.getElementById("aiApproveAll").addEventListener("click", async () => {
+    const allBtn = document.getElementById("aiApproveAll");
+    allBtn.disabled = true;
+    allBtn.textContent = "Validation…";
+    try {
+      const toSave = [...pendingAi.items];
+      for (const it of toSave) {
+        await persistAiProposal(sec, it);
+      }
+      pendingAi.items = [];
+      renderAiProposals();
+      fb.className = "ai-feedback";
+      fb.innerHTML = `<span>✓ ${toSave.length} entrée${toSave.length > 1 ? "s" : ""} validée${toSave.length > 1 ? "s" : ""} dans <strong>${label}</strong> !</span>
+        ${sec !== "checklist" ? `<button type="button" class="btn" style="padding:3px 10px;font-size:0.72rem;" id="btnGoSection">Voir l'onglet →</button>` : ""}`;
+      const goBtn = document.getElementById("btnGoSection");
+      if (goBtn) goBtn.addEventListener("click", () => {
+        const tabBtn = document.querySelector(`.tab-btn[data-tab="${sec}"]`);
+        if (tabBtn) tabBtn.click();
+      });
+    } catch (err) {
+      allBtn.disabled = false;
+      allBtn.textContent = "✓ Tout valider";
+      fb.className = "ai-feedback err";
+      fb.textContent = err.message || "Erreur lors de la validation.";
+    }
+  });
+
+  document.getElementById("aiRejectAll").addEventListener("click", () => {
+    pendingAi = { section: null, items: [] };
+    renderAiProposals();
+    fb.textContent = "Propositions ignorées.";
+  });
+}
+
+document.getElementById("aiForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const section = document.getElementById("aiSection").value;
+  const promptEl = document.getElementById("aiPrompt");
+  const btn = document.getElementById("aiSubmit");
+  const fb = document.getElementById("aiFeedback");
+  const prompt = promptEl.value.trim();
+  if (!prompt || !sb) return;
+
+  fb.className = "ai-feedback";
+  fb.textContent = "Recherche en cours avec Gemini… (quelques secondes)";
+  btn.disabled = true;
+  btn.textContent = "Recherche…";
+
+  try {
+    const { data: sess } = await sb.auth.getSession();
+    const token = sess?.session?.access_token;
+    if (!token) {
+      throw new Error("Session expirée : reconnectez-vous.");
+    }
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/wedding-ai`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({ section, prompt })
+    });
+    const json = await res.json();
+    if (!res.ok || !json.ok) {
+      throw new Error(json.error || "Erreur lors de la recherche IA.");
+    }
+
+    promptEl.value = "";
+    pendingAi = { section, items: Array.isArray(json.items) ? json.items : [] };
+    fb.textContent = `${pendingAi.items.length} proposition${pendingAi.items.length > 1 ? "s" : ""} prête${pendingAi.items.length > 1 ? "s" : ""} à vérifier ci-dessous :`;
+    renderAiProposals();
+  } catch (err) {
+    fb.className = "ai-feedback err";
+    fb.textContent = err.message || "Erreur inattendue.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "✨ Enrichir";
+  }
+});
+
+async function loadFromSupabase() {
+  if (!sb) {
+    setSyncStatus("Mode local (hors ligne)", "amber");
+    return;
+  }
+  try {
+    // Favoris publics + entrées IA sur les tableaux
+    const [favsRes] = await Promise.all([
+      sb.from("venue_favorites").select("venue_id"),
+      loadCustomEntries()
+    ]);
+    if (!favsRes.error && Array.isArray(favsRes.data)) {
+      favs = new Set(favsRes.data.map(r => r.venue_id));
+      saveFavs();
+      renderVenues();
+    }
+    sb.channel("wedding-favs-realtime")
+      .on("postgres_changes", { event: "*", schema: "public", table: "venue_favorites" }, () => {
+        sb.from("venue_favorites").select("venue_id").then(({ data }) => {
+          if (!Array.isArray(data)) return;
+          favs = new Set(data.map(r => r.venue_id));
+          saveFavs();
+          renderVenues();
+        });
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "custom_entries" }, () => {
+        loadCustomEntries();
+      })
+      .subscribe();
+
+    // Vérifier si une session est déjà active pour la checklist
+    const { data: sessionData } = await sb.auth.getSession();
+    if (sessionData && sessionData.session) {
+      setUnlockedUi(true);
+      await loadPrivateData();
+      renderVenues(); renderCivil(); renderFood(); renderDeco();
+    } else {
+      setUnlockedUi(false);
+    }
+  } catch {
+    setUnlockedUi(false);
+  }
+}
+
+document.querySelectorAll("#checkChips .chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll("#checkChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  checkFilter = chip.dataset.check;
+  renderChecklist();
+}));
+
+renderVenues();
+renderCivil();
+renderFood();
+renderDeco();
+setUnlockedUi(false);
+loadFromSupabase();
+</script>
+</body>
+</html>
