@@ -562,7 +562,8 @@
 
 <nav class="nav-bar" role="tablist" aria-label="Sections du mariage">
   <div class="nav-inner">
-    <button class="tab-btn" role="tab" data-tab="salles" aria-selected="true">Salles &amp; Lieux <span class="tab-count">21</span></button>
+    <button class="tab-btn" role="tab" data-tab="salles" aria-selected="true">Salles 8 août (40 pers.) <span class="tab-count">21</span></button>
+    <button class="tab-btn" role="tab" data-tab="civil" aria-selected="false">Civil 24 avril (15 pers.) <span class="tab-count">8</span></button>
     <button class="tab-btn" role="tab" data-tab="nourriture" aria-selected="false">Nourriture &amp; Bons plans <span class="tab-count">7</span></button>
     <button class="tab-btn" role="tab" data-tab="deco" aria-selected="false">Décoration &amp; Achats <span class="tab-count">9</span></button>
   </div>
@@ -648,6 +649,61 @@
           </tr>
         </thead>
         <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== ONGLET 1B : CIVIL 24 AVRIL ==================== -->
+  <section class="tab-panel" id="panel-civil" role="tabpanel">
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">Date &amp; Format</div>
+        <div class="stat-value">Samedi 24 avril</div>
+        <div class="stat-sub">Mariage civil en petit comité · 15 personnes max</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pistes repérées</div>
+        <div class="stat-value">8 lieux adaptés</div>
+        <div class="stat-sub">Petites salles libres + salons privatifs à Lille</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Option salle sèche</div>
+        <div class="stat-value">450 € – 530 €</div>
+        <div class="stat-sub">Salle Cosy (Hem) · Athéna 1 (jusqu'à 5h)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Option salon resto</div>
+        <div class="stat-value">~25 € – 45 € / pers.</div>
+        <div class="stat-sub">Soit ~400 € – 675 € tout compris, zéro vaisselle</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="chips" id="civilChips" role="group" aria-label="Filtres 24 avril">
+        <button class="chip" data-civil="all" aria-pressed="true">Tous (8)</button>
+        <button class="chip" data-civil="salle" aria-pressed="false">Location sèche (traiteur libre)</button>
+        <button class="chip" data-civil="resto" aria-pressed="false">Salon privatif / Resto</button>
+        <button class="chip" data-civil="lille" aria-pressed="false">Lille centre / Vieux-Lille</button>
+        <button class="chip" data-civil="budget" aria-pressed="false">Budget doux</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Aperçu</th>
+            <th>Lieu &amp; Style</th>
+            <th>Zone</th>
+            <th>Capacité</th>
+            <th>Horaires sur place</th>
+            <th>Tarif (vérifié / estimé)</th>
+            <th>Formule</th>
+            <th>Points forts &amp; Vigilances</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="civilBody"></tbody>
       </table>
     </div>
   </section>
@@ -1308,6 +1364,161 @@ const VENUES = [
   }
 ];
 
+const CIVIL_VENUES = [
+  {
+    name: "Centre Le Comte — Salle Cosy",
+    style: "Petite salle lumineuse · Vue chevaux",
+    img: "https://www.centrelecomte.com/uploads/2023/04/IMG_3130-1024x768.jpg",
+    city: "Hem (15 min de Lille)",
+    capacity: "90 m² (jusqu'à 80, cosy à 15)",
+    hoursBadge: "Sam 8h → 18h",
+    hoursTone: "sea",
+    hoursDetail: "Location journée samedi 8h00–18h00 (idéal déjeuner + après-midi après la mairie)",
+    priceLabel: "450 € TTC",
+    priceSub: "Tarif vérifié 2026–2027",
+    formula: "Traiteur libre",
+    formulaTone: "sea",
+    pros: "Super tarif pour une vraie salle lumineuse avec mobilier (tables/chaises) et grand parking ; 100 % libre de traiteur et déco",
+    cons: "Uniquement en journée (fin à 18h00)",
+    url: "https://www.centrelecomte.com/location-de-salles/",
+    status: "À contacter",
+    tags: ["salle", "budget"]
+  },
+  {
+    name: "Team Square — Salle Athéna 1",
+    style: "Salle intime · 35 m²",
+    img: "https://team-square.fr/wp-content/uploads/2024/07/2019_Team-Square_petite-salle-1-1536x1024.jpg",
+    city: "Hénin-Beaumont (25 min)",
+    capacity: "20 pers. max (35 m²)",
+    hoursBadge: "Sam 9h → Dim 5h",
+    hoursTone: "sea",
+    hoursDetail: "Du samedi 9h jusqu'au dimanche 5h du matin (astreinte incluse)",
+    priceLabel: "530 € (265 € tout inclus)",
+    priceSub: "Loc. seule 530 € · −50 % tout inclus",
+    formula: "Traiteur libre ou maison",
+    formulaTone: "sea",
+    pros: "Taille pile calibrée pour 15 personnes ; mobilier, vidéoproj & sono inclus ; aucune limite d'heure avant 5h",
+    cons: "À 25 min de Lille ; cadre moderne/loisirs",
+    url: "https://team-square.fr/eventsTeamSquare/athena-1/",
+    status: "À contacter",
+    tags: ["salle", "budget"]
+  },
+  {
+    name: "Le 521 — L'Appartement",
+    style: "Loft ferme · Charpente apparente",
+    img: "https://le521.fr/uploads/sommaires/phpdxmcd2-66a423a78f945434587196.webp",
+    city: "Bois-Grenier (20 min)",
+    capacity: "25 pers. dîner + 12 couchages",
+    hoursBadge: "Journée ou WE",
+    hoursTone: "neutral",
+    hoursDetail: "Location flexible journée/soirée/nuit (06 10 33 14 70)",
+    priceLabel: "Sur devis",
+    priceSub: "Appartement 120 m² seul sans la grande salle",
+    formula: "Traiteur libre (cuisine équipée)",
+    formulaTone: "sea",
+    pros: "Super chaleureux « comme à la maison » pour 15 personnes, cuisine équipée, linge & petit-déj inclus si nuitée",
+    cons: "Demander le tarif pour une simple journée/soirée du samedi",
+    url: "https://le521.fr",
+    status: "À contacter",
+    tags: ["salle"]
+  },
+  {
+    name: "Le Barbue d'Anvers — Salon 20 couverts",
+    style: "Estaminet · Maître Restaurateur",
+    img: "",
+    city: "Vieux-Lille",
+    capacity: "Salle privative 20 couverts",
+    hoursBadge: "Midi 12h–14h / Soir 19h–22h",
+    hoursTone: "amber",
+    hoursDetail: "3 salles privatisables (20 / 50 / 60 couverts) dès 15 personnes",
+    priceLabel: "17 € – 25 € / plat",
+    priceSub: "~35–45 €/pers. tout compris (est.)",
+    formula: "Resto privatif",
+    formulaTone: "brass",
+    pros: "Vrai salon privatif pile pour 15–20 pers. au cœur du Vieux-Lille, cuisine Maître Restaurateur, zéro logistique",
+    cons: "Horaires de service restaurant (pas de soirée dansante tardive)",
+    url: "https://lilletourism.com/sortir/bonnes-adresses/restaurants/le-barbu-danvers-lille-fr-4431765",
+    status: "À contacter",
+    tags: ["resto", "lille", "budget"]
+  },
+  {
+    name: "La Brasserie du Cerisier — Salons privatifs",
+    style: "Bistronomique chic · Vieux-Lille",
+    img: "",
+    city: "Vieux-Lille",
+    capacity: "Salons privatifs petit comité",
+    hoursBadge: "Samedi midi & soir",
+    hoursTone: "amber",
+    hoursDetail: "Ouvert du mardi au samedi, déjeuner et dîner",
+    priceLabel: "Menu dès 31 € / pers.",
+    priceSub: "Tarif vérifié",
+    formula: "Resto privatif",
+    formulaTone: "brass",
+    pros: "Cadre très soigné en plein Vieux-Lille, menu dès 31 €, parfait pour un beau déjeuner après la mairie",
+    cons: "Réserver tôt pour un samedi de printemps",
+    url: "https://www.instagram.com/p/DNyKldw2Piv/",
+    status: "À contacter",
+    tags: ["resto", "lille", "budget"]
+  },
+  {
+    name: "Restaurant Le Beaulieu — Salle privative",
+    style: "Cuisine française · Lille Centre",
+    img: "",
+    city: "Lille Centre",
+    capacity: "10 à 50 personnes",
+    hoursBadge: "Midi ou Soir",
+    hoursTone: "amber",
+    hoursDetail: "Privatisation sur mesure avec service compris",
+    priceLabel: "Sur devis",
+    priceSub: "Menu groupe produits frais",
+    formula: "Resto privatif",
+    formulaTone: "brass",
+    pros: "En plein centre de Lille (très pratique à pied depuis la mairie), dédié aux groupes dès 10 personnes",
+    cons: "Demander le menu et les conditions de privatisation le samedi",
+    url: "https://restaurant-lebeaulieu.com/privatisation",
+    status: "À contacter",
+    tags: ["resto", "lille"]
+  },
+  {
+    name: "Péniche Le Bus Magique — Espace réservé",
+    style: "Péniche guinguette · Sur la Deûle",
+    img: "https://lebusmagiquelille.fr/wp-content/uploads/2024/02/PRIV-Bandeau-Exterieur-e1784211680507.jpg",
+    city: "Lille (Citadelle)",
+    capacity: "Espace réservé jusqu'à 40 pers.",
+    hoursBadge: "Sam 9h–16h (priv.) ou ouvert dès 15h",
+    hoursTone: "sea",
+    hoursDetail: "Privatisation possible le samedi 9h–16h OU simple réservation d'espace dès 15h",
+    priceLabel: "Repas 25–30 € HT/pers.",
+    priceSub: "Pas de privatisation totale obligatoire à 15",
+    formula: "Péniche / Bar-Resto",
+    formulaTone: "brass",
+    pros: "Cadre atypique sur l'eau à Lille à prix très doux, parfait pour un civil détendu le samedi midi/après-midi",
+    cons: "Espace partagé si après 16h sans privatisation complète",
+    url: "https://lebusmagiquelille.fr/location/",
+    status: "À contacter",
+    tags: ["resto", "lille", "budget"]
+  },
+  {
+    name: "Péniche Kok Piraat — Grande tablée",
+    style: "Péniche 1949 · Maître Restaurateur",
+    img: "https://static.wixstatic.com/media/ac015b_e3654e40b4c948d8b11d0b86b179a0fd~mv2.jpg/v1/crop/x_593,y_0,w_4430,h_3744/fill/w_439,h_371,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/220924-147.jpg",
+    city: "Lille (EuraTechnologies)",
+    capacity: "Table 15 pers. en cale ou pont",
+    hoursBadge: "Sam 11h30–16h / 18h30–00h",
+    hoursTone: "sea",
+    hoursDetail: "Horaires habituels du samedi midi et soir · 07 61 76 67 29",
+    priceLabel: "À la carte / Menu groupe",
+    priceSub: "Cuisine maison Maître Restaurateur",
+    formula: "Resto sur l'eau",
+    formulaTone: "brass",
+    pros: "Super occasion de fêter le civil sur l'eau (et/ou de tester la cuisine avant le 8 août !)",
+    cons: "Non privatisé pour 15 personnes (grande tablée dans le restaurant)",
+    url: "https://www.kokpiraat.fr/le-restaurant",
+    status: "À contacter",
+    tags: ["resto", "lille"]
+  }
+];
+
 const FOOD = [
   {
     event: "8 août",
@@ -1558,6 +1769,7 @@ let activeTab = "salles";
 let currentFilter = "all";
 let currentQuery = "";
 let currentSort = "default";
+let civilFilter = "all";
 let foodFilter = "all";
 let decoFilter = "all";
 
@@ -1655,6 +1867,42 @@ function renderVenues() {
   }));
 }
 
+// Civil 24 avril
+function renderCivil() {
+  const list = CIVIL_VENUES.filter(v => civilFilter === "all" || v.tags.includes(civilFilter));
+  const tbody = document.getElementById("civilBody");
+  tbody.innerHTML = list.map(v => {
+    const safeName = v.name.replace(/"/g, "&quot;");
+    return `
+      <tr>
+        <td>
+          <div class="thumb-wrap" data-img="${v.img}" data-title="${safeName}" title="${v.img ? "Cliquer pour agrandir" : safeName}">
+            ${v.img ? `<img src="${v.img}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <span class="thumb-fallback" style="display:none;">${v.style.split("·")[0]}</span>`
+            : `<span class="thumb-fallback">${v.style.split("·")[0]}</span>`}
+          </div>
+        </td>
+        <td>
+          <span class="venue-title"><a href="${v.url}" target="_blank" rel="noopener">${v.name} ↗</a></span>
+          <span class="venue-meta">${v.style}</span>
+        </td>
+        <td>${v.city}</td>
+        <td>${v.capacity}</td>
+        <td class="hours-cell"><span class="badge b-${v.hoursTone}">${v.hoursBadge}</span><div class="hours-detail">${v.hoursDetail}</div></td>
+        <td><div class="price">${v.priceLabel}</div><div class="small">${v.priceSub}</div></td>
+        <td><span class="badge b-${v.formulaTone}">${v.formula}</span></td>
+        <td class="pros-cons"><div class="pro"><strong>+</strong> ${v.pros}</div><div class="con"><strong>!</strong> ${v.cons}</div></td>
+        <td><span class="badge b-sea">${v.status}</span></td>
+      </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll(".thumb-wrap").forEach(box => box.addEventListener("click", () => {
+    const imgEl = box.querySelector("img");
+    if (imgEl && imgEl.style.display !== "none") openLightbox(box.dataset.img, box.dataset.title);
+  }));
+}
+
 // Nourriture
 function renderFood() {
   const list = FOOD.filter(f => foodFilter === "all" || f.tags.includes(foodFilter));
@@ -1696,6 +1944,11 @@ document.querySelectorAll("#filterChips .chip").forEach(chip => chip.addEventLis
 document.getElementById("searchInput").addEventListener("input", e => { currentQuery = e.target.value; renderVenues(); });
 document.getElementById("sortSelect").addEventListener("change", e => { currentSort = e.target.value; renderVenues(); });
 
+document.querySelectorAll("#civilChips .chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll("#civilChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  civilFilter = chip.dataset.civil; renderCivil();
+}));
+
 document.querySelectorAll("#foodChips .chip").forEach(chip => chip.addEventListener("click", () => {
   document.querySelectorAll("#foodChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
   foodFilter = chip.dataset.food; renderFood();
@@ -1713,6 +1966,10 @@ document.getElementById("btnCsv").addEventListener("click", () => {
     filename = "mariage-gab-et-tom-salles.csv";
     headers = ["Lieu","Style","Ville","Min de Lille","Capacité","Horaires","Détail horaires","Tarif","Détail tarif","Traiteur","Couchages","Points forts","Vigilances","Lien","Statut"];
     rows = getFilteredVenues().map(v => [v.name,v.style,v.city,v.minutes,v.capacity,v.hoursBadge,v.hoursDetail,v.priceLabel,v.priceSub,v.caterer,v.beds,v.pros,v.cons,v.url,v.status]);
+  } else if (activeTab === "civil") {
+    filename = "mariage-gab-et-tom-civil-24-avril.csv";
+    headers = ["Lieu","Style","Zone","Capacité","Horaires","Détail horaires","Tarif","Détail tarif","Formule","Points forts","Vigilances","Lien","Statut"];
+    rows = CIVIL_VENUES.map(v => [v.name,v.style,v.city,v.capacity,v.hoursBadge,v.hoursDetail,v.priceLabel,v.priceSub,v.formula,v.pros,v.cons,v.url,v.status]);
   } else if (activeTab === "nourriture") {
     filename = "mariage-gab-et-tom-nourriture.csv";
     headers = ["Événement","Prestataire","Type","Zone","Prix/pers","Total estimé","Inclus","Points forts","Vigilances","Lien","Statut"];
@@ -1731,6 +1988,7 @@ document.getElementById("btnCsv").addEventListener("click", () => {
 });
 
 renderVenues();
+renderCivil();
 renderFood();
 renderDeco();
 </script>
