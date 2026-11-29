@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="googlebot" content="noindex, nofollow" />
 <title>Mariage Gab et Tom — Carnet de bord (Salles, Nourriture, Déco)</title>
 <style>
   :root {
@@ -470,6 +472,131 @@
   }
   .tip-box strong { color: var(--navy); }
 
+  /* Checklist */
+  .progress-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    height: 10px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sea), var(--brass));
+    border-radius: 999px;
+    transition: width 0.25s ease;
+    width: 0%;
+  }
+
+  .add-task-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brass);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 155px 140px 1fr 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (max-width: 960px) {
+    .add-task-form { grid-template-columns: 1fr 1fr; }
+    .add-task-form .full-span { grid-column: 1 / -1; }
+  }
+
+  .checklist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .check-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: start;
+    transition: opacity 0.15s, background 0.15s;
+  }
+  .check-card.done {
+    background: #f8f6f0;
+    opacity: 0.78;
+  }
+  .check-card.done .check-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .check-box {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--sea);
+    cursor: pointer;
+  }
+  .check-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+  .check-title {
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--navy);
+  }
+  .check-comment {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.83rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 34px;
+  }
+  .check-comment:focus {
+    outline: none;
+    border-color: var(--brass);
+    background: var(--surface);
+  }
+  .del-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .del-btn:hover {
+    color: var(--red);
+    background: var(--red-soft);
+    border-color: #f0c9c9;
+  }
+
   /* Lightbox */
   .lightbox {
     position: fixed;
@@ -564,6 +691,7 @@
     <button class="tab-btn" role="tab" data-tab="civil" aria-selected="false">Civil 24 avril (15 pers.) <span class="tab-count">14</span></button>
     <button class="tab-btn" role="tab" data-tab="nourriture" aria-selected="false">Nourriture &amp; Bons plans <span class="tab-count">7</span></button>
     <button class="tab-btn" role="tab" data-tab="deco" aria-selected="false">Décoration &amp; Achats <span class="tab-count">9</span></button>
+    <button class="tab-btn" role="tab" data-tab="checklist" aria-selected="false">Checklist <span class="tab-count" id="tabCheckCount">0/15</span></button>
   </div>
 </nav>
 
@@ -841,6 +969,61 @@
         </thead>
         <tbody id="decoBody"></tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- ==================== ONGLET 4 : CHECKLIST ==================== -->
+  <section class="tab-panel" id="panel-checklist" role="tabpanel">
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span>Avancement global de la checklist</span>
+        <span id="progressText">0 / 15 tâches terminées (0 %)</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <form class="add-task-form" id="addTaskForm">
+      <select class="select" id="newTaskEvent" aria-label="Événement">
+        <option value="8 août">8 août (Fête)</option>
+        <option value="24 avril">24 avril (Civil)</option>
+        <option value="Commun">Commun</option>
+      </select>
+      <select class="select" id="newTaskCat" aria-label="Catégorie">
+        <option value="Salle">Salle</option>
+        <option value="Nourriture">Nourriture</option>
+        <option value="Déco">Déco</option>
+        <option value="Invités">Invités</option>
+        <option value="Admin">Admin</option>
+        <option value="Autre">Autre</option>
+      </select>
+      <input class="input full-span" id="newTaskTitle" type="text" placeholder="Nouvelle tâche à ajouter…" required />
+      <input class="input full-span" id="newTaskComment" type="text" placeholder="Commentaire / note (optionnel)…" />
+      <button class="btn btn-brass" type="submit">+ Ajouter</button>
+    </form>
+
+    <div class="controls">
+      <div class="chips" id="checkChips" role="group" aria-label="Filtres checklist">
+        <button class="chip" data-check="all" aria-pressed="true">Toutes</button>
+        <button class="chip" data-check="24 avril" aria-pressed="false">24 avril (Civil)</button>
+        <button class="chip" data-check="8 août" aria-pressed="false">8 août (Fête)</button>
+        <button class="chip" data-check="Commun" aria-pressed="false">Commun</button>
+        <button class="chip" data-check="todo" aria-pressed="false">À faire</button>
+        <button class="chip" data-check="done" aria-pressed="false">Terminées</button>
+      </div>
+      <div class="search-sort">
+        <button class="btn" type="button" id="btnExportJson" title="Sauvegarder ou partager vos coches et commentaires">Exporter JSON</button>
+        <label class="btn" style="cursor:pointer;">
+          Importer JSON
+          <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+
+    <div class="checklist-list" id="checklistBody"></div>
+
+    <div class="tip-box">
+      <strong>Sauvegarde &amp; partage :</strong> vos coches, commentaires et tâches ajoutées sont enregistrés automatiquement sur cet appareil.
+      Utilisez <strong>Exporter JSON</strong> / <strong>Importer JSON</strong> pour partager votre avancement avec Gab ou passer du téléphone à l'ordinateur.
     </div>
   </section>
 
@@ -2283,6 +2466,179 @@ document.querySelectorAll("#decoChips .chip").forEach(chip => chip.addEventListe
   decoFilter = chip.dataset.deco; renderDeco();
 }));
 
+// ==================== CHECKLIST ====================
+const CHECK_KEY = "mariage-gab-tom-checklist-v1";
+const DEFAULT_CHECKLIST = [
+  { id: "c1", event: "24 avril", cat: "Admin", title: "Constituer le dossier de mariage en mairie & confirmer l'horaire", done: false, comment: "", custom: false },
+  { id: "c2", event: "24 avril", cat: "Salle", title: "Choisir et réserver le lieu / salon privatif (15 pers. max)", done: false, comment: "", custom: false },
+  { id: "c3", event: "24 avril", cat: "Nourriture", title: "Valider le repas du 24 avril (salon resto ou buffet livré)", done: false, comment: "", custom: false },
+  { id: "c4", event: "24 avril", cat: "Déco", title: "Sélectionner les pièces déco réutilisables le 8 août (chemins de table, bougeoirs, lanternes)", done: false, comment: "", custom: false },
+  { id: "c5", event: "24 avril", cat: "Invités", title: "Inviter les 15 proches et noter les régimes alimentaires", done: false, comment: "", custom: false },
+
+  { id: "c6", event: "8 août", cat: "Salle", title: "Contacter le top 3–5 des salles (dispo 8 août + 10h→5h + traiteur libre)", done: false, comment: "", custom: false },
+  { id: "c7", event: "8 août", cat: "Salle", title: "Visiter les 2–3 lieux finalistes et signer la salle retenue", done: false, comment: "", custom: false },
+  { id: "c8", event: "8 août", cat: "Nourriture", title: "Choisir le format repas (buffet, brasero/méchoui, food truck ou tout inclus) & demander 2–3 devis", done: false, comment: "", custom: false },
+  { id: "c9", event: "8 août", cat: "Nourriture", title: "Prévoir les boissons (caviste avec reprise des bouteilles non ouvertes si salle libre)", done: false, comment: "", custom: false },
+  { id: "c10", event: "8 août", cat: "Déco", title: "Valider la liste déco « Ancienne abbaye » (Locadeco Lille + chine bougeoirs/vases + DIY)", done: false, comment: "", custom: false },
+  { id: "c11", event: "8 août", cat: "Invités", title: "Envoyer les invitations aux ~40 invités et recueillir allergies / régimes", done: false, comment: "", custom: false },
+  { id: "c12", event: "8 août", cat: "Autre", title: "Prévoir musique / sono / playlist ou DJ pour tenir jusqu'à 5h du matin", done: false, comment: "", custom: false },
+  { id: "c13", event: "8 août", cat: "Autre", title: "Caler le déroulé du jour J (accès 10h, installation déco, cérémonie, vin d'honneur, repas, soirée)", done: false, comment: "", custom: false },
+
+  { id: "c14", event: "Commun", cat: "Admin", title: "Fixer l'enveloppe budget globale et la répartition 24 avril / 8 août", done: false, comment: "", custom: false },
+  { id: "c15", event: "Commun", cat: "Autre", title: "Prévoir photos / photobooth ou proche référent sur les 2 dates", done: false, comment: "", custom: false }
+];
+
+let checklist = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CHECK_KEY));
+    if (Array.isArray(saved) && saved.length) return saved;
+  } catch {}
+  return DEFAULT_CHECKLIST.map(x => ({ ...x }));
+})();
+let checkFilter = "all";
+
+function saveChecklist() {
+  localStorage.setItem(CHECK_KEY, JSON.stringify(checklist));
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function eventTone(ev) {
+  if (ev === "24 avril") return "sea";
+  if (ev === "8 août") return "brass";
+  return "neutral";
+}
+
+function renderChecklist() {
+  const total = checklist.length;
+  const doneCount = checklist.filter(i => i.done).length;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  document.getElementById("tabCheckCount").textContent = `${doneCount}/${total}`;
+  document.getElementById("progressText").textContent = `${doneCount} / ${total} tâches terminées (${pct} %)`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+
+  const list = checklist.filter(item => {
+    if (checkFilter === "all") return true;
+    if (checkFilter === "todo") return !item.done;
+    if (checkFilter === "done") return item.done;
+    return item.event === checkFilter;
+  });
+
+  const container = document.getElementById("checklistBody");
+  if (!list.length) {
+    container.innerHTML = `<div class="stat-card" style="text-align:center;color:var(--muted);padding:24px;">Aucune tâche dans ce filtre.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(item => `
+    <div class="check-card ${item.done ? "done" : ""}" data-id="${item.id}">
+      <input type="checkbox" class="check-box" ${item.done ? "checked" : ""} aria-label="Cocher la tâche" />
+      <div>
+        <div class="check-top">
+          <span class="badge b-${eventTone(item.event)}">${escapeHtml(item.event)}</span>
+          <span class="badge b-neutral">${escapeHtml(item.cat)}</span>
+          <span class="check-title">${escapeHtml(item.title)}</span>
+        </div>
+        <textarea class="check-comment" rows="1" placeholder="Ajouter un commentaire, une date de rappel, un tarif…">${escapeHtml(item.comment)}</textarea>
+      </div>
+      <button class="del-btn" type="button" title="Supprimer cette tâche">✕</button>
+    </div>
+  `).join("");
+
+  container.querySelectorAll(".check-card").forEach(card => {
+    const id = card.dataset.id;
+    const item = checklist.find(x => x.id === id);
+    if (!item) return;
+
+    card.querySelector(".check-box").addEventListener("change", e => {
+      item.done = e.target.checked;
+      saveChecklist();
+      renderChecklist();
+    });
+
+    card.querySelector(".check-comment").addEventListener("input", e => {
+      item.comment = e.target.value;
+      saveChecklist();
+    });
+
+    card.querySelector(".del-btn").addEventListener("click", () => {
+      if (confirm(`Supprimer la tâche « ${item.title} » ?`)) {
+        checklist = checklist.filter(x => x.id !== id);
+        saveChecklist();
+        renderChecklist();
+      }
+    });
+  });
+}
+
+document.getElementById("addTaskForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const titleEl = document.getElementById("newTaskTitle");
+  const commentEl = document.getElementById("newTaskComment");
+  const title = titleEl.value.trim();
+  if (!title) return;
+  checklist.unshift({
+    id: "u-" + Date.now(),
+    event: document.getElementById("newTaskEvent").value,
+    cat: document.getElementById("newTaskCat").value,
+    title,
+    done: false,
+    comment: commentEl.value.trim(),
+    custom: true
+  });
+  saveChecklist();
+  titleEl.value = "";
+  commentEl.value = "";
+  renderChecklist();
+});
+
+document.querySelectorAll("#checkChips .chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll("#checkChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  checkFilter = chip.dataset.check;
+  renderChecklist();
+}));
+
+document.getElementById("btnExportJson").addEventListener("click", () => {
+  const payload = { exportedAt: new Date().toISOString(), favs: [...favs], checklist };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mariage-gab-et-tom-sauvegarde.json";
+  a.click();
+});
+
+document.getElementById("inputImportJson").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (Array.isArray(data.checklist)) {
+        checklist = data.checklist;
+        saveChecklist();
+        renderChecklist();
+      }
+      if (Array.isArray(data.favs)) {
+        favs = new Set(data.favs);
+        saveFavs();
+        renderVenues();
+      }
+      alert("Sauvegarde importée avec succès !");
+    } catch {
+      alert("Fichier JSON invalide.");
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
 // Export CSV dynamique selon l'onglet actif
 document.getElementById("btnCsv").addEventListener("click", () => {
   let headers, rows, filename;
@@ -2298,6 +2654,10 @@ document.getElementById("btnCsv").addEventListener("click", () => {
     filename = "mariage-gab-et-tom-nourriture.csv";
     headers = ["Événement","Prestataire","Type","Zone","Prix/pers","Total estimé","Inclus","Points forts","Vigilances","Lien","Statut"];
     rows = FOOD.map(f => [f.event,f.name,f.type,f.zone,f.price,f.total,f.included,f.pros,f.cons,f.url,f.status]);
+  } else if (activeTab === "checklist") {
+    filename = "mariage-gab-et-tom-checklist.csv";
+    headers = ["Fait","Événement","Catégorie","Tâche","Commentaire"];
+    rows = checklist.map(c => [c.done ? "Oui" : "Non", c.event, c.cat, c.title, c.comment]);
   } else {
     filename = "mariage-gab-et-tom-decoration.csv";
     headers = ["Événement","Élément","Zone","Quantité","Boutique","Type","Prix unitaire","Total estimé","Lien","Statut"];
@@ -2315,6 +2675,7 @@ renderVenues();
 renderCivil();
 renderFood();
 renderDeco();
+renderChecklist();
 </script>
 </body>
 </html>
