@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Comparatif Salles Mariage — 8 août (~40 pers. · ≤ 1h30 de Lille)</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --surface-soft: #f4f0ea;
+    --ink: #1f2421;
+    --muted: #5c635e;
+    --border: #e5dfd5;
+    --accent: #9b4d5f;
+    --accent-soft: #f7ebee;
+    --teal: #1d6f6a;
+    --teal-soft: #e6f4f2;
+    --amber: #9a5b13;
+    --amber-soft: #fef3e2;
+    --green: #1e6b3a;
+    --green-soft: #e7f6ec;
+    --red: #9f2d2d;
+    --red-soft: #fdecec;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(31, 36, 33, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.48;
+  }
+
+  .container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .title-block h1 {
+    margin: 0 0 6px;
+    font-size: 1.7rem;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--surface-soft); border-color: #cfc6b8; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: #843d4e; border-color: #843d4e; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .stat-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .ref-banner {
+    background: var(--accent-soft);
+    border: 1px solid #e6c6ce;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ref-banner strong { color: var(--accent); }
+
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .search-sort {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .input, .select {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+  }
+  .input { min-width: 210px; }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    min-width: 1080px;
+  }
+
+  thead th {
+    background: var(--surface-soft);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 12px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fcfaf7; }
+  tbody tr.is-ref { background: #fdf6f8; }
+  tbody tr.is-ref:hover { background: #faeef1; }
+  tbody tr.is-excluded { opacity: 0.68; }
+
+  .fav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.15rem;
+    padding: 2px 4px;
+    color: #c5bdb0;
+    line-height: 1;
+  }
+  .fav-btn.active { color: #d63c5e; }
+
+  .venue-title {
+    font-weight: 700;
+    font-size: 0.94rem;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .venue-title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .venue-title a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .venue-meta {
+    font-size: 0.79rem;
+    color: var(--muted);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .b-accent { background: var(--accent-soft); color: var(--accent); }
+  .b-green { background: var(--green-soft); color: var(--green); }
+  .b-teal { background: var(--teal-soft); color: var(--teal); }
+  .b-amber { background: var(--amber-soft); color: var(--amber); }
+  .b-red { background: var(--red-soft); color: var(--red); }
+  .b-neutral { background: var(--surface-soft); color: var(--muted); }
+
+  .price { font-weight: 700; white-space: nowrap; }
+  .small { font-size: 0.79rem; color: var(--muted); margin-top: 3px; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .pros-cons { font-size: 0.82rem; }
+  .pros-cons .pro { margin-bottom: 4px; }
+  .pros-cons .con { color: var(--muted); }
+
+  .count-bar {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin: 0 0 10px 4px;
+  }
+
+  footer {
+    margin-top: 22px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .controls, .header-actions, .fav-col { display: none !important; }
+    .container { padding: 0; max-width: none; }
+    .table-wrap { box-shadow: none; border: none; overflow: visible; }
+    table { min-width: 0; font-size: 0.76rem; }
+    thead th, tbody td { padding: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>Comparatif des salles — Mariage du 8 août</h1>
+      <p class="subtitle">~40 invités · ≤ 1h30 de Lille · Journée + nuit souhaitée (10h → 5h/6h) · Référence : Péniche Kok Piraat</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btnCsv">Exporter en CSV</button>
+      <button class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+    </div>
+  </header>
+
+  <section class="summary-grid">
+    <div class="stat-card">
+      <div class="stat-label">Événements prévus</div>
+      <div class="stat-value">2 dates</div>
+      <div class="stat-sub">24 avril (15 pers.) · 8 août (~40 pers.)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Lieux comparés</div>
+      <div class="stat-value" id="statTotal">16 lieux</div>
+      <div class="stat-sub">Tous à max 1h30 de Lille</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Meilleur tarif 5h vérifié</div>
+      <div class="stat-value">730 € – 750 €</div>
+      <div class="stat-sub">Team Square (Dionysos) · Ferme d'Écavée</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Thème (piste non figée)</div>
+      <div class="stat-value">Esprit pirates</div>
+      <div class="stat-sub">Bonus sur les lieux bois, eau, pierre</div>
+    </div>
+  </section>
+
+  <div class="ref-banner">
+    <div>
+      <strong>⭐ Référence coup de cœur : Péniche Kok Piraat (Lille)</strong> —
+      Péniche 1949 bois & hublots + pont supérieur à toit télescopique (60 + 60 places), dès 1 500 € tout inclus ou 150 €/h.
+      Tél. <strong>07 61 76 67 29</strong> · Point clé à vérifier : heure max de fin de soirée en cale.
+    </div>
+    <a class="btn" href="https://www.kokpiraat.fr/privatiser-la-peniche" target="_blank" rel="noopener">Ouvrir la fiche Kok Piraat ↗</a>
+  </div>
+
+  <div class="controls">
+    <div class="chips" id="filterChips" role="group" aria-label="Filtres rapides">
+      <button class="chip" data-filter="all" aria-pressed="true">Tous (16)</button>
+      <button class="chip" data-filter="fav" aria-pressed="false">♥ Mes favoris</button>
+      <button class="chip" data-filter="eau" aria-pressed="false">Péniches & Eau</button>
+      <button class="chip" data-filter="ferme" aria-pressed="false">Fermes & Granges</button>
+      <button class="chip" data-filter="insolite" aria-pressed="false">Insolite</button>
+      <button class="chip" data-filter="budget" aria-pressed="false">Budget ≤ 1 500 €</button>
+      <button class="chip" data-filter="nuit" aria-pressed="false">5h/6h vérifié</button>
+      <button class="chip" data-filter="traiteur" aria-pressed="false">Traiteur libre</button>
+      <button class="chip" data-filter="couchages" aria-pressed="false">Avec couchages</button>
+    </div>
+
+    <div class="search-sort">
+      <input class="input" id="searchInput" type="search" placeholder="Rechercher un lieu, une ville…" />
+      <select class="select" id="sortSelect" aria-label="Trier par">
+        <option value="default">Tri : Référence & Pertinence</option>
+        <option value="price">Tri : Tarif croissant</option>
+        <option value="distance">Tri : Distance de Lille</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="count-bar" id="countBar">Affichage de 16 lieux sur 16</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="fav-col" title="Favori">♥</th>
+          <th>Lieu & Style</th>
+          <th>Zone & Distance</th>
+          <th>Capacité</th>
+          <th>Horaires</th>
+          <th>Tarif (vérifié / estimé)</th>
+          <th>Traiteur libre</th>
+          <th>Couchages</th>
+          <th>Points forts & Vigilances</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <span>Mis à jour automatiquement depuis le dossier Wedding · Les favoris (♥) sont sauvegardés dans votre navigateur.</span>
+    <span>Astuce : en 2027, le 8 août tombe un dimanche (tarifs journée souvent négociables).</span>
+  </footer>
+</div>
+
+<script>
+const VENUES = [
+  {
+    id: "kok-piraat",
+    ref: true,
+    name: "⭐ Péniche Kok Piraat",
+    style: "Péniche 1949 · Eau",
+    city: "Lille (EuraTechnologies)",
+    minutes: 10,
+    capacity: "60 cale + 60 pont",
+    hours: "À conf. (resto 00h / dim 17h)",
+    hoursTone: "amber",
+    priceLabel: "dès 1 500 €",
+    priceSub: "Tout inclus (bar+resto) ou 150 €/h",
+    priceSort: 1500,
+    caterer: "2 formules (sèche ou Chef)",
+    catererTone: "teal",
+    beds: "Non",
+    pros: "Bois & hublots + pont supérieur toit télescopique (plan B pluie) ; clin d'œil pirates ; tél. 07 61 76 67 29",
+    cons: "Vérifier l'heure limite de nuit en cale (3h–5h ?) et la privatisation dimanche journée",
+    url: "https://www.kokpiraat.fr/privatiser-la-peniche",
+    status: "Coup de cœur",
+    statusTone: "accent",
+    tags: ["eau", "insolite", "budget"]
+  },
+  {
+    id: "ferme-ecavee",
+    name: "Ferme d'Écavée (Romantikhütte / Carina)",
+    style: "Ferme belge & chalet insolite",
+    city: "Celles (Belgique)",
+    minutes: 30,
+    capacity: "Petite / moyenne réception",
+    hours: "Jusqu'à 5h vérifié",
+    hoursTone: "green",
+    priceLabel: "750 € / 1 500 €",
+    priceSub: "Romantikhütte 750 € · Carina 1 500 €",
+    priceSort: 750,
+    caterer: "Boissons sur place",
+    catererTone: "amber",
+    beds: "13 ch. hôtel",
+    pros: "Domaine au vert à 30 min de Lille ; chalet bois Romantikhütte très atypique ; 5h du matin vérifié",
+    cons: "Pas d'apport de boissons extérieures ; demander grille boissons/repas",
+    url: "https://mariages.net/domaine-mariage/ferme-decavee--e225616",
+    status: "À contacter",
+    statusTone: "teal",
+    tags: ["ferme", "insolite", "budget", "nuit", "couchages"]
+  },
+  {
+    id: "team-square",
+    name: "Team Square — Dionysos / Ouranos",
+    style: "Salle moderne / Loisirs",
+    city: "Hénin-Beaumont (62)",
+    minutes: 25,
+    capacity: "40 (65 m²) ou 50 (75 m²)",
+    hours: "9h → 5h vérifié (7j/7)",
+    hoursTone: "green",
+    priceLabel: "730 € / 950 €",
+    priceSub: "Loc. seule (−50 % tout inclus)",
+    priceSort: 730,
+    caterer: "Oui (ou maison)",
+    catererTone: "green",
+    beds: "Non",
+    pros: "Tarif imbattable + 9h→5h garanti ; tables, chaises, vidéoproj, enceinte & jeux enfants inclus",
+    cons: "Cadre complexe de loisirs (moins chaleureux/atypique qu'une péniche ou ferme)",
+    url: "https://team-square.fr/eventsTeamSquare/ouranos/",
+    status: "À contacter",
+    statusTone: "teal",
+    tags: ["budget", "nuit", "traiteur"]
+  },
+  {
+    id: "ferme-bouchegnies",
+    name: "La Ferme de Bouchegnies",
+    style: "Ferme d'abbaye XVIIe",
+    city: "Wasmes-A-B / Péruwelz (BE)",
+    minutes: 40,
+    capacity: "Salles dès 20–90 pers.",
+    hours: "À confirmer",
+    hoursTone: "neutral",
+    priceLabel: "dès 1 100 €",
+    priceSub: "Tarif vérifié (1001 Salles)",
+    priceSort: 1100,
+    caterer: "Oui",
+    catererTone: "green",
+    beds: "Gîte sur place",
+    pros: "Ferme d'abbaye du XVIIe pleine de cachet, libre de traiteur, prix très attractif",
+    cons: "Confirmer la taille de la petite salle pour 40 pers. et l'heure de fin",
+    url: "http://www.lafermedebouchegnies.com/",
+    status: "À contacter",
+    statusTone: "teal",
+    tags: ["ferme", "budget", "traiteur", "couchages"]
+  },
+  {
+    id: "ferme-rosembois",
+    name: "La Ferme de Rosembois",
+    style: "Grange briques & poutres",
+    city: "Fournes-en-Weppes (59)",
+    minutes: 15,
+    capacity: "50 assis / 60 cocktail",
+    hours: "À confirmer",
+    hoursTone: "neutral",
+    priceLabel: "Sur devis",
+    priceSub: "Tél. 03 20 50 25 69",
+    priceSort: 1800,
+    caterer: "Oui",
+    catererTone: "green",
+    beds: "Gîtes & ch. d'hôtes",
+    pros: "100 m² briques du Nord & poutres, extérieur 60 pers., clim, cuisine équipée, ping-pong/babyfoot",
+    cons: "Tarif et limite horaire nocturne non affichés en ligne",
+    url: "https://rosembois.com/salle-de-reception/",
+    status: "À contacter",
+    statusTone: "teal",
+    tags: ["ferme", "traiteur", "couchages"]
+  },
+  {
+    id: "le-521",
+    name: "Le 521",
+    style: "Corps de ferme briques rouges",
+    city: "Bois-Grenier (59)",
+    minutes: 20,
+    capacity: "50 assis / 77 cocktail",
+    hours: "Journée 7j/7 (à conf.)",
+    hoursTone: "neutral",
+    priceLabel: "Sur devis",
+    priceSub: "Journée sans gîte obligatoire",
+    priceSort: 1800,
+    caterer: "Oui",
+    catererTone: "green",
+    beds: "Option 12 lits",
+    pros: "Taille idéale pour 40–50 pers. ; mobilier + vaisselle inclus ; climatisé ; tél. 06 10 33 14 70",
+    cons: "Confirmer l'heure de fin (5h/6h) et le tarif journée exact",
+    url: "https://le521.fr",
+    status: "À contacter",
+    statusTone: "teal",
+    tags: ["ferme", "traiteur", "couchages"]
+  },
+  {
+    id: "centre-le-comte",
+    name: "Centre Le Comte — Espace Champêtre",
+    style: "Champêtre · Véranda & Jardin",
+    city: "Hem (59)",
+    minutes: 15,
+    capacity: "80 assis / 100 cocktail",
+    hours: "8h → 6h vérifié",
+    hoursTone: "green",
+    priceLabel: "1 700 € TTC",
+    priceSub: "Sam 8h→Dim 17h30 (1 050 € ven)",
+    priceSort: 1700,
+    caterer: "Oui",
+    catererTone: "green",
+    beds: "Non",
+    pros: "100 m² + véranda 70 m² + jardin jets d'eau, mobilier inclus, liberté totale à 15 min de Lille",
+    cons: "Demander s'ils proposent un tarif spécifique dimanche 10h→5h",
+    url: "https://www.centrelecomte.com/location-de-salles/",
+    status: "À contacter",
+    statusTone: "teal",
+    tags: ["nuit", "traiteur"]
+  },
+  {
+    id: "cave-arras",
+    name: "Cave voûtée en briques rouges",
+    style: "Insolite · Monument historique",
+    city: "Arras centre (62)",
+    minutes: 45,
+    capacity: "40 pers. (90 m²)",
+    hours: "À confirmer",
+    hoursTone: "neutral",
+    priceLabel: "dès 280 €",
+    priceSub: "Tarif vérifié (ABC Salles)",
+    priceSort: 280,
+    caterer: "À confirmer",
+    catererTone: "neutral",
+    beds: "Hôtels à pied",
+    pros: "Budget mini ; cave voûtée briques rouges classée Bâtiments de France — ambiance taverne/pirates !",
+    cons: "En centre-ville : pas d'extérieur et vérifier la limite sonore/horaire",
+    url: "https://www.abcsalles.com/salle-de-reception-2_arras_v62.html",
+    status: "À contacter",
+    statusTone: "teal",
+    tags: ["insolite", "budget"]
+  },
+  {
+    id: "peniche-eldorado",
+    name: "Péniche L'Eldorado",
+    style: "Péniche 1929 · Eau",
+    city: "Lambersart (59)",
+    minutes: 10,
+    capacity: "60 assis / 100 cocktail",
+    hours: "À confirmer",
+    hoursTone: "neutral",
+    priceLabel: "Sur devis",
+    priceSub: "À quai ou en navigation",
+    priceSort: 2200,
+    caterer: "Partenaires",
+    catererTone: "amber",
+    beds: "Non",
+    pros: "Péniche 1929 sur la Deûle, grande salle vitrée 38 m, son & lumière, option croisière",
+    cons: "Budget souvent plus élevé que Kok Piraat ; vérifier heure de fin",
+    url: "https://www.leldorado-peniche.fr/",
+    status: "À contacter",
+    statusTone: "teal",
+    tags: ["eau", "insolite"]
+  },
+  {
+    id: "le-convivium",
+    name: "Le Convivium",
+    style: "Champêtre intime · Jardin",
+    city: "La Couture / Lestrem (62)",
+    minutes: 35,
+    capacity: "50 assis",
+    hours: "À confirmer",
+    hoursTone: "neutral",
+    priceLabel: "Sur devis",
+    priceSub: "Loc. seule ou traiteur maison",
+    priceSort: 1600,
+    caterer: "Oui (ou maison)",
+    catererTone: "green",
+    beds: "Non",
+    pros: "Jardin clos, terrasse, espace bar, cuisine pro, parfait pour 40 personnes",
+    cons: "Confirmer limite horaire (5h/6h) et tarif journée",
+    url: "https://leconvivium.fr/salle-de-reception",
+    status: "À contacter",
+    statusTone: "teal",
+    tags: ["traiteur"]
+  },
+  {
+    id: "bois-etoile",
+    name: "Le Bois sous l'Étoile",
+    style: "Insolite · Tente en forêt",
+    city: "Doudeauville (62)",
+    minutes: 80,
+    capacity: "Jusqu'à 100 pers. (150 m²)",
+    hours: "À confirmer",
+    hoursTone: "neutral",
+    priceLabel: "Sur devis",
+    priceSub: "Tente stretch nomade",
+    priceSort: 2400,
+    caterer: "À confirmer",
+    catererTone: "neutral",
+    beds: "Non",
+    pros: "Tente nomade perdue au milieu des bois, magique en août et très raccord esprit aventure",
+    cons: "À ~1h20 de Lille ; vérifier le tarif journée et les conditions sonores de nuit",
+    url: "https://1001salles.com/mariage/26783-le-bois-sous-l-etoile.aspx",
+    status: "À contacter",
+    statusTone: "teal",
+    tags: ["insolite"]
+  },
+  {
+    id: "bon-accueil",
+    name: "Au Bon Accueil",
+    style: "Insolite · Marais & Barques",
+    city: "Salperwick (62)",
+    minutes: 55,
+    capacity: "Groupe / réception",
+    hours: "À confirmer",
+    hoursTone: "neutral",
+    priceLabel: "Sur devis",
+    priceSub: "Privatisation salle WE",
+    priceSort: 1900,
+    caterer: "Estaminet sur place",
+    catererTone: "amber",
+    beds: "Partenaires proches",
+    pros: "Au bord de l'eau dans le Marais Audomarois ; arrivée ou balade en barque électrique possible",
+    cons: "Menus groupe (30–41 €) valables hors WE uniquement : demander devis réception WE",
+    url: "https://bonaccueil-marais.fr/restauration/salle-de-reception/",
+    status: "À contacter",
+    statusTone: "teal",
+    tags: ["eau", "insolite"]
+  },
+  {
+    id: "gite-du-mat",
+    name: "Le Gîte du Mât",
+    style: "Grand gîte · Proche mer",
+    city: "Hermelinghen (62)",
+    minutes: 75,
+    capacity: "40 couverts (60 m² clim.)",
+    hours: "Week-end 2 nuits",
+    hoursTone: "teal",
+    priceLabel: "~2 240 € / WE",
+    priceSub: "28 €/pers./nuit (40 lits inclus)",
+    priceSort: 2240,
+    caterer: "Oui (cuisine pro)",
+    catererTone: "green",
+    beds: "40 lits (8 ch.)",
+    pros: "40 couchages inclus, terrain 2 500 m², pétanque, double BBQ, à 20 min de la mer",
+    cons: "Format WE 2 nuits (lits simples/superposés) ; moins pertinent si journée seule",
+    url: "https://grandsgites.com/gite-62-du-mat-2321.htm",
+    status: "Option WE",
+    statusTone: "neutral",
+    tags: ["insolite", "traiteur", "couchages"]
+  },
+  {
+    id: "manoir-fleuri",
+    name: "Manoir Fleuri",
+    style: "Manoir · Côte d'Opale",
+    city: "Groffliers (62)",
+    minutes: 90,
+    capacity: "40 convives assis",
+    hours: "À confirmer",
+    hoursTone: "neutral",
+    priceLabel: "dès 2 900 €",
+    priceSub: "Forfait petit comité 40 pers.",
+    priceSort: 2900,
+    caterer: "À confirmer",
+    catererTone: "neutral",
+    beds: "Sur place",
+    pros: "Spécialisé mariages intimistes de 40 personnes près de la Côte d'Opale",
+    cons: "Limite haute en distance (1h30) et budget plus élevé",
+    url: "https://manoirfleuri.com/evenements/",
+    status: "Option charme",
+    statusTone: "neutral",
+    tags: ["couchages"]
+  },
+  {
+    id: "haute-roome",
+    name: "La Haute Roome",
+    style: "Grange Flandres + Tente",
+    city: "Steenvoorde (59)",
+    minutes: 35,
+    capacity: "75 assis / 95 cocktail",
+    hours: "WE obligatoire en août",
+    hoursTone: "red",
+    priceLabel: "3 500 € / WE",
+    priceSub: "Salle + tente berbère + 26 lits",
+    priceSort: 3500,
+    caterer: "Oui",
+    catererTone: "green",
+    beds: "26 lits (3 gîtes)",
+    pros: "Superbe grange restaurée + tente berbère incluse, très bons avis",
+    cons: "Pas de location journée en août (rentable seulement si les invités partagent les gîtes)",
+    url: "https://lahauteroome.fr/salle-de-reception",
+    status: "Écarté (WE oblig.)",
+    statusTone: "red",
+    excluded: true,
+    tags: ["ferme", "traiteur", "couchages"]
+  },
+  {
+    id: "bus-magique",
+    name: "Péniche Le Bus Magique",
+    style: "Péniche associative · Eau",
+    city: "Lille (Citadelle)",
+    minutes: 5,
+    capacity: "60 assis + terrasse 40",
+    hours: "2h max (dim. dès 19h)",
+    hoursTone: "red",
+    priceLabel: "Sur devis (asso)",
+    priceSub: "Repas 25–30 € HT/pers.",
+    priceSort: 1400,
+    caterer: "Partenaires",
+    catererTone: "amber",
+    beds: "1 studio (2 pers.)",
+    pros: "Ambiance guinguette sur la Deûle, tarifs associatifs doux, studio mariés à bord",
+    cons: "Couvre-feu 2h (+ majoration après minuit) et dimanche ouvert seulement dès 19h",
+    url: "https://lebusmagiquelille.fr/location/",
+    status: "Écarté (horaires)",
+    statusTone: "red",
+    excluded: true,
+    tags: ["eau", "insolite", "budget", "couchages"]
+  }
+];
+
+const STORAGE_KEY = "wedding-salles-favs-v1";
+let favs = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '["kok-piraat"]'));
+let currentFilter = "all";
+let currentQuery = "";
+let currentSort = "default";
+
+function saveFavs() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...favs]));
+}
+
+function formatMin(m) {
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60);
+  const rem = m % 60;
+  return rem ? `${h}h${String(rem).padStart(2, "0")}` : `${h}h`;
+}
+
+function getFiltered() {
+  const q = currentQuery.trim().toLowerCase();
+  let list = VENUES.filter(v => {
+    if (currentFilter === "fav" && !favs.has(v.id)) return false;
+    if (currentFilter !== "all" && currentFilter !== "fav" && !v.tags.includes(currentFilter)) return false;
+    if (q) {
+      const hay = `${v.name} ${v.style} ${v.city} ${v.pros} ${v.cons} ${v.priceLabel}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (currentSort === "price") {
+    list = [...list].sort((a, b) => a.priceSort - b.priceSort);
+  } else if (currentSort === "distance") {
+    list = [...list].sort((a, b) => a.minutes - b.minutes);
+  }
+  return list;
+}
+
+function render() {
+  const list = getFiltered();
+  const tbody = document.getElementById("tableBody");
+  document.getElementById("countBar").textContent =
+    `Affichage de ${list.length} lieu${list.length > 1 ? "x" : ""} sur ${VENUES.length}`;
+
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted);">Aucun lieu ne correspond à ce filtre.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map(v => {
+    const isFav = favs.has(v.id);
+    const rowCls = [v.ref ? "is-ref" : "", v.excluded ? "is-excluded" : ""].filter(Boolean).join(" ");
+    return `
+      <tr class="${rowCls}">
+        <td class="fav-col">
+          <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${v.id}" title="Ajouter aux favoris">${isFav ? "♥" : "♡"}</button>
+        </td>
+        <td>
+          <span class="venue-title"><a href="${v.url}" target="_blank" rel="noopener">${v.name} ↗</a></span>
+          <span class="venue-meta">${v.style}</span>
+        </td>
+        <td>
+          <div>${v.city}</div>
+          <div class="small num">~${formatMin(v.minutes)} de Lille</div>
+        </td>
+        <td>${v.capacity}</td>
+        <td><span class="badge b-${v.hoursTone}">${v.hours}</span></td>
+        <td>
+          <div class="price">${v.priceLabel}</div>
+          <div class="small">${v.priceSub}</div>
+        </td>
+        <td><span class="badge b-${v.catererTone}">${v.caterer}</span></td>
+        <td>${v.beds}</td>
+        <td class="pros-cons">
+          <div class="pro"><strong>+</strong> ${v.pros}</div>
+          <div class="con"><strong>!</strong> ${v.cons}</div>
+        </td>
+        <td><span class="badge b-${v.statusTone}">${v.status}</span></td>
+      </tr>
+    `;
+  }).join("");
+
+  tbody.querySelectorAll("[data-fav]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.fav;
+      if (favs.has(id)) favs.delete(id);
+      else favs.add(id);
+      saveFavs();
+      render();
+    });
+  });
+}
+
+document.querySelectorAll("#filterChips .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("#filterChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+    currentFilter = chip.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  currentQuery = e.target.value;
+  render();
+});
+
+document.getElementById("sortSelect").addEventListener("change", e => {
+  currentSort = e.target.value;
+  render();
+});
+
+document.getElementById("btnCsv").addEventListener("click", () => {
+  const headers = ["Lieu", "Style", "Ville", "Temps depuis Lille (min)", "Capacité", "Horaires", "Tarif", "Détail tarif", "Traiteur libre", "Couchages", "Points forts", "Vigilances", "Lien", "Statut"];
+  const rows = getFiltered().map(v => [
+    v.name, v.style, v.city, v.minutes, v.capacity, v.hours, v.priceLabel, v.priceSub,
+    v.caterer, v.beds, v.pros, v.cons, v.url, v.status
+  ]);
+  const csv = [headers, ...rows]
+    .map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(";"))
+    .join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "comparatif-salles-mariage-8-aout.csv";
+  a.click();
+});
+
+render();
+</script>
+</body>
+</html>
