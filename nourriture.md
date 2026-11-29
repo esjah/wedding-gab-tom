@@ -1,13 +1,21 @@
-# Comparatif des plans nourriture
+# Comparatif des plans nourriture — Mariage Gab et Tom
 
 > Statuts possibles : `À explorer` · `Devis demandé` · `Dégustation prévue` · `Retenu` · `Écarté`
+> **Besoins** : **24 avril** (15 pers. max) · **8 août** (~40 pers., max 1h30 de Lille).
 
 ## Tableau comparatif
 
-| Événement | Prestataire / Plan | Type (Traiteur, Food truck, Buffet, Rôtisseur…) | Zone | Prix / pers. (vérifié / estimé) | Inclus (service, vaisselle, boissons…) | Régimes spéciaux | Points forts | Vigilances | Lien | Statut |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| _24 avril / 8 août_ | _Aucun plan nourriture ajouté pour le moment_ | — | — | — | — | — | — | — | — | — |
+| Événement | Prestataire / Plan | Type | Zone | Prix / pers. (vérifié / estimé) | Total estimé | Inclus (service, vaisselle, boissons…) | Régimes spéciaux | Points forts | Vigilances | Lien | Statut |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 8 août | **La Compagnie de Charlie** | Buffet traiteur | Lille & métropole | **Vérifié** : dès **21 € HT/pers.** (~23 € TTC) | ~925 € (40 pers.) | 3 mises en bouche + buffet, **assiettes & couverts inclus** (min. 30 pers.) | Sur demande | Super rapport qualité/prix, vaisselle incluse, idéal pour 40 pers. | Vérifier frais de livraison et option vin d'honneur / dessert | [lacompagniedecharlie.com](http://www.lacompagniedecharlie.com/buffet/) | `À explorer` |
+| 8 août | **Top Toques — Grillade mobile / Food Truck** | BBQ / Brasero / Méchoui / Food truck | Nord-Pas-de-Calais | **Vérifié** : formule BBQ dès **25,90 €/pers.** | ~1 040 € (40 pers.) | 3 viandes/poissons, 3 accompagnements, sauces, salade, pains + cuisson sur place | Poissons & végé sur demande | Animation culinaire spectaculaire en plein air (BBQ, brasero, cochon à la broche) | Nécessite un espace extérieur accessible au camion/brasero | [toptoques.fr/food-truck](https://toptoques.fr/food-truck) | `À explorer` |
+| 8 août | **Cook for U — Traiteur Méchoui** | Méchoui / Poêlons géants (Paëlla, Couscous…) | Nord-Pas-de-Calais (59/62) | **Estimation** : **20–32 €/pers.** | ~800–1 280 € (40 pers.) | Cuisson spectaculaire sur place en poêlons géants ou à la broche ; tél. 06 18 03 18 94 | Couscous / paëlla adaptables végé ou sans porc | Très convivial, généreux et économique pour 40 personnes | Prévoir vaisselle + boissons séparément si non inclus | [traiteurmechoui.fr](https://traiteurmechoui.fr/) | `À explorer` |
+| 8 août | **La Poêlée Gourmande** | Poêlées géantes / Traiteur | Lille, Arras, Douai, Lens | **Estimation** : **18–30 €/pers.** | ~720–1 200 € (40 pers.) | Préparation conviviale pour événements privés dans le 59/62 | Adaptable sur devis | Format festif et généreux qui plaît à tous les âges | Demander minimum de convives et options service/vaisselle | [lapoeleegourmande.com](https://www.lapoeleegourmande.com/) | `À explorer` |
+| 8 août | **Food Truck privatisé (La Maison de Mica / 1001 Food Trucks)** | Food truck (burgers, street-food…) | Lille & 40 km | **Vérifié (moy. Lille)** : **15–35 €/pers.** | ~900–1 400 € (40 pers.) | Camion privatisé + service direct au comptoir | Options végé faciles | Zéro vaisselle lourde, super ambiance décontractée en été | Vérifier les frais fixes de privatisation (souvent à partir de 35–40 pers.) | [lamaisondemica.fr](https://lamaisondemica.fr/privatisation) / [1001foodtrucks.com](https://1001foodtrucks.com/food-truck-lille) | `À explorer` |
+| 8 août | **Chef Maître Restaurateur — Péniche Kok Piraat** | Tout inclus (si péniche retenue) | Lille (EuraTech) | **Vérifié (ABC Salles)** : forfait tout inclus dès **1 500 €** (à chiffrer pour 40) | Sur devis | Lieu + bar + cuisine maison de saison par Maître Restaurateur | Sur demande (options végé à la carte) | Zéro logistique externe : salle + repas + boissons au même endroit | Comparer le coût global vs salle libre de traiteur | [kokpiraat.fr/le-restaurant](https://www.kokpiraat.fr/le-restaurant) | `À explorer` |
+| 24 avril | **Le Petit Fermier Traiteur (ou resto grande tablée)** | Buffet livré / Planches (15 pers.) | Lille & métropole | **Vérifié** : buffet chaud dès **11,90 € HT/pers.** | ~220–450 € (15 pers.) | Livraison sur mesure pour petit comité | Sur demande | Format ultra simple et économique pour le civil à 15 personnes max | Pour 15 pers., comparer aussi avec une belle grande tablée au restaurant | [petitfermier-traiteur.fr](https://petitfermier-traiteur.fr/traiteur-sur-mesure/) | `À explorer` |
 
-## Notes & idées de formules
+## Astuces budget nourriture (40 personnes)
 
-_Les comparaisons de menus, devis et astuces budget seront ajoutés ici._
+- **Formule hybride gagnante** : préparer soi-même (ou acheter en gros chez un caviste/supermarché) le **vin d'honneur** (planches charcuterie/fromages, dips, boissons) + faire venir un **rôtisseur / brasero / food truck** pour le plat chaud (~22–28 €/pers.) + un pâtissier local pour le dessert (~5–7 €/pers.) → un super repas complet autour de **35–45 €/pers. tout compris**.
+- **Boissons** : dans les salles libres de traiteur (sans droit de bouchon), passer par un caviste local avec **reprise des bouteilles non ouvertes** évite tout gaspillage.

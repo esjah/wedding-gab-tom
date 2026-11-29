@@ -32,7 +32,7 @@ Ce dossier contient les documents vivants du mariage :
 
 - `brief.md` : le cahier des charges (date/saison, zone géographique, nombre d'invités, budget, thème, contraintes, envies).
 - `salles.md` : la fiche comparative des salles repérées.
-- `docs/index.html` (et `comparatif-salles.html`) : la version HTML interactive publiée sur **GitHub Pages** (à synchroniser à chaque mise à jour, puis `git add`, `git commit` et `git push` si le remote `origin` est configuré).
+- `docs/index.html` (et `comparatif-salles.html`) : le site interactif **Mariage Gab et Tom** publié sur **GitHub Pages** (`https://esjah.github.io/wedding-gab-tom/`). À chaque mise à jour de `salles.md`, `nourriture.md` ou `decoration.md`, synchroniser `docs/index.html` et pousser directement en prod (`git add`, `git commit`, `git push origin main`).
 - `decoration.md` : l'univers déco par espace + le tableau comparatif des achats et locations.
 - `nourriture.md` : le comparatif des formules et prestataires nourriture.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mariage Gab et Tom — Comparatif des lieux (8 août)</title>
+<title>Mariage Gab et Tom — Carnet de bord (Salles, Nourriture, Déco)</title>
 <style>
   :root {
     --bg: #f4efe4;
@@ -60,7 +60,7 @@
   .hero-inner {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 26px 22px;
+    padding: 24px 22px 18px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -77,8 +77,8 @@
   }
 
   .compass {
-    width: 52px;
-    height: 52px;
+    width: 50px;
+    height: 50px;
     flex-shrink: 0;
     color: var(--brass);
   }
@@ -103,6 +103,55 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+
+  /* Navigation onglets */
+  .nav-bar {
+    background: #10202e;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .nav-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 22px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    appearance: none;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #b7c4cf;
+    padding: 13px 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab-btn:hover { color: #fffaf0; }
+  .tab-btn[aria-selected="true"] {
+    color: #fffaf0;
+    border-bottom-color: var(--brass);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .tab-count {
+    font-size: 0.74rem;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(181, 132, 53, 0.28);
+    color: #f3d79e;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
 
   .btn {
     appearance: none;
@@ -268,7 +317,7 @@
     width: 100%;
     border-collapse: collapse;
     font-size: 0.86rem;
-    min-width: 1220px;
+    min-width: 1120px;
   }
 
   thead th {
@@ -385,6 +434,42 @@
   .pros-cons .pro { margin-bottom: 4px; }
   .pros-cons .con { color: var(--muted); }
 
+  /* Palette Déco */
+  .palette-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .swatch-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.15);
+  }
+
+  .tip-box {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--sea);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 0.87rem;
+  }
+  .tip-box strong { color: var(--navy); }
+
   /* Lightbox */
   .lightbox {
     position: fixed;
@@ -439,7 +524,8 @@
   @media print {
     body { background: #fff; }
     .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .controls, .hero-actions, .fav-col { display: none !important; }
+    .nav-bar, .controls, .hero-actions, .fav-col { display: none !important; }
+    .tab-panel { display: block !important; margin-bottom: 28px; }
     .container { padding: 10px 0; max-width: none; }
     .table-wrap { box-shadow: none; border: none; overflow: visible; }
     table { min-width: 0; font-size: 0.74rem; }
@@ -464,98 +550,237 @@
       </svg>
       <div>
         <h1>Mariage Gab et Tom</h1>
-        <p>Carnet de bord des lieux — 8 août (~40 invités) · ≤ 1h30 de Lille · Cap 10h → 5h/6h</p>
+        <p>Carnet de bord · 24 avril (15 pers.) &amp; 8 août (~40 pers.) · ≤ 1h30 de Lille</p>
       </div>
     </div>
     <div class="hero-actions">
-      <button class="btn btn-ghost" id="btnCsv">Exporter CSV</button>
+      <button class="btn btn-ghost" id="btnCsv">Exporter CSV (onglet actif)</button>
       <button class="btn btn-brass" onclick="window.print()">Imprimer / PDF</button>
     </div>
   </div>
 </header>
 
+<nav class="nav-bar" role="tablist" aria-label="Sections du mariage">
+  <div class="nav-inner">
+    <button class="tab-btn" role="tab" data-tab="salles" aria-selected="true">Salles &amp; Lieux <span class="tab-count">16</span></button>
+    <button class="tab-btn" role="tab" data-tab="nourriture" aria-selected="false">Nourriture &amp; Bons plans <span class="tab-count">7</span></button>
+    <button class="tab-btn" role="tab" data-tab="deco" aria-selected="false">Décoration &amp; Achats <span class="tab-count">9</span></button>
+  </div>
+</nav>
+
 <div class="container">
-  <section class="summary-grid">
-    <div class="stat-card">
-      <div class="stat-label">Deux escales prévues</div>
-      <div class="stat-value">24 avril &amp; 8 août</div>
-      <div class="stat-sub">Civil : 15 pers. max · Fête d'août : ~40 pers.</div>
+
+  <!-- ==================== ONGLET 1 : SALLES ==================== -->
+  <section class="tab-panel active" id="panel-salles" role="tabpanel">
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">Deux escales prévues</div>
+        <div class="stat-value">24 avril &amp; 8 août</div>
+        <div class="stat-sub">Civil : 15 pers. max · Fête d'août : ~40 pers.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lieux repérés</div>
+        <div class="stat-value">16 lieux</div>
+        <div class="stat-sub">Tous ≤ 1h30 de Lille (cliquez sur une photo pour agrandir)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Meilleur tarif 5h vérifié</div>
+        <div class="stat-value">730 € – 750 €</div>
+        <div class="stat-sub">Team Square (Dionysos) · Ferme d'Écavée</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ambiance envisagée</div>
+        <div class="stat-value">Esprit aventurier / mer</div>
+        <div class="stat-sub">Piste pirates en option — bois, pierre, eau</div>
+      </div>
+    </section>
+
+    <div class="ref-banner">
+      <div>
+        <strong>★ Référence de bord : Péniche Kok Piraat (Lille)</strong> —
+        Péniche 1949 bois &amp; hublots + pont supérieur à toit télescopique (60 + 60 places), dès 1 500 € tout inclus ou 150 €/h.
+        Tél. <strong>07 61 76 67 29</strong> · À vérifier : heure max de soirée en cale.
+      </div>
+      <a class="btn" href="https://www.kokpiraat.fr/privatiser-la-peniche" target="_blank" rel="noopener">Voir Kok Piraat ↗</a>
     </div>
-    <div class="stat-card">
-      <div class="stat-label">Lieux repérés</div>
-      <div class="stat-value">16 lieux</div>
-      <div class="stat-sub">Tous à max 1h30 de Lille (cliquez sur une photo pour agrandir)</div>
+
+    <div class="controls">
+      <div class="chips" id="filterChips" role="group" aria-label="Filtres salles">
+        <button class="chip" data-filter="all" aria-pressed="true">Tous (16)</button>
+        <button class="chip" data-filter="fav" aria-pressed="false">★ Mes favoris</button>
+        <button class="chip" data-filter="eau" aria-pressed="false">Péniches &amp; Eau</button>
+        <button class="chip" data-filter="ferme" aria-pressed="false">Fermes &amp; Granges</button>
+        <button class="chip" data-filter="insolite" aria-pressed="false">Insolite</button>
+        <button class="chip" data-filter="budget" aria-pressed="false">Budget ≤ 1 500 €</button>
+        <button class="chip" data-filter="nuit" aria-pressed="false">5h/6h ou illimité</button>
+        <button class="chip" data-filter="traiteur" aria-pressed="false">Traiteur libre</button>
+        <button class="chip" data-filter="couchages" aria-pressed="false">Avec couchages</button>
+      </div>
+
+      <div class="search-sort">
+        <input class="input" id="searchInput" type="search" placeholder="Rechercher un lieu, une ville…" />
+        <select class="select" id="sortSelect" aria-label="Trier par">
+          <option value="default">Tri : Référence &amp; Pertinence</option>
+          <option value="price">Tri : Tarif croissant</option>
+          <option value="distance">Tri : Distance de Lille</option>
+        </select>
+      </div>
     </div>
-    <div class="stat-card">
-      <div class="stat-label">Meilleur tarif 5h vérifié</div>
-      <div class="stat-value">730 € – 750 €</div>
-      <div class="stat-sub">Team Square (Dionysos) · Ferme d'Écavée</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Ambiance envisagée</div>
-      <div class="stat-value">Esprit aventurier / mer</div>
-      <div class="stat-sub">Piste pirates en option — bois, pierre, eau &amp; convivialité</div>
+
+    <div class="count-bar" id="countBar">Affichage de 16 lieux sur 16</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="fav-col" title="Favori">★</th>
+            <th>Aperçu</th>
+            <th>Lieu &amp; Style</th>
+            <th>Zone &amp; Distance</th>
+            <th>Capacité</th>
+            <th>Horaires sur place</th>
+            <th>Tarif (vérifié / estimé)</th>
+            <th>Traiteur libre</th>
+            <th>Couchages</th>
+            <th>Points forts &amp; Vigilances</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
     </div>
   </section>
 
-  <div class="ref-banner">
-    <div>
-      <strong>★ Référence de bord : Péniche Kok Piraat (Lille)</strong> —
-      Péniche 1949 bois &amp; hublots + pont supérieur à toit télescopique (60 + 60 places), dès 1 500 € tout inclus ou 150 €/h.
-      Tél. <strong>07 61 76 67 29</strong> · À vérifier : heure max de soirée en cale.
+  <!-- ==================== ONGLET 2 : NOURRITURE ==================== -->
+  <section class="tab-panel" id="panel-nourriture" role="tabpanel">
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">Pistes initialisées</div>
+        <div class="stat-value">7 bons plans</div>
+        <div class="stat-sub">Buffet, BBQ/brasero, méchoui, food truck &amp; civil</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Fourchette 8 août (40 pers.)</div>
+        <div class="stat-value">20 € – 35 € / pers.</div>
+        <div class="stat-sub">Soit ~800 € à 1 400 € pour le repas principal</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Option 24 avril (15 pers.)</div>
+        <div class="stat-value">~220 € – 450 €</div>
+        <div class="stat-sub">Buffet livré ou grande tablée au restaurant</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Astuce boissons</div>
+        <div class="stat-value">Caviste avec reprise</div>
+        <div class="stat-sub">Zéro gaspillage dans les salles libres de traiteur</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="chips" id="foodChips" role="group" aria-label="Filtres nourriture">
+        <button class="chip" data-food="all" aria-pressed="true">Tous (7)</button>
+        <button class="chip" data-food="aout" aria-pressed="false">8 août (40 pers.)</button>
+        <button class="chip" data-food="avril" aria-pressed="false">24 avril (15 pers.)</button>
+        <button class="chip" data-food="convivial" aria-pressed="false">BBQ / Food truck / Poêlon</button>
+        <button class="chip" data-food="traiteur" aria-pressed="false">Buffet / Traiteur</button>
+      </div>
     </div>
-    <a class="btn" href="https://www.kokpiraat.fr/privatiser-la-peniche" target="_blank" rel="noopener">Voir Kok Piraat ↗</a>
-  </div>
 
-  <div class="controls">
-    <div class="chips" id="filterChips" role="group" aria-label="Filtres rapides">
-      <button class="chip" data-filter="all" aria-pressed="true">Tous (16)</button>
-      <button class="chip" data-filter="fav" aria-pressed="false">★ Mes favoris</button>
-      <button class="chip" data-filter="eau" aria-pressed="false">Péniches &amp; Eau</button>
-      <button class="chip" data-filter="ferme" aria-pressed="false">Fermes &amp; Granges</button>
-      <button class="chip" data-filter="insolite" aria-pressed="false">Insolite</button>
-      <button class="chip" data-filter="budget" aria-pressed="false">Budget ≤ 1 500 €</button>
-      <button class="chip" data-filter="nuit" aria-pressed="false">5h/6h ou illimité</button>
-      <button class="chip" data-filter="traiteur" aria-pressed="false">Traiteur libre</button>
-      <button class="chip" data-filter="couchages" aria-pressed="false">Avec couchages</button>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Événement</th>
+            <th>Prestataire / Plan</th>
+            <th>Type</th>
+            <th>Zone</th>
+            <th>Prix / pers.</th>
+            <th>Total estimé</th>
+            <th>Inclus &amp; Régimes</th>
+            <th>Points forts &amp; Vigilances</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="foodBody"></tbody>
+      </table>
     </div>
 
-    <div class="search-sort">
-      <input class="input" id="searchInput" type="search" placeholder="Rechercher un lieu, une ville…" />
-      <select class="select" id="sortSelect" aria-label="Trier par">
-        <option value="default">Tri : Référence &amp; Pertinence</option>
-        <option value="price">Tri : Tarif croissant</option>
-        <option value="distance">Tri : Distance de Lille</option>
-      </select>
+    <div class="tip-box">
+      <strong>Combinaison rapport qualité/prix recommandée (40 pers.) :</strong>
+      Vin d'honneur préparé ou acheté chez un artisan (planches charcuterie/fromages + boissons caviste avec reprise) +
+      <strong>BBQ / Brasero / Poêlon géant / Food truck</strong> pour le plat chaud (~22–26 €/pers.) +
+      dessert chez un pâtissier local (~5–7 €/pers.) = un festin complet autour de <strong>35–45 €/pers. tout compris</strong>.
     </div>
-  </div>
+  </section>
 
-  <div class="count-bar" id="countBar">Affichage de 16 lieux sur 16</div>
+  <!-- ==================== ONGLET 3 : DÉCORATION ==================== -->
+  <section class="tab-panel" id="panel-deco" role="tabpanel">
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">Direction artistique</div>
+        <div class="stat-value">Carnet de bord chic</div>
+        <div class="stat-sub">Esprit aventure / pirates subtil, zéro kitsch</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Postes initialisés</div>
+        <div class="stat-value">9 éléments clés</div>
+        <div class="stat-sub">Dimensionnés pour 40 pers. (4–5 tables)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Budget déco estimé</div>
+        <div class="stat-value">~425 € – 690 €</div>
+        <div class="stat-sub">Mix malin location Lille + occasion + DIY</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Réutilisable sur les 2 dates</div>
+        <div class="stat-value">4 postes clés</div>
+        <div class="stat-sub">Sert le 24 avril (15 pers.) puis le 8 août (40 pers.)</div>
+      </div>
+    </section>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th class="fav-col" title="Favori">★</th>
-          <th>Aperçu</th>
-          <th>Lieu &amp; Style</th>
-          <th>Zone &amp; Distance</th>
-          <th>Capacité</th>
-          <th>Horaires sur place</th>
-          <th>Tarif (vérifié / estimé)</th>
-          <th>Traiteur libre</th>
-          <th>Couchages</th>
-          <th>Points forts &amp; Vigilances</th>
-          <th>Statut</th>
-        </tr>
-      </thead>
-      <tbody id="tableBody"></tbody>
-    </table>
-  </div>
+    <div class="ref-banner">
+      <div><strong>Palette suggérée :</strong></div>
+      <div class="palette-bar">
+        <span class="swatch"><span class="swatch-dot" style="background:#142738"></span>Bleu marine</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#e8dec8"></span>Lin &amp; Sable</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#7a5436"></span>Bois brut</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#b58435"></span>Laiton vieilli</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#3e6b5c"></span>Eucalyptus</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="chips" id="decoChips" role="group" aria-label="Filtres déco">
+        <button class="chip" data-deco="all" aria-pressed="true">Tous (9)</button>
+        <button class="chip" data-deco="deux" aria-pressed="false">Réutilisable 24 avril + 8 août</button>
+        <button class="chip" data-deco="location" aria-pressed="false">Location Lille</button>
+        <button class="chip" data-deco="occasion" aria-pressed="false">Occasion / DIY</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Événement</th>
+            <th>Élément déco</th>
+            <th>Zone</th>
+            <th>Quantité (40 pers.)</th>
+            <th>Où acheter / louer</th>
+            <th>Type</th>
+            <th>Prix unitaire</th>
+            <th>Total estimé</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="decoBody"></tbody>
+      </table>
+    </div>
+  </section>
 
   <footer>
-    <span>Mariage Gab et Tom · Favoris (★) enregistrés localement sur votre appareil.</span>
-    <span>Note calendrier : en 2027, le 8 août tombe un dimanche (souvent avantageux sur le tarif journée).</span>
+    <span>Mariage Gab et Tom · Mis à jour automatiquement sur GitHub Pages · Favoris (★) sauvegardés dans votre navigateur.</span>
+    <span>Note calendrier : en 2027, le 24 avril est un samedi et le 8 août un dimanche.</span>
   </footer>
 </div>
 
@@ -961,24 +1186,289 @@ const VENUES = [
   }
 ];
 
+const FOOD = [
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "La Compagnie de Charlie",
+    type: "Buffet traiteur",
+    zone: "Lille & métropole",
+    price: "dès 21 € HT/pers.",
+    priceSub: "~23,10 € TTC (vérifié)",
+    total: "~925 € (40 pers.)",
+    included: "3 mises en bouche + buffet + assiettes & couverts inclus (min. 30 pers.)",
+    pros: "Excellent rapport qualité/prix, vaisselle incluse, pile adapté à 40 pers.",
+    cons: "Vérifier livraison et options vin d'honneur / dessert",
+    url: "http://www.lacompagniedecharlie.com/buffet/",
+    status: "À explorer",
+    tags: ["aout", "traiteur"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "Top Toques — Grillade mobile / Food Truck",
+    type: "BBQ / Brasero / Méchoui",
+    zone: "Nord-Pas-de-Calais",
+    price: "dès 25,90 €/pers.",
+    priceSub: "Formule BBQ vérifiée",
+    total: "~1 040 € (40 pers.)",
+    included: "3 viandes/poissons, 3 accompagnements, 3 sauces, salade, pains + cuisson sur place",
+    pros: "Animation culinaire spectaculaire en plein air (BBQ, brasero, cochon à la broche)",
+    cons: "Nécessite un espace extérieur accessible au camion/brasero",
+    url: "https://toptoques.fr/food-truck",
+    status: "À explorer",
+    tags: ["aout", "convivial"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "Cook for U — Traiteur Méchoui",
+    type: "Méchoui / Poêlons géants",
+    zone: "Nord-Pas-de-Calais (59/62)",
+    price: "20 – 32 €/pers.",
+    priceSub: "Estimation · 06 18 03 18 94",
+    total: "~800 – 1 280 €",
+    included: "Cuisson sur place (méchoui, paëlla géante, couscous) · Adaptable végé / sans porc",
+    pros: "Format ultra convivial, généreux et très économique pour 40 personnes",
+    cons: "Prévoir vaisselle et boissons à part si non inclus",
+    url: "https://traiteurmechoui.fr/",
+    status: "À explorer",
+    tags: ["aout", "convivial"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "La Poêlée Gourmande",
+    type: "Poêlées géantes / Traiteur",
+    zone: "Lille, Arras, Douai, Lens",
+    price: "18 – 30 €/pers.",
+    priceSub: "Estimation",
+    total: "~720 – 1 200 €",
+    included: "Plats géants conviviaux sur place · Adaptable régimes spéciaux",
+    pros: "Chaleureux et fédérateur pour tous les âges",
+    cons: "Demander minimum de convives et options vaisselle/service",
+    url: "https://www.lapoeleegourmande.com/",
+    status: "À explorer",
+    tags: ["aout", "convivial"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "Food Truck privatisé (La Maison de Mica / 1001 Food Trucks)",
+    type: "Food truck (street-food)",
+    zone: "Lille & rayon 40 km",
+    price: "15 – 35 €/pers.",
+    priceSub: "Moyenne vérifiée Lille",
+    total: "~900 – 1 400 €",
+    included: "Camion privatisé + service comptoir · Options végé faciles",
+    pros: "Zéro vaisselle lourde, ambiance estivale décontractée",
+    cons: "Vérifier le forfait minimum de privatisation (souvent dès 35–40 pers.)",
+    url: "https://lamaisondemica.fr/privatisation",
+    status: "À explorer",
+    tags: ["aout", "convivial"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    name: "Chef Maître Restaurateur — Péniche Kok Piraat",
+    type: "Tout inclus sur place",
+    zone: "Lille (EuraTech)",
+    price: "Sur devis (dès 1 500 €)",
+    priceSub: "Lieu + bar + resto (ABC Salles)",
+    total: "Sur devis (40 pers.)",
+    included: "Cuisine maison produits frais/saison + bar + lieu",
+    pros: "Zéro logistique traiteur si la péniche est retenue",
+    cons: "Comparer le budget total avec une salle libre de traiteur",
+    url: "https://www.kokpiraat.fr/le-restaurant",
+    status: "À explorer",
+    tags: ["aout", "traiteur"]
+  },
+  {
+    event: "24 avril",
+    eventTone: "sea",
+    name: "Le Petit Fermier Traiteur (ou grande tablée resto)",
+    type: "Buffet livré / Planches",
+    zone: "Lille & métropole",
+    price: "dès 11,90 € HT/pers.",
+    priceSub: "Repère buffet chaud vérifié",
+    total: "~220 – 450 € (15 pers.)",
+    included: "Livraison sur mesure pour petit comité (15 pers. max)",
+    pros: "Ultra simple et économique pour le civil du 24 avril",
+    cons: "Pour 15 pers., comparer aussi avec un bon restaurant (zéro rangement)",
+    url: "https://petitfermier-traiteur.fr/traiteur-sur-mesure/",
+    status: "À explorer",
+    tags: ["avril", "traiteur"]
+  }
+];
+
+const DECO = [
+  {
+    event: "24 avril + 8 août",
+    eventTone: "sea",
+    item: "Chemins de table gaze de coton (sable / écru / bleu nuit)",
+    zone: "Tables invités & honneur",
+    qty: "5–6 pièces",
+    shop: "Mariage.fr / Save the Deco / Etsy",
+    url: "https://www.mariage.fr/decoration-theme-mer.html",
+    kind: "Neuf",
+    unit: "8,99 € (vérifié)",
+    total: "~45 – 55 €",
+    status: "Idée",
+    tags: ["deux"]
+  },
+  {
+    event: "24 avril + 8 août",
+    eventTone: "sea",
+    item: "Lanternes métal/bois + bougies LED piliers",
+    zone: "Tables, allée, entrée",
+    qty: "10–12 lanternes + 25 bougies",
+    shop: "Locadeco (Lille) ou IKEA / Action",
+    url: "https://locadeco.fr/produit/bougie-led-h18cm-d7cm",
+    kind: "Location / Neuf",
+    unit: "~5–10 € (est.)",
+    total: "~90 – 150 €",
+    status: "Idée",
+    tags: ["deux", "location"]
+  },
+  {
+    event: "24 avril + 8 août",
+    eventTone: "sea",
+    item: "Bougeoirs & chandeliers laiton / doré vieilli",
+    zone: "Centres de table",
+    qty: "15–20 pièces",
+    shop: "Vinted / Leboncoin / Emmaüs / Locadeco",
+    url: "https://locadeco.fr/",
+    kind: "Occasion / Loc.",
+    unit: "~2–4 € (est.)",
+    total: "~45 – 70 €",
+    status: "Idée",
+    tags: ["deux", "occasion", "location"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    item: "Grand chevalet bois + panneau « Bienvenue à bord »",
+    zone: "Entrée / Accueil",
+    qty: "1 chevalet + 1 panneau",
+    shop: "Locadeco (Lille) + panneau DIY",
+    url: "https://locadeco.fr/chevalet-mariage-nord",
+    kind: "Location + DIY",
+    unit: "12 € TTC chevalet (vérifié)",
+    total: "~30 – 45 €",
+    status: "Idée",
+    tags: ["location", "occasion"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    item: "Arche bois (cérémonie ou fond photobooth)",
+    zone: "Cérémonie / Photo",
+    qty: "1 arche",
+    shop: "Locadeco (Lille) ou Rêveries & Bois (HdF)",
+    url: "https://locadeco.fr/location-arche-mariage-nord",
+    kind: "Location",
+    unit: "40–60 € (vérifié)",
+    total: "~40 – 60 €",
+    status: "Idée",
+    tags: ["location"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    item: "Guirlandes lumineuses guinguette / LED blanc chaud",
+    zone: "Plafond, terrasse, extérieur",
+    qty: "3–4 guirlandes",
+    shop: "Locadeco (Lille) ou Action / Leroy Merlin",
+    url: "https://locadeco.fr/produit/guirlande-led-440m",
+    kind: "Location / Neuf",
+    unit: "~15–25 € (est.)",
+    total: "~50 – 80 €",
+    status: "Idée",
+    tags: ["location"]
+  },
+  {
+    event: "24 avril + 8 août",
+    eventTone: "sea",
+    item: "Bouteilles verre ambré/bleu + eucalyptus & fleurs séchées",
+    zone: "Centres de table",
+    qty: "15–20 bouteilles + 4–5 bottes",
+    shop: "Récupération / Vinted + fleuriste local",
+    url: "",
+    kind: "Occasion + Neuf",
+    unit: "~10–15 € / botte (est.)",
+    total: "~50 – 80 €",
+    status: "Idée",
+    tags: ["deux", "occasion"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    item: "Papeterie carnet de bord (plan de table carte ancienne, menus, cire)",
+    zone: "Tables & accueil",
+    qty: "Pour 40 pers.",
+    shop: "Cultura / Sostrene Grene / Etsy",
+    url: "https://www.etsy.com/fr/market/nautical_wedding_table_decorations",
+    kind: "DIY / Neuf",
+    unit: "—",
+    total: "~35 – 60 €",
+    status: "Idée",
+    tags: ["occasion"]
+  },
+  {
+    event: "8 août",
+    eventTone: "brass",
+    item: "Touches pirates subtiles (malle/coffre urne, corde marine, boussoles, tonneau)",
+    zone: "Coin urne / Photobooth",
+    qty: "3–5 pièces fortes",
+    shop: "Leboncoin / Brocantes Lille / Locadeco",
+    url: "",
+    kind: "Occasion / Loc.",
+    unit: "—",
+    total: "~40 – 90 €",
+    status: "Idée",
+    tags: ["occasion", "location"]
+  }
+];
+
 const STORAGE_KEY = "mariage-gab-tom-favs-v1";
 let favs = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '["kok-piraat"]'));
+let activeTab = "salles";
 let currentFilter = "all";
 let currentQuery = "";
 let currentSort = "default";
+let foodFilter = "all";
+let decoFilter = "all";
 
-function saveFavs() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...favs]));
-}
-
+function saveFavs() { localStorage.setItem(STORAGE_KEY, JSON.stringify([...favs])); }
 function formatMin(m) {
   if (m < 60) return `${m} min`;
-  const h = Math.floor(m / 60);
-  const rem = m % 60;
+  const h = Math.floor(m / 60), rem = m % 60;
   return rem ? `${h}h${String(rem).padStart(2, "0")}` : `${h}h`;
 }
 
-function getFiltered() {
+// Onglets
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${activeTab}`));
+  });
+});
+
+// Lightbox
+function openLightbox(src, title) {
+  document.getElementById("lbImg").src = src;
+  document.getElementById("lbImg").alt = title;
+  document.getElementById("lbTitle").textContent = title;
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") closeLightbox(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+// Salles
+function getFilteredVenues() {
   const q = currentQuery.trim().toLowerCase();
   let list = VENUES.filter(v => {
     if (currentFilter === "fav" && !favs.has(v.id)) return false;
@@ -989,55 +1479,26 @@ function getFiltered() {
     }
     return true;
   });
-
-  if (currentSort === "price") {
-    list = [...list].sort((a, b) => a.priceSort - b.priceSort);
-  } else if (currentSort === "distance") {
-    list = [...list].sort((a, b) => a.minutes - b.minutes);
-  }
+  if (currentSort === "price") list = [...list].sort((a, b) => a.priceSort - b.priceSort);
+  else if (currentSort === "distance") list = [...list].sort((a, b) => a.minutes - b.minutes);
   return list;
 }
 
-function openLightbox(src, title) {
-  const lb = document.getElementById("lightbox");
-  document.getElementById("lbImg").src = src;
-  document.getElementById("lbImg").alt = title;
-  document.getElementById("lbTitle").textContent = title;
-  lb.classList.add("open");
-}
-
-function closeLightbox() {
-  document.getElementById("lightbox").classList.remove("open");
-}
-
-document.getElementById("lbClose").addEventListener("click", closeLightbox);
-document.getElementById("lightbox").addEventListener("click", e => {
-  if (e.target.id === "lightbox") closeLightbox();
-});
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeLightbox();
-});
-
-function render() {
-  const list = getFiltered();
+function renderVenues() {
+  const list = getFilteredVenues();
   const tbody = document.getElementById("tableBody");
-  document.getElementById("countBar").textContent =
-    `Affichage de ${list.length} lieu${list.length > 1 ? "x" : ""} sur ${VENUES.length}`;
-
+  document.getElementById("countBar").textContent = `Affichage de ${list.length} lieu${list.length > 1 ? "x" : ""} sur ${VENUES.length}`;
   if (!list.length) {
     tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:28px;color:var(--muted);">Aucun lieu ne correspond à ce filtre.</td></tr>`;
     return;
   }
-
   tbody.innerHTML = list.map(v => {
     const isFav = favs.has(v.id);
     const rowCls = [v.ref ? "is-ref" : "", v.excluded ? "is-excluded" : ""].filter(Boolean).join(" ");
     const safeName = v.name.replace(/"/g, "&quot;");
     return `
       <tr class="${rowCls}">
-        <td class="fav-col">
-          <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${v.id}" title="Ajouter aux favoris">${isFav ? "★" : "☆"}</button>
-        </td>
+        <td class="fav-col"><button class="fav-btn ${isFav ? "active" : ""}" data-fav="${v.id}" title="Favori">${isFav ? "★" : "☆"}</button></td>
         <td>
           <div class="thumb-wrap" data-img="${v.img}" data-title="${safeName}" title="Cliquer pour agrandir">
             <img src="${v.img}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
@@ -1049,85 +1510,106 @@ function render() {
           <span class="venue-title"><a href="${v.url}" target="_blank" rel="noopener">${v.name} ↗</a></span>
           <span class="venue-meta">${v.style}</span>
         </td>
-        <td>
-          <div>${v.city}</div>
-          <div class="small num">~${formatMin(v.minutes)} de Lille</div>
-        </td>
+        <td><div>${v.city}</div><div class="small num">~${formatMin(v.minutes)} de Lille</div></td>
         <td>${v.capacity}</td>
-        <td class="hours-cell">
-          <span class="badge b-${v.hoursTone}">${v.hoursBadge}</span>
-          <div class="hours-detail">${v.hoursDetail}</div>
-        </td>
-        <td>
-          <div class="price">${v.priceLabel}</div>
-          <div class="small">${v.priceSub}</div>
-        </td>
+        <td class="hours-cell"><span class="badge b-${v.hoursTone}">${v.hoursBadge}</span><div class="hours-detail">${v.hoursDetail}</div></td>
+        <td><div class="price">${v.priceLabel}</div><div class="small">${v.priceSub}</div></td>
         <td><span class="badge b-${v.catererTone}">${v.caterer}</span></td>
         <td>${v.beds}</td>
-        <td class="pros-cons">
-          <div class="pro"><strong>+</strong> ${v.pros}</div>
-          <div class="con"><strong>!</strong> ${v.cons}</div>
-        </td>
+        <td class="pros-cons"><div class="pro"><strong>+</strong> ${v.pros}</div><div class="con"><strong>!</strong> ${v.cons}</div></td>
         <td><span class="badge b-${v.statusTone}">${v.status}</span></td>
-      </tr>
-    `;
+      </tr>`;
   }).join("");
 
-  tbody.querySelectorAll("[data-fav]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.fav;
-      if (favs.has(id)) favs.delete(id);
-      else favs.add(id);
-      saveFavs();
-      render();
-    });
-  });
-
-  tbody.querySelectorAll(".thumb-wrap").forEach(box => {
-    box.addEventListener("click", () => {
-      const imgEl = box.querySelector("img");
-      if (imgEl && imgEl.style.display !== "none") {
-        openLightbox(box.dataset.img, box.dataset.title);
-      }
-    });
-  });
+  tbody.querySelectorAll("[data-fav]").forEach(btn => btn.addEventListener("click", () => {
+    const id = btn.dataset.fav;
+    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    saveFavs(); renderVenues();
+  }));
+  tbody.querySelectorAll(".thumb-wrap").forEach(box => box.addEventListener("click", () => {
+    const imgEl = box.querySelector("img");
+    if (imgEl && imgEl.style.display !== "none") openLightbox(box.dataset.img, box.dataset.title);
+  }));
 }
 
-document.querySelectorAll("#filterChips .chip").forEach(chip => {
-  chip.addEventListener("click", () => {
-    document.querySelectorAll("#filterChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
-    currentFilter = chip.dataset.filter;
-    render();
-  });
-});
+// Nourriture
+function renderFood() {
+  const list = FOOD.filter(f => foodFilter === "all" || f.tags.includes(foodFilter));
+  document.getElementById("foodBody").innerHTML = list.map(f => `
+    <tr>
+      <td><span class="badge b-${f.eventTone}">${f.event}</span></td>
+      <td><span class="venue-title"><a href="${f.url}" target="_blank" rel="noopener">${f.name} ↗</a></span></td>
+      <td>${f.type}</td>
+      <td>${f.zone}</td>
+      <td><div class="price">${f.price}</div><div class="small">${f.priceSub}</div></td>
+      <td class="price">${f.total}</td>
+      <td class="small" style="color:var(--ink);">${f.included}</td>
+      <td class="pros-cons"><div class="pro"><strong>+</strong> ${f.pros}</div><div class="con"><strong>!</strong> ${f.cons}</div></td>
+      <td><span class="badge b-sea">${f.status}</span></td>
+    </tr>`).join("");
+}
 
-document.getElementById("searchInput").addEventListener("input", e => {
-  currentQuery = e.target.value;
-  render();
-});
+// Décoration
+function renderDeco() {
+  const list = DECO.filter(d => decoFilter === "all" || d.tags.includes(decoFilter));
+  document.getElementById("decoBody").innerHTML = list.map(d => `
+    <tr>
+      <td><span class="badge b-${d.eventTone}">${d.event}</span></td>
+      <td><span class="venue-title">${d.url ? `<a href="${d.url}" target="_blank" rel="noopener">${d.item} ↗</a>` : d.item}</span></td>
+      <td>${d.zone}</td>
+      <td>${d.qty}</td>
+      <td>${d.shop}</td>
+      <td><span class="badge b-neutral">${d.kind}</span></td>
+      <td class="small" style="color:var(--ink);">${d.unit}</td>
+      <td class="price">${d.total}</td>
+      <td><span class="badge b-brass">${d.status}</span></td>
+    </tr>`).join("");
+}
 
-document.getElementById("sortSelect").addEventListener("change", e => {
-  currentSort = e.target.value;
-  render();
-});
+document.querySelectorAll("#filterChips .chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll("#filterChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  currentFilter = chip.dataset.filter; renderVenues();
+}));
+document.getElementById("searchInput").addEventListener("input", e => { currentQuery = e.target.value; renderVenues(); });
+document.getElementById("sortSelect").addEventListener("change", e => { currentSort = e.target.value; renderVenues(); });
 
+document.querySelectorAll("#foodChips .chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll("#foodChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  foodFilter = chip.dataset.food; renderFood();
+}));
+
+document.querySelectorAll("#decoChips .chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll("#decoChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  decoFilter = chip.dataset.deco; renderDeco();
+}));
+
+// Export CSV dynamique selon l'onglet actif
 document.getElementById("btnCsv").addEventListener("click", () => {
-  const headers = ["Lieu", "Style", "Ville", "Temps depuis Lille (min)", "Capacité", "Horaires", "Détail horaires", "Tarif", "Détail tarif", "Traiteur libre", "Couchages", "Points forts", "Vigilances", "Lien", "Statut"];
-  const rows = getFiltered().map(v => [
-    v.name, v.style, v.city, v.minutes, v.capacity, v.hoursBadge, v.hoursDetail,
-    v.priceLabel, v.priceSub, v.caterer, v.beds, v.pros, v.cons, v.url, v.status
-  ]);
-  const csv = [headers, ...rows]
-    .map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(";"))
-    .join("\n");
+  let headers, rows, filename;
+  if (activeTab === "salles") {
+    filename = "mariage-gab-et-tom-salles.csv";
+    headers = ["Lieu","Style","Ville","Min de Lille","Capacité","Horaires","Détail horaires","Tarif","Détail tarif","Traiteur","Couchages","Points forts","Vigilances","Lien","Statut"];
+    rows = getFilteredVenues().map(v => [v.name,v.style,v.city,v.minutes,v.capacity,v.hoursBadge,v.hoursDetail,v.priceLabel,v.priceSub,v.caterer,v.beds,v.pros,v.cons,v.url,v.status]);
+  } else if (activeTab === "nourriture") {
+    filename = "mariage-gab-et-tom-nourriture.csv";
+    headers = ["Événement","Prestataire","Type","Zone","Prix/pers","Total estimé","Inclus","Points forts","Vigilances","Lien","Statut"];
+    rows = FOOD.map(f => [f.event,f.name,f.type,f.zone,f.price,f.total,f.included,f.pros,f.cons,f.url,f.status]);
+  } else {
+    filename = "mariage-gab-et-tom-decoration.csv";
+    headers = ["Événement","Élément","Zone","Quantité","Boutique","Type","Prix unitaire","Total estimé","Lien","Statut"];
+    rows = DECO.map(d => [d.event,d.item,d.zone,d.qty,d.shop,d.kind,d.unit,d.total,d.url,d.status]);
+  }
+  const csv = [headers, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
   const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "mariage-gab-et-tom-salles-8-aout.csv";
+  a.download = filename;
   a.click();
 });
 
-render();
+renderVenues();
+renderFood();
+renderDeco();
 </script>
 </body>
 </html>
