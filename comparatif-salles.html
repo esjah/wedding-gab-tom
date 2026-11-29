@@ -833,10 +833,6 @@
         <p>Esprit ancienne abbaye &amp; vieilles pierres · 24 avril (15 pers.) &amp; 8 août (~40 pers.) · ≤ 1h30 de Lille</p>
       </div>
     </div>
-    <div class="hero-actions">
-      <button class="btn btn-ghost" id="btnCsv">Exporter CSV (onglet actif)</button>
-      <button class="btn btn-brass" onclick="window.print()">Imprimer / PDF</button>
-    </div>
   </div>
 </header>
 
@@ -1188,13 +1184,6 @@
         <button class="chip" data-check="Commun" aria-pressed="false">Commun</button>
         <button class="chip" data-check="todo" aria-pressed="false">À faire</button>
         <button class="chip" data-check="done" aria-pressed="false">Terminées</button>
-      </div>
-      <div class="search-sort">
-        <button class="btn" type="button" id="btnExportJson" title="Sauvegarder ou partager vos coches et commentaires">Exporter JSON</button>
-        <label class="btn" style="cursor:pointer;">
-          Importer JSON
-          <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
-        </label>
       </div>
     </div>
 
@@ -3189,74 +3178,6 @@ document.querySelectorAll("#checkChips .chip").forEach(chip => chip.addEventList
   checkFilter = chip.dataset.check;
   renderChecklist();
 }));
-
-document.getElementById("btnExportJson").addEventListener("click", () => {
-  const payload = { exportedAt: new Date().toISOString(), favs: [...favs], checklist, guests };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "mariage-gab-et-tom-sauvegarde.json";
-  a.click();
-});
-
-document.getElementById("inputImportJson").addEventListener("change", e => {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const data = JSON.parse(reader.result);
-      if (Array.isArray(data.checklist)) {
-        checklist = data.checklist;
-        saveChecklist();
-        renderChecklist();
-      }
-      if (Array.isArray(data.favs)) {
-        favs = new Set(data.favs);
-        saveFavs();
-        renderVenues();
-      }
-      alert("Sauvegarde importée avec succès !");
-    } catch {
-      alert("Fichier JSON invalide.");
-    }
-    e.target.value = "";
-  };
-  reader.readAsText(file);
-});
-
-// Export CSV dynamique selon l'onglet actif
-document.getElementById("btnCsv").addEventListener("click", () => {
-  let headers, rows, filename;
-  if (activeTab === "salles") {
-    filename = "mariage-gab-et-tom-salles.csv";
-    headers = ["Lieu","Style","Ville","Min de Lille","Capacité","Horaires","Détail horaires","Tarif","Détail tarif","Traiteur","Couchages","Points forts","Vigilances","Lien","Statut"];
-    rows = getFilteredVenues().map(v => [v.name,v.style,v.city,v.minutes,v.capacity,v.hoursBadge,v.hoursDetail,v.priceLabel,v.priceSub,v.caterer,v.beds,v.pros,v.cons,v.url,v.status]);
-  } else if (activeTab === "civil") {
-    filename = "mariage-gab-et-tom-civil-24-avril.csv";
-    headers = ["Lieu","Style","Zone","Capacité","Horaires","Détail horaires","Tarif","Détail tarif","Formule","Points forts","Vigilances","Lien","Statut"];
-    rows = CIVIL_VENUES.map(v => [v.name,v.style,v.city,v.capacity,v.hoursBadge,v.hoursDetail,v.priceLabel,v.priceSub,v.formula,v.pros,v.cons,v.url,v.status]);
-  } else if (activeTab === "nourriture") {
-    filename = "mariage-gab-et-tom-nourriture.csv";
-    headers = ["Événement","Prestataire","Type","Zone","Prix/pers","Total estimé","Inclus","Points forts","Vigilances","Lien","Statut"];
-    rows = FOOD.map(f => [f.event,f.name,f.type,f.zone,f.price,f.total,f.included,f.pros,f.cons,f.url,f.status]);
-  } else if (activeTab === "checklist") {
-    if (!isUnlocked) { alert("Connectez-vous d'abord pour exporter la checklist."); return; }
-    filename = "mariage-gab-et-tom-checklist.csv";
-    headers = ["Fait","Événement","Catégorie","Tâche","Commentaire"];
-    rows = checklist.map(c => [c.done ? "Oui" : "Non", c.event, c.cat, c.title, c.comment]);
-  } else {
-    filename = "mariage-gab-et-tom-decoration.csv";
-    headers = ["Événement","Élément","Zone","Quantité","Boutique","Type","Prix unitaire","Total estimé","Lien","Statut"];
-    rows = DECO.map(d => [d.event,d.item,d.zone,d.qty,d.shop,d.kind,d.unit,d.total,d.url,d.status]);
-  }
-  const csv = [headers, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
-  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-});
 
 renderVenues();
 renderCivil();
