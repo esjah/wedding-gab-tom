@@ -526,6 +526,33 @@
     flex-direction: column;
     gap: 10px;
   }
+  .check-group {
+    margin-bottom: 22px;
+  }
+  .check-group:last-child {
+    margin-bottom: 0;
+  }
+  .check-group-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .check-group-title {
+    margin: 0;
+    font-family: Georgia, "Palatino Linotype", serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+  }
+  .check-group-meta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
   .check-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -2536,20 +2563,41 @@ function renderChecklist() {
     return;
   }
 
-  container.innerHTML = list.map(item => `
-    <div class="check-card ${item.done ? "done" : ""}" data-id="${item.id}">
-      <input type="checkbox" class="check-box" ${item.done ? "checked" : ""} aria-label="Cocher la tâche" />
-      <div>
-        <div class="check-top">
-          <span class="badge b-${eventTone(item.event)}">${escapeHtml(item.event)}</span>
-          <span class="badge b-neutral">${escapeHtml(item.cat)}</span>
-          <span class="check-title">${escapeHtml(item.title)}</span>
+  const groups = [
+    { key: "24 avril", title: "Mariage civil — Samedi 24 avril", sub: "15 personnes max" },
+    { key: "8 août", title: "Réception & Fête — Dimanche 8 août", sub: "~40 personnes" },
+    { key: "Commun", title: "Commun aux deux dates", sub: "24 avril & 8 août" }
+  ];
+
+  container.innerHTML = groups.map(g => {
+    const items = list.filter(i => i.event === g.key);
+    if (!items.length) return "";
+    const gAll = checklist.filter(i => i.event === g.key);
+    const gDone = gAll.filter(i => i.done).length;
+    return `
+      <div class="check-group">
+        <div class="check-group-header">
+          <h3 class="check-group-title">${g.title} <span class="small" style="font-family:inherit;font-weight:500;">· ${g.sub}</span></h3>
+          <span class="check-group-meta">${gDone} / ${gAll.length} terminée${gDone > 1 ? "s" : ""}</span>
         </div>
-        <textarea class="check-comment" rows="1" placeholder="Ajouter un commentaire, une date de rappel, un tarif…">${escapeHtml(item.comment)}</textarea>
-      </div>
-      <button class="del-btn" type="button" title="Supprimer cette tâche">✕</button>
-    </div>
-  `).join("");
+        <div class="checklist-list">
+          ${items.map(item => `
+            <div class="check-card ${item.done ? "done" : ""}" data-id="${item.id}">
+              <input type="checkbox" class="check-box" ${item.done ? "checked" : ""} aria-label="Cocher la tâche" />
+              <div>
+                <div class="check-top">
+                  <span class="badge b-${eventTone(item.event)}">${escapeHtml(item.event)}</span>
+                  <span class="badge b-neutral">${escapeHtml(item.cat)}</span>
+                  <span class="check-title">${escapeHtml(item.title)}</span>
+                </div>
+                <textarea class="check-comment" rows="1" placeholder="Ajouter un commentaire, une date de rappel, un tarif…">${escapeHtml(item.comment)}</textarea>
+              </div>
+              <button class="del-btn" type="button" title="Supprimer cette tâche">✕</button>
+            </div>
+          `).join("")}
+        </div>
+      </div>`;
+  }).join("");
 
   container.querySelectorAll(".check-card").forEach(card => {
     const id = card.dataset.id;
