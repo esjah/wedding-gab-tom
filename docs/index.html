@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
 <meta name="googlebot" content="noindex, nofollow" />
 <title>Mariage Gab et Tom — Carnet de bord (Salles, Nourriture, Déco)</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root {
     --bg: #f4f1ea;
@@ -1003,7 +1004,7 @@
   <section class="tab-panel" id="panel-checklist" role="tabpanel">
     <div class="progress-wrap">
       <div class="progress-head">
-        <span>Avancement global de la checklist</span>
+        <span>Avancement global de la checklist <span class="badge b-sea" id="syncBadge" style="margin-left:8px;">Connexion Supabase…</span></span>
         <span id="progressText">0 / 15 tâches terminées (0 %)</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -1049,13 +1050,12 @@
     <div class="checklist-list" id="checklistBody"></div>
 
     <div class="tip-box">
-      <strong>Sauvegarde &amp; partage :</strong> vos coches, commentaires et tâches ajoutées sont enregistrés automatiquement sur cet appareil.
-      Utilisez <strong>Exporter JSON</strong> / <strong>Importer JSON</strong> pour partager votre avancement avec Gab ou passer du téléphone à l'ordinateur.
+      <strong>Synchro temps réel activée (Supabase) :</strong> vos coches, commentaires, tâches ajoutées et favoris ★ sont enregistrés en ligne et synchronisés automatiquement entre tous vos appareils (ordi, téléphone, Gab &amp; Tom).
     </div>
   </section>
 
   <footer>
-    <span>Mariage Gab et Tom · Mis à jour automatiquement sur GitHub Pages · Favoris (★) sauvegardés dans votre navigateur.</span>
+    <span>Mariage Gab et Tom · Synchronisé en temps réel via Supabase · Hébergé sur GitHub Pages.</span>
     <span>Note calendrier : en 2027, le 24 avril est un samedi et le 8 août un dimanche.</span>
   </footer>
 </div>
@@ -2264,8 +2264,21 @@ const DECO = [
   }
 ];
 
+const SUPABASE_URL = "https://weaxjpceubmqfrwtrbjf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_6nYv87QQdWryry76-ot19Q_BLthkfWI";
+const sb = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+
+function setSyncStatus(label, tone = "sea") {
+  const el = document.getElementById("syncBadge");
+  if (!el) return;
+  el.textContent = label;
+  el.className = `badge b-${tone}`;
+}
+
 const STORAGE_KEY = "mariage-gab-tom-favs-v1";
-let favs = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '["kok-piraat"]'));
+let favs = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '["kok-piraat","blanc-maisnil-voute"]'));
 let activeTab = "salles";
 let currentFilter = "all";
 let currentQuery = "";
@@ -2384,10 +2397,15 @@ function renderVenues() {
       </tr>`;
   }).join("");
 
-  tbody.querySelectorAll("[data-fav]").forEach(btn => btn.addEventListener("click", () => {
+  tbody.querySelectorAll("[data-fav]").forEach(btn => btn.addEventListener("click", async () => {
     const id = btn.dataset.fav;
-    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    const adding = !favs.has(id);
+    if (adding) favs.add(id); else favs.delete(id);
     saveFavs(); renderVenues();
+    if (sb) {
+      if (adding) await sb.from("venue_favorites").upsert({ venue_id: id });
+      else await sb.from("venue_favorites").delete().eq("venue_id", id);
+    }
   }));
   tbody.querySelectorAll(".thumb-wrap").forEach(box => box.addEventListener("click", () => {
     const imgEl = box.querySelector("img");
@@ -2542,6 +2560,26 @@ function eventTone(ev) {
   return "neutral";
 }
 
+const commentTimers = new Map();
+
+function syncChecklistItemToDb(item) {
+  if (!sb) return;
+  setSyncStatus("Enregistrement…", "amber");
+  sb.from("checklist_items").upsert({
+    id: item.id,
+    event: item.event,
+    category: item.cat,
+    title: item.title,
+    done: !!item.done,
+    comment: item.comment || "",
+    position: item.position ?? 0,
+    updated_at: new Date().toISOString()
+  }).then(({ error }) => {
+    if (error) setSyncStatus("Erreur synchro (sauvé en local)", "red");
+    else setSyncStatus("● Synchronisé en temps réel", "sea");
+  });
+}
+
 function renderChecklist() {
   const total = checklist.length;
   const doneCount = checklist.filter(i => i.done).length;
@@ -2608,18 +2646,26 @@ function renderChecklist() {
       item.done = e.target.checked;
       saveChecklist();
       renderChecklist();
+      syncChecklistItemToDb(item);
     });
 
     card.querySelector(".check-comment").addEventListener("input", e => {
       item.comment = e.target.value;
       saveChecklist();
+      clearTimeout(commentTimers.get(id));
+      commentTimers.set(id, setTimeout(() => syncChecklistItemToDb(item), 450));
     });
 
-    card.querySelector(".del-btn").addEventListener("click", () => {
+    card.querySelector(".del-btn").addEventListener("click", async () => {
       if (confirm(`Supprimer la tâche « ${item.title} » ?`)) {
         checklist = checklist.filter(x => x.id !== id);
         saveChecklist();
         renderChecklist();
+        if (sb) {
+          setSyncStatus("Suppression…", "amber");
+          const { error } = await sb.from("checklist_items").delete().eq("id", id);
+          setSyncStatus(error ? "Erreur synchro" : "● Synchronisé en temps réel", error ? "red" : "sea");
+        }
       }
     });
   });
@@ -2631,20 +2677,88 @@ document.getElementById("addTaskForm").addEventListener("submit", e => {
   const commentEl = document.getElementById("newTaskComment");
   const title = titleEl.value.trim();
   if (!title) return;
-  checklist.unshift({
+  const minPos = checklist.reduce((m, x) => Math.min(m, x.position ?? 0), 0);
+  const newItem = {
     id: "u-" + Date.now(),
     event: document.getElementById("newTaskEvent").value,
     cat: document.getElementById("newTaskCat").value,
     title,
     done: false,
     comment: commentEl.value.trim(),
+    position: minPos - 1,
     custom: true
-  });
+  };
+  checklist.unshift(newItem);
   saveChecklist();
   titleEl.value = "";
   commentEl.value = "";
   renderChecklist();
+  syncChecklistItemToDb(newItem);
 });
+
+async function loadFromSupabase() {
+  if (!sb) {
+    setSyncStatus("Mode local (hors ligne)", "amber");
+    return;
+  }
+  try {
+    const [itemsRes, favsRes] = await Promise.all([
+      sb.from("checklist_items").select("*").order("position", { ascending: true }).order("created_at", { ascending: true }),
+      sb.from("venue_favorites").select("venue_id")
+    ]);
+    if (itemsRes.error || favsRes.error) {
+      setSyncStatus("Mode local (erreur connexion)", "amber");
+      return;
+    }
+    if (Array.isArray(itemsRes.data)) {
+      checklist = itemsRes.data.map(r => ({
+        id: r.id,
+        event: r.event,
+        cat: r.category,
+        title: r.title,
+        done: !!r.done,
+        comment: r.comment || "",
+        position: r.position ?? 0
+      }));
+      saveChecklist();
+      renderChecklist();
+    }
+    if (Array.isArray(favsRes.data)) {
+      favs = new Set(favsRes.data.map(r => r.venue_id));
+      saveFavs();
+      renderVenues();
+    }
+    setSyncStatus("● Synchronisé en temps réel", "sea");
+
+    sb.channel("wedding-realtime")
+      .on("postgres_changes", { event: "*", schema: "public", table: "checklist_items" }, () => {
+        const activeEl = document.activeElement;
+        const isTypingComment = activeEl && activeEl.classList && activeEl.classList.contains("check-comment");
+        if (isTypingComment) return;
+        sb.from("checklist_items").select("*").order("position", { ascending: true }).order("created_at", { ascending: true })
+          .then(({ data }) => {
+            if (!Array.isArray(data)) return;
+            checklist = data.map(r => ({
+              id: r.id, event: r.event, cat: r.category, title: r.title,
+              done: !!r.done, comment: r.comment || "", position: r.position ?? 0
+            }));
+            saveChecklist();
+            renderChecklist();
+          });
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "venue_favorites" }, () => {
+        sb.from("venue_favorites").select("venue_id").then(({ data }) => {
+          if (!Array.isArray(data)) return;
+          favs = new Set(data.map(r => r.venue_id));
+          saveFavs();
+          renderVenues();
+        });
+      })
+      .subscribe();
+  } catch {
+    setSyncStatus("Mode local (hors ligne)", "amber");
+  }
+}
 
 document.querySelectorAll("#checkChips .chip").forEach(chip => chip.addEventListener("click", () => {
   document.querySelectorAll("#checkChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
@@ -2724,6 +2838,7 @@ renderCivil();
 renderFood();
 renderDeco();
 renderChecklist();
+loadFromSupabase();
 </script>
 </body>
 </html>
